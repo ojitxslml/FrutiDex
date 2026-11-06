@@ -1,0 +1,131 @@
+# 🗄️ FrutiDex — Modelo de Datos
+
+Este documento define el modelo de datos relacional para el Backend (SQL Server con Entity Framework Core) y su equivalente local en Flutter (colecciones Isar).
+
+---
+
+## 1. Diagrama Entidad-Relación (ERD)
+
+```mermaid
+erDiagram
+    USERS ||--o{ FAVORITES : "guarda"
+    USERS {
+        int id PK
+        string email UK
+        string password_hash
+        string display_name
+        string role "admin | user"
+        datetime created_at
+        datetime updated_at
+    }
+
+    SPECIES ||--o{ VARIETIES : "contiene"
+    SPECIES {
+        int id PK
+        string common_name "Ej: Cereza, Manzana"
+        string scientific_name "Ej: Prunus avium"
+        string description
+        string icon_name "Identificador de ícono o asset"
+        datetime created_at
+        datetime updated_at
+    }
+
+    VARIETIES ||--o{ FAVORITES : "marcada como favorita en"
+    VARIETIES ||--o{ HARVEST_WINDOWS : "tiene periodos de cosecha"
+    VARIETIES {
+        int id PK
+        int species_id FK
+        string name "Ej: Santina, Lapins"
+        string breeder_origin "Ej: Canadá (Summerland)"
+        string description
+        float brix_min "Grados Brix mínimos"
+        float brix_max "Grados Brix máximos"
+        float acidity_level "Nivel de acidez (g/L málico)"
+        string caliber_standard "Ej: 28-30mm (Jumbo)"
+        string skin_color_description "Rojo caoba oscuro"
+        string hex_color_sample "#58111A"
+        string image_url "URL o path local de la foto"
+        datetime created_at
+        datetime updated_at
+    }
+
+    HARVEST_WINDOWS {
+        int id PK
+        int variety_id FK
+        int start_week "Semana del año (1 a 52)"
+        int end_week "Semana del año (1 a 52)"
+        string hemisphere "south | north"
+        string region_name "Ej: Valle Central, O'Higgins"
+    }
+
+    FAVORITES {
+        int id PK
+        int user_id FK
+        int variety_id FK
+        datetime created_at
+    }
+```
+
+---
+
+## 2. Diccionario de Tablas
+
+### 2.1. Tabla: `Species`
+Representa la fruta a nivel general. Permite agrupar las variedades en categorías biológicas y comerciales.
+- **`id`** (INT, PK): Identificador único auto-incremental.
+- **`common_name`** (NVARCHAR(100), NOT NULL): Nombre común en español (ej. *Cerezo, Manzano, Arándano*).
+- **`scientific_name`** (NVARCHAR(150), NULL): Nombre binomial científico (ej. *Prunus avium*).
+- **`description`** (NVARCHAR(MAX), NULL): Descripción introductoria de la especie.
+- **`icon_name`** (NVARCHAR(50), NULL): Nombre del ícono o recurso visual asociado.
+
+### 2.2. Tabla: `Varieties`
+El núcleo de la aplicación. Describe cada clon o variante comercial con sus especificaciones de calidad agronómica.
+- **`id`** (INT, PK): Identificador único.
+- **`species_id`** (INT, FK ➔ `Species.id`, NOT NULL): Relación obligatoria con su especie.
+- **`name`** (NVARCHAR(100), NOT NULL): Nombre comercial de la variedad (ej. *Santina, Sweet Heart, Crisp Pink*).
+- **`breeder_origin`** (NVARCHAR(150), NULL): País, universidad u obtentor de origen.
+- **`brix_min` / `brix_max`** (FLOAT, NULL): Rango técnico de azúcares solubles esperados a cosecha.
+- **`acidity_level`** (FLOAT, NULL): Nivel de acidez promedio.
+- **`caliber_standard`** (NVARCHAR(50), NULL): Calibre esperado (mm o clasificación de empaque).
+- **`skin_color_description`** (NVARCHAR(100), NULL): Descripción organoléptica del color exterior.
+- **`hex_color_sample`** (VARCHAR(9), NULL): Código de color hexadecimal para previsualización en UI móvil.
+- **`image_url`** (NVARCHAR(500), NULL): Ruta o enlace a fotografía ilustrativa.
+
+### 2.3. Tabla: `HarvestWindows`
+Modela el momento oportuno de recolección. Está separada de la variedad porque:
+1. Una misma variedad se cosecha en semanas distintas según el hemisferio (ej. Diciembre en Chile vs. Junio en España).
+2. Permite modelar cosechas tempranas o tardías por región o valle agroclimático.
+- **`id`** (INT, PK).
+- **`variety_id`** (INT, FK ➔ `Varieties.id`, NOT NULL).
+- **`start_week`** (INT, NOT NULL): Semana del año ISO-8601 (1 a 52).
+- **`end_week`** (INT, NOT NULL): Semana final estimada de cosecha (1 a 52).
+- **`hemisphere`** (VARCHAR(10), NOT NULL): `"south"` o `"north"`.
+- **`region_name`** (NVARCHAR(100), NULL): Región o valle geográfico específico.
+
+### 2.4. Tabla: `Users`
+Gestión de cuentas para sincronización y permisos de administración.
+- **`id`** (INT, PK).
+- **`email`** (NVARCHAR(256), UNIQUE, NOT NULL).
+- **`password_hash`** (NVARCHAR(MAX), NOT NULL).
+- **`display_name`** (NVARCHAR(100), NOT NULL).
+- **`role`** (VARCHAR(20), NOT NULL, DEFAULT `'user'`): `"admin"` o `"user"`.
+
+### 2.5. Tabla: `Favorites`
+Almacena las variedades marcadas como favoritas por los usuarios registrados.
+- **`id`** (INT, PK).
+- **`user_id`** (INT, FK ➔ `Users.id`, NOT NULL).
+- **`variety_id`** (INT, FK ➔ `Varieties.id`, NOT NULL).
+
+---
+
+## 3. Modelo Local en Mobile (Isar Database)
+
+En la app móvil con Flutter, los modelos de Isar (`@collection`) replican esta estructura con optimizaciones para búsqueda rápida:
+
+1. **`SpeciesModel`**: Colección local indexada por `id` y `common_name`.
+2. **`VarietyModel`**: Colección local con índices en:
+   - `speciesId` (para cargar variedades por especie instantáneamente).
+   - `name` (para el buscador en tiempo real).
+3. **`HarvestWindowModel`**: Permite consultas directas como:
+   * *"Mostrar variedades donde `start_week <= semanaActual && end_week >= semanaActual`"*.
+4. **`FavoriteLocalModel`**: Para usuarios sin autenticación, los favoritos se guardan localmente en el dispositivo sin requerir `user_id`. Si el usuario decide iniciar sesión más tarde, los favoritos locales se suben y asocian a su cuenta.
