@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FrutiDex.Api/FrutiDex.Api.csproj" />
+    <Project Path="src/FrutiDex.Application/FrutiDex.Application.csproj" />
+    <Project Path="src/FrutiDex.Domain/FrutiDex.Domain.csproj" />
+    <Project Path="src/FrutiDex.Infrastructure/FrutiDex.Infrastructure.csproj" />
+  </Folder>
+</Solution>
