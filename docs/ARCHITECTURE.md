@@ -58,22 +58,35 @@ lib/
 
 ```
 backend/
-├── FrutiDex.slnx
+├── FrutiDex.sln
 └── src/
-    ├── FrutiDex.Domain/          # Entidades centrales, Enums y contratos
-    ├── FrutiDex.Application/     # Casos de uso, DTOs, validaciones y servicios
-    ├── FrutiDex.Infrastructure/  # Entity Framework Core, SQL Server, Auth/JWT
-    └── FrutiDex.Api/             # Endpoints REST (Controllers), Middleware, Swagger
+    ├── FrutiDex.Domain/          # Entidades centrales y Enums (Puro)
+    │   ├── Entities/             # Species, Variety, HarvestWindow, User, Favorite
+    │   │   └── Translations/     # SpeciesTranslation, VarietyTranslation
+    │   └── Enums/                # Hemisphere, UserRole
+    │
+    ├── FrutiDex.Application/     # Casos de uso, DTOs y contratos (Reglas del Negocio)
+    │   ├── Dtos/                 # Request/Response DTOs
+    │   ├── Interfaces/           # ISpeciesRepository, IVarietyRepository, IFavoriteRepository
+    │   ├── Services/             # Lógica de aplicación
+    │   ├── Common/Mappings/      # Métodos de extensión ToDto() sin overhead
+    │   └── Validators/           # FluentValidation
+    │
+    ├── FrutiDex.Infrastructure/  # Implementaciones técnicas (Detalle exterior)
+    │   ├── Contexts/             # AppDbContext (EF Core)
+    │   ├── Repositories/         # SpeciesRepository, VarietyRepository (implementan Application.Interfaces)
+    │   └── Configurations/       # Fluent API EntityTypeConfiguration
+    │
+    └── FrutiDex.Api/             # Endpoints REST (Controllers), DI Wiring, Swagger
+        └── Controllers/
 ```
 
-### 3.2. Responsabilidad de cada Proyecto
+### 3.2. Responsabilidad y Flujo de Dependencias
 
-| Proyecto | Tipo | Responsabilidad |
-| :--- | :--- | :--- |
-| **`FrutiDex.Domain`** | Class Library | Entidades del negocio (`Species`, `Variety`, `HarvestWindow`), interfaces de repositorios. No tiene dependencias de librerías externas. |
-| **`FrutiDex.Application`** | Class Library | Lógica de la aplicación, DTOs de entrada y salida, contratos de servicios. Solo referencia a `Domain`. |
-| **`FrutiDex.Infrastructure`** | Class Library | Acceso a SQL Server mediante EF Core, migraciones, persistencia real. Implementa los contratos de `Domain` y `Application`. |
-| **`FrutiDex.Api`** | Web API | Controladores HTTP, inyección de dependencias, configuración de CORS, Swagger y autenticación. |
+- **`Domain`**: Depende de **nadie**. Contiene solo el modelo conceptual del negocio.
+- **`Application`**: Depende solo de **`Domain`**. Define las interfaces de repositorios que necesita.
+- **`Infrastructure`**: Depende de **`Application`** y **`Domain`**. Implementa el acceso real a SQL Server.
+- **`Api`**: Depende de **`Application`** e **`Infrastructure`** (solo para configurar el contenedor de Inyección de Dependencias en `Program.cs`).
 
 ---
 

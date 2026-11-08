@@ -1,3 +1,5 @@
+using FrutiDex.Domain.Entities.Translations;
+
 namespace FrutiDex.Domain.Entities;
 public class Species
 {
