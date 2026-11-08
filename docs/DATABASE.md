@@ -9,6 +9,12 @@ Este documento define el modelo de datos relacional para el Backend (SQL Server 
 ```mermaid
 erDiagram
     USERS ||--o{ FAVORITES : "guarda"
+    SPECIES ||--o{ SPECIES_TRANSLATIONS : "tiene traducciones"
+    SPECIES ||--o{ VARIETIES : "contiene"
+    VARIETIES ||--o{ VARIETY_TRANSLATIONS : "tiene traducciones"
+    VARIETIES ||--o{ FAVORITES : "marcada como favorita en"
+    VARIETIES ||--o{ HARVEST_WINDOWS : "tiene periodos de cosecha"
+
     USERS {
         int id PK
         string email UK
@@ -19,34 +25,43 @@ erDiagram
         datetime updated_at
     }
 
-    SPECIES ||--o{ VARIETIES : "contiene"
     SPECIES {
         int id PK
-        string common_name "Ej: Cereza, Manzana"
-        string scientific_name "Ej: Prunus avium"
-        string description
+        string scientific_name "Prunus avium (latín universal)"
         string icon_name "Identificador de ícono o asset"
         datetime created_at
         datetime updated_at
     }
 
-    VARIETIES ||--o{ FAVORITES : "marcada como favorita en"
-    VARIETIES ||--o{ HARVEST_WINDOWS : "tiene periodos de cosecha"
+    SPECIES_TRANSLATIONS {
+        int id PK
+        int species_id FK
+        string language_code "es | en | pt"
+        string common_name "Cerezo | Sweet Cherry"
+        string description
+    }
+
     VARIETIES {
         int id PK
         int species_id FK
-        string name "Ej: Santina, Lapins"
-        string breeder_origin "Ej: Canadá (Summerland)"
-        string description
+        string name "Santina, Lapins (nombre comercial global)"
+        string breeder_origin "Canadá (Summerland)"
         float brix_min "Grados Brix mínimos"
         float brix_max "Grados Brix máximos"
         float acidity_level "Nivel de acidez (g/L málico)"
-        string caliber_standard "Ej: 28-30mm (Jumbo)"
-        string skin_color_description "Rojo caoba oscuro"
+        string caliber_standard "28-30mm (Jumbo)"
         string hex_color_sample "#58111A"
         string image_url "URL o path local de la foto"
         datetime created_at
         datetime updated_at
+    }
+
+    VARIETY_TRANSLATIONS {
+        int id PK
+        int variety_id FK
+        string language_code "es | en | pt"
+        string description "Descripción en el idioma correspondiente"
+        string skin_color_description "Rojo caoba oscuro | Dark mahogany red"
     }
 
     HARVEST_WINDOWS {
