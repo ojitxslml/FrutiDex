@@ -1,0 +1,29 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using FrutiDex.Application.Interfaces;
+using FrutiDex.Infrastructure.Contexts;
+using FrutiDex.Infrastructure.Repositories;
+
+namespace FrutiDex.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? "Server=(localdb)\\mssqllocaldb;Database=FrutiDexDb;Trusted_Connection=True;MultipleActiveResultSets=true";
+
+        services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlServer(connectionString));
+
+        services.AddScoped<ISpeciesRepository, SpeciesRepository>();
+        services.AddScoped<IVarietyRepository, VarietyRepository>();
+        services.AddScoped<IHarvestWindowRepository, HarvestWindowRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IFavoriteRepository, FavoriteRepository>();
+
+        return services;
+    }
+}
+
