@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using FrutiDex.Application.Interfaces;
 using FrutiDex.Infrastructure.Contexts;
 using FrutiDex.Infrastructure.Repositories;
+using FrutiDex.Infrastructure.Services;
 
 namespace FrutiDex.Infrastructure;
 
@@ -22,6 +23,9 @@ public static class DependencyInjection
         services.AddScoped<IHarvestWindowRepository, HarvestWindowRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IFavoriteRepository, FavoriteRepository>();
+
+        services.AddSingleton<IPasswordHasher, PasswordHasher>();
+        services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
         return services;
     }

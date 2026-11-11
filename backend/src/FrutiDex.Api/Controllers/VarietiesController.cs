@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FrutiDex.Application.Dtos.Variety;
 using FrutiDex.Application.Interfaces;
@@ -20,6 +21,7 @@ public class VarietiesController : ControllerBase
     /// Obtiene la ficha técnica completa de una variedad específica por su ID.
     /// </summary>
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<VarietyResponseDto>> GetById(
         int id, 
         [FromQuery] string lang = "es", 
@@ -36,6 +38,7 @@ public class VarietiesController : ControllerBase
     /// Obtiene todas las variedades asociadas a una especie frutal (ej. todas las cerezas).
     /// </summary>
     [HttpGet("by-species/{speciesId:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<VarietyResponseDto>>> GetBySpecies(
         int speciesId, 
         [FromQuery] string lang = "es", 
@@ -52,6 +55,7 @@ public class VarietiesController : ControllerBase
     /// <param name="hemisphere">Hemisferio (South = 1, North = 2). Por defecto: South</param>
     /// <param name="lang">Idioma para las descripciones</param>
     [HttpGet("harvest-calendar")]
+    [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<VarietyResponseDto>>> GetByHarvestCalendar(
         [FromQuery] int week, 
         [FromQuery] Hemisphere hemisphere = Hemisphere.South, 
@@ -66,9 +70,10 @@ public class VarietiesController : ControllerBase
     }
 
     /// <summary>
-    /// Registra una nueva variedad comercial con sus parámetros agronómicos y ventanas de cosecha.
+    /// Registra una nueva variedad comercial con sus parámetros agronómicos y ventanas de cosecha (Requiere rol Admin).
     /// </summary>
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<VarietyResponseDto>> Create(
         [FromBody] CreateVarietyRequestDto request, 
         CancellationToken cancellationToken = default)
@@ -85,9 +90,10 @@ public class VarietiesController : ControllerBase
     }
 
     /// <summary>
-    /// Actualiza la ficha técnica o ventanas de cosecha de una variedad.
+    /// Actualiza la ficha técnica o ventanas de cosecha de una variedad (Requiere rol Admin).
     /// </summary>
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<VarietyResponseDto>> Update(
         int id, 
         [FromBody] UpdateVarietyRequestDto request, 
@@ -101,9 +107,10 @@ public class VarietiesController : ControllerBase
     }
 
     /// <summary>
-    /// Elimina una variedad del catálogo.
+    /// Elimina una variedad del catálogo (Requiere rol Admin).
     /// </summary>
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
     {
         var deleted = await _varietyService.DeleteVarietyAsync(id, cancellationToken);

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FrutiDex.Application.Dtos.Species;
 using FrutiDex.Application.Interfaces;
@@ -20,6 +21,7 @@ public class SpeciesController : ControllerBase
     /// </summary>
     /// <param name="lang">Código de idioma (es, en, pt). Por defecto: es</param>
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<SpeciesResponseDto>>> GetAll(
         [FromQuery] string lang = "es", 
         CancellationToken cancellationToken = default)
@@ -32,6 +34,7 @@ public class SpeciesController : ControllerBase
     /// Obtiene el detalle de una especie por su identificador.
     /// </summary>
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<SpeciesResponseDto>> GetById(
         int id, 
         [FromQuery] string lang = "es", 
@@ -45,9 +48,10 @@ public class SpeciesController : ControllerBase
     }
 
     /// <summary>
-    /// Crea una nueva especie con sus traducciones.
+    /// Crea una nueva especie con sus traducciones (Requiere rol Admin).
     /// </summary>
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<SpeciesResponseDto>> Create(
         [FromBody] CreateSpeciesRequestDto request, 
         CancellationToken cancellationToken = default)
@@ -57,9 +61,10 @@ public class SpeciesController : ControllerBase
     }
 
     /// <summary>
-    /// Actualiza los datos o traducciones de una especie.
+    /// Actualiza los datos o traducciones de una especie (Requiere rol Admin).
     /// </summary>
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<SpeciesResponseDto>> Update(
         int id, 
         [FromBody] UpdateSpeciesRequestDto request, 
@@ -73,9 +78,10 @@ public class SpeciesController : ControllerBase
     }
 
     /// <summary>
-    /// Elimina una especie del catálogo.
+    /// Elimina una especie del catálogo (Requiere rol Admin).
     /// </summary>
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
     {
         var deleted = await _speciesService.DeleteSpeciesAsync(id, cancellationToken);

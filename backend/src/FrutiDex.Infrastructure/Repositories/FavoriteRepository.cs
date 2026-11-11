@@ -21,6 +21,7 @@ public class FavoriteRepository : IFavoriteRepository
                 .ThenInclude(v => v.Translations)
             .Include(f => f.Variety)
                 .ThenInclude(v => v.Species)
+                    .ThenInclude(s => s.Translations)
             .Where(f => f.UserId == userId)
             .AsNoTracking()
             .ToListAsync(cancellationToken);

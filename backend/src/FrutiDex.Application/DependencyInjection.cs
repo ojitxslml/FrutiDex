@@ -10,6 +10,8 @@ public static class DependencyInjection
     {
         services.AddScoped<ISpeciesService, SpeciesService>();
         services.AddScoped<IVarietyService, VarietyService>();
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IFavoriteService, FavoriteService>();
 
         return services;
     }
