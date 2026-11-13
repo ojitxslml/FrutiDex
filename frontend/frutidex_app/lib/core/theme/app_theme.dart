@@ -1,0 +1,130 @@
+import 'package:flutter/material.dart';
+
+/// Paleta de colores inspirada en la naturaleza y la agroindustria
+class AppColors {
+  AppColors._();
+
+  // Primarios
+  static const Color primary = Color(0xFF2E7D32);       // Verde hoja
+  static const Color primaryDark = Color(0xFF1B5E20);
+  static const Color primaryLight = Color(0xFF66BB6A);
+
+  // Acentos / secundarios
+  static const Color accent = Color(0xFFFF8F00);         // Ámbar cosecha
+  static const Color accentLight = Color(0xFFFFCA28);
+
+  // Fondos
+  static const Color background = Color(0xFFF5F5F0);     // Beige claro natural
+  static const Color surface = Colors.white;
+  static const Color surfaceVariant = Color(0xFFF0EDE5);
+
+  // Texto
+  static const Color textPrimary = Color(0xFF1C1B1F);
+  static const Color textSecondary = Color(0xFF6B6B6B);
+  static const Color textOnPrimary = Colors.white;
+
+  // Categorías de fruta (para los chips de especie)
+  static const Color cherry = Color(0xFF5C061C);
+  static const Color apple = Color(0xFFDE3831);
+  static const Color grape = Color(0xFFA32842);
+  static const Color blueberry = Color(0xFF2B3A67);
+
+  // Utilidad
+  static const Color divider = Color(0xFFE0E0E0);
+  static const Color error = Color(0xFFB00020);
+  static const Color success = Color(0xFF2E7D32);
+}
+
+class AppTheme {
+  AppTheme._();
+
+  static ThemeData get lightTheme {
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        primary: AppColors.primary,
+        secondary: AppColors.accent,
+        surface: AppColors.surface,
+        error: AppColors.error,
+      ),
+      scaffoldBackgroundColor: AppColors.background,
+      textTheme: const TextTheme(
+        headlineLarge: TextStyle(
+          fontSize: 28,
+          fontWeight: FontWeight.w800,
+          color: AppColors.textPrimary,
+        ),
+        headlineMedium: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: AppColors.textPrimary,
+        ),
+        titleLarge: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: AppColors.textPrimary,
+        ),
+        titleMedium: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
+        bodyLarge: TextStyle(
+          fontSize: 16,
+          color: AppColors.textPrimary,
+        ),
+        bodyMedium: TextStyle(
+          fontSize: 14,
+          color: AppColors.textSecondary,
+        ),
+        labelLarge: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textOnPrimary,
+        ),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.textOnPrimary,
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: AppColors.textOnPrimary,
+        ),
+      ),
+      cardTheme: CardThemeData(
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        color: AppColors.surface,
+      ),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: AppColors.accent,
+        foregroundColor: Colors.white,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.surface,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.divider),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.divider),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      ),
+    );
+  }
+}
+
