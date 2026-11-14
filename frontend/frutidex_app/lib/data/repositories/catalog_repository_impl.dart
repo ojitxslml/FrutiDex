@@ -101,6 +101,8 @@ class CatalogRepositoryImpl implements CatalogRepository {
       imageUrl: item.variety.imageUrl,
       description: item.description,
       skinColorDescription: item.skinColorDescription,
+      speciesCommonName: item.speciesCommonName,
+      speciesIconName: item.speciesIconName,
       harvestWindows: item.harvestWindows
           .map((hw) => HarvestWindowModel(
                 id: hw.id,

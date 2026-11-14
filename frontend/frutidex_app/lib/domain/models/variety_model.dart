@@ -16,6 +16,8 @@ class VarietyModel extends Equatable {
   final String? skinColorDescription;
   final List<HarvestWindowModel> harvestWindows;
   final bool isFavorite;
+  final String? speciesCommonName;
+  final String? speciesIconName;
 
   const VarietyModel({
     required this.id,
@@ -32,6 +34,8 @@ class VarietyModel extends Equatable {
     this.skinColorDescription,
     this.harvestWindows = const [],
     this.isFavorite = false,
+    this.speciesCommonName,
+    this.speciesIconName,
   });
 
   VarietyModel copyWith({
@@ -49,6 +53,8 @@ class VarietyModel extends Equatable {
     String? skinColorDescription,
     List<HarvestWindowModel>? harvestWindows,
     bool? isFavorite,
+    String? speciesCommonName,
+    String? speciesIconName,
   }) {
     return VarietyModel(
       id: id ?? this.id,
@@ -65,6 +71,8 @@ class VarietyModel extends Equatable {
       skinColorDescription: skinColorDescription ?? this.skinColorDescription,
       harvestWindows: harvestWindows ?? this.harvestWindows,
       isFavorite: isFavorite ?? this.isFavorite,
+      speciesCommonName: speciesCommonName ?? this.speciesCommonName,
+      speciesIconName: speciesIconName ?? this.speciesIconName,
     );
   }
 
@@ -84,6 +92,8 @@ class VarietyModel extends Equatable {
         skinColorDescription,
         harvestWindows,
         isFavorite,
+        speciesCommonName,
+        speciesIconName,
       ];
 }
 

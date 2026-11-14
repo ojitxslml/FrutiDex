@@ -30,6 +30,21 @@ catalog = {
             },
             "varieties": [
                 {
+                    "name": "Brooks", "breederOrigin": "EE.UU. (UC Davis)",
+                    "brixMin": 17.0, "brixMax": 20.5, "acidityLevel": 7.5, "caliberStandard": "28-30mm",
+                    "hexColorSample": "#520417",
+                    "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80",
+                    "translations": {
+                        "es": {"description": "Cereza extra temprana de notable firmeza y pulpa crujiente. Esencial para abrir los primeros embarques aéreos a Asia en noviembre.", "skinColorDescription": "Rojo caoba brillante"},
+                        "en": {"description": "Ultra-early firm cherry with crunchy sweet flesh, coveted for early November air-freight export to Asian markets.", "skinColorDescription": "Glossy bright mahogany red"}
+                    },
+                    "harvestWindows": [
+                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 44, "endWeek": 47, "regionName": "Ovalle (Limarí) y San Felipe"},
+                        {"country": "Estados Unidos", "countryCode": "US", "hemisphere": 2, "startWeek": 19, "endWeek": 22, "regionName": "San Joaquin Valley (California)"},
+                        {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 18, "endWeek": 21, "regionName": "Murcia y Valle del Ebro"}
+                    ]
+                },
+                {
                     "name": "Santina", "breederOrigin": "Canadá (Summerland)",
                     "brixMin": 17.0, "brixMax": 21.0, "acidityLevel": 7.2, "caliberStandard": "28-30mm",
                     "hexColorSample": "#5C061C",
@@ -39,7 +54,7 @@ catalog = {
                         "en": {"description": "Early variety coveted for opening air-freight markets. Firm flesh and mild flavor.", "skinColorDescription": "Bright mahogany red"}
                     },
                     "harvestWindows": [
-                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 47, "endWeek": 49, "regionName": "Valle Central (O'Higgins y Maule)"},
+                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 45, "endWeek": 49, "regionName": "Valle Central (O'Higgins y Maule)"},
                         {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 20, "endWeek": 22, "regionName": "Valle del Jerte (Extremadura)"},
                         {"country": "Argentina", "countryCode": "AR", "hemisphere": 1, "startWeek": 48, "endWeek": 50, "regionName": "Mendoza y Valle de Uco"}
                     ]
@@ -182,6 +197,22 @@ catalog = {
             },
             "varieties": [
                 {
+                    "name": "Flame Seedless", "breederOrigin": "EE.UU. (USDA Fresno)",
+                    "brixMin": 16.0, "brixMax": 19.0, "acidityLevel": 5.0, "caliberStandard": "18-22mm",
+                    "hexColorSample": "#B71C1C",
+                    "imageUrl": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80",
+                    "translations": {
+                        "es": {"description": "La uva roja sin semilla que inaugura la temporada de exportación. Bayas redondas crujientes con sabor dulce refrescante.", "skinColorDescription": "Rojo carmesí brillante uniforme"},
+                        "en": {"description": "Early crisp red seedless grape kicking off the export shipping window. Round berries with refreshing sweetness.", "skinColorDescription": "Uniform bright crimson red"}
+                    },
+                    "harvestWindows": [
+                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 45, "endWeek": 50, "regionName": "Valle de Copiapó y Valle del Huasco"},
+                        {"country": "Estados Unidos", "countryCode": "US", "hemisphere": 2, "startWeek": 21, "endWeek": 27, "regionName": "Coachella Valley (California)"},
+                        {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 28, "endWeek": 33, "regionName": "Murcia y Alicante"},
+                        {"country": "Perú", "countryCode": "PE", "hemisphere": 1, "startWeek": 41, "endWeek": 47, "regionName": "Piura"}
+                    ]
+                },
+                {
                     "name": "Crimson Seedless", "breederOrigin": "EE.UU. (USDA Fresno)",
                     "brixMin": 18.0, "brixMax": 21.0, "acidityLevel": 5.0, "caliberStandard": "18-22mm",
                     "hexColorSample": "#A32842",
@@ -266,7 +297,7 @@ catalog = {
                         "en": {"description": "Standard early highbush blueberry. Uniform berry size with light blue bloom.", "skinColorDescription": "Light blue with heavy wax bloom"}
                     },
                     "harvestWindows": [
-                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 46, "endWeek": 49, "regionName": "Centro-Sur (Ñuble y Biobío)"},
+                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 45, "endWeek": 49, "regionName": "Centro-Sur (Ñuble y Biobío)"},
                         {"country": "Perú", "countryCode": "PE", "hemisphere": 1, "startWeek": 32, "endWeek": 40, "regionName": "La Libertad (Trujillo y Chao)"},
                         {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 18, "endWeek": 23, "regionName": "Huelva (Andalucía)"},
                         {"country": "Estados Unidos", "countryCode": "US", "hemisphere": 2, "startWeek": 26, "endWeek": 30, "regionName": "Willamette Valley (Oregon)"}
@@ -276,7 +307,7 @@ catalog = {
                     "name": "Legacy", "breederOrigin": "EE.UU. (USDA)",
                     "brixMin": 13.0, "brixMax": 16.0, "acidityLevel": 5.8, "caliberStandard": "16-19mm",
                     "hexColorSample": "#1F2D52",
-                    "imageUrl": "https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1425934398893-310a009a77f9?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Gran productividad y excepcional sabor dulce y aromático. Firmeza poscosecha superior.", "skinColorDescription": "Azul medio con pruina persistente"},
                         "en": {"description": "High yielding with exceptional sweet and aromatic flavor. Superior post-harvest firmness.", "skinColorDescription": "Medium blue with persistent bloom"}
@@ -306,7 +337,7 @@ catalog = {
                     "name": "Ventura", "breederOrigin": "EE.UU. (Fall Creek)",
                     "brixMin": 12.5, "brixMax": 15.0, "acidityLevel": 6.2, "caliberStandard": "18-22mm",
                     "hexColorSample": "#23335A",
-                    "imageUrl": "https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1425934398893-310a009a77f9?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad temprana de muy bajo frío con frutos grandes y excelente textura crujiente.", "skinColorDescription": "Azul claro brillante"},
                         "en": {"description": "Low-chill early variety with jumbo berry size and crunchy bite.", "skinColorDescription": "Bright light blue"}
@@ -402,7 +433,7 @@ catalog = {
                         "en": {"description": "Early yellow-fleshed peach with superior firmness and bright red blush.", "skinColorDescription": "Bright solid red"}
                     },
                     "harvestWindows": [
-                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 48, "endWeek": 51, "regionName": "Valle de Aconcagua y O'Higgins"},
+                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 45, "endWeek": 49, "regionName": "Valle de Aconcagua y O'Higgins"},
                         {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 24, "endWeek": 27, "regionName": "Murcia y Valle del Ebro"},
                         {"country": "Estados Unidos", "countryCode": "US", "hemisphere": 2, "startWeek": 24, "endWeek": 28, "regionName": "Fresno y Central Valley (CA)"}
                     ]
@@ -667,7 +698,7 @@ catalog = {
                         "en": {"description": "The classic commercial lemon. High juice content, seedless or low seed, thin smooth rind.", "skinColorDescription": "Bright canary yellow"}
                     },
                     "harvestWindows": [
-                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 20, "endWeek": 38, "regionName": "Coquimbo y Valparaíso"},
+                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 20, "endWeek": 46, "regionName": "Coquimbo y Valparaíso"},
                         {"country": "Argentina", "countryCode": "AR", "hemisphere": 1, "startWeek": 16, "endWeek": 36, "regionName": "Tucumán"},
                         {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 40, "endWeek": 18, "regionName": "Murcia y Alicante"},
                         {"country": "Estados Unidos", "countryCode": "US", "hemisphere": 2, "startWeek": 42, "endWeek": 18, "regionName": "Ventura County (California)"}
@@ -1180,7 +1211,7 @@ catalog = {
                         "en": {"description": "Classic primocane-fruiting standard berry. Firm conic drupelets with deep traditional raspberry punch, suitable for fresh market and IQF freezing.", "skinColorDescription": "Bright uniform carmine red"}
                     },
                     "harvestWindows": [
-                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 48, "endWeek": 16, "regionName": "Maule (Linares y Parral) y Ñuble"},
+                        {"country": "Chile", "countryCode": "CL", "hemisphere": 1, "startWeek": 46, "endWeek": 16, "regionName": "Maule (Linares y Parral) y Ñuble"},
                         {"country": "México", "countryCode": "MX", "hemisphere": 2, "startWeek": 42, "endWeek": 20, "regionName": "Jalisco, Michoacán y Baja California"},
                         {"country": "Estados Unidos", "countryCode": "US", "hemisphere": 2, "startWeek": 24, "endWeek": 40, "regionName": "Watsonville y Salinas Valley (CA)"},
                         {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 12, "endWeek": 24, "regionName": "Huelva (Andalucía)"}

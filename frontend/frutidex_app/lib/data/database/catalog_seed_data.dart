@@ -34,6 +34,52 @@ const String globalCatalogJsonRaw = r'''{
       },
       "varieties": [
         {
+          "name": "Brooks",
+          "breederOrigin": "EE.UU. (UC Davis)",
+          "brixMin": 17.0,
+          "brixMax": 20.5,
+          "acidityLevel": 7.5,
+          "caliberStandard": "28-30mm",
+          "hexColorSample": "#520417",
+          "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Cereza extra temprana de notable firmeza y pulpa crujiente. Esencial para abrir los primeros embarques aéreos a Asia en noviembre.",
+              "skinColorDescription": "Rojo caoba brillante"
+            },
+            "en": {
+              "description": "Ultra-early firm cherry with crunchy sweet flesh, coveted for early November air-freight export to Asian markets.",
+              "skinColorDescription": "Glossy bright mahogany red"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 44,
+              "endWeek": 47,
+              "regionName": "Ovalle (Limarí) y San Felipe"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 19,
+              "endWeek": 22,
+              "regionName": "San Joaquin Valley (California)"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 18,
+              "endWeek": 21,
+              "regionName": "Murcia y Valle del Ebro"
+            }
+          ]
+        },
+        {
           "name": "Santina",
           "breederOrigin": "Canadá (Summerland)",
           "brixMin": 17.0,
@@ -57,7 +103,7 @@ const String globalCatalogJsonRaw = r'''{
               "country": "Chile",
               "countryCode": "CL",
               "hemisphere": 1,
-              "startWeek": 47,
+              "startWeek": 45,
               "endWeek": 49,
               "regionName": "Valle Central (O'Higgins y Maule)"
             },
@@ -470,6 +516,60 @@ const String globalCatalogJsonRaw = r'''{
       },
       "varieties": [
         {
+          "name": "Flame Seedless",
+          "breederOrigin": "EE.UU. (USDA Fresno)",
+          "brixMin": 16.0,
+          "brixMax": 19.0,
+          "acidityLevel": 5.0,
+          "caliberStandard": "18-22mm",
+          "hexColorSample": "#B71C1C",
+          "imageUrl": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "La uva roja sin semilla que inaugura la temporada de exportación. Bayas redondas crujientes con sabor dulce refrescante.",
+              "skinColorDescription": "Rojo carmesí brillante uniforme"
+            },
+            "en": {
+              "description": "Early crisp red seedless grape kicking off the export shipping window. Round berries with refreshing sweetness.",
+              "skinColorDescription": "Uniform bright crimson red"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 45,
+              "endWeek": 50,
+              "regionName": "Valle de Copiapó y Valle del Huasco"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 21,
+              "endWeek": 27,
+              "regionName": "Coachella Valley (California)"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 28,
+              "endWeek": 33,
+              "regionName": "Murcia y Alicante"
+            },
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 41,
+              "endWeek": 47,
+              "regionName": "Piura"
+            }
+          ]
+        },
+        {
           "name": "Crimson Seedless",
           "breederOrigin": "EE.UU. (USDA Fresno)",
           "brixMin": 18.0,
@@ -703,7 +803,7 @@ const String globalCatalogJsonRaw = r'''{
               "country": "Chile",
               "countryCode": "CL",
               "hemisphere": 1,
-              "startWeek": 46,
+              "startWeek": 45,
               "endWeek": 49,
               "regionName": "Centro-Sur (Ñuble y Biobío)"
             },
@@ -741,7 +841,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.8,
           "caliberStandard": "16-19mm",
           "hexColorSample": "#1F2D52",
-          "imageUrl": "https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1425934398893-310a009a77f9?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "Gran productividad y excepcional sabor dulce y aromático. Firmeza poscosecha superior.",
@@ -833,7 +933,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 6.2,
           "caliberStandard": "18-22mm",
           "hexColorSample": "#23335A",
-          "imageUrl": "https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1425934398893-310a009a77f9?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "Variedad temprana de muy bajo frío con frutos grandes y excelente textura crujiente.",
@@ -1085,8 +1185,8 @@ const String globalCatalogJsonRaw = r'''{
               "country": "Chile",
               "countryCode": "CL",
               "hemisphere": 1,
-              "startWeek": 48,
-              "endWeek": 51,
+              "startWeek": 45,
+              "endWeek": 49,
               "regionName": "Valle de Aconcagua y O'Higgins"
             },
             {
@@ -1774,7 +1874,7 @@ const String globalCatalogJsonRaw = r'''{
               "countryCode": "CL",
               "hemisphere": 1,
               "startWeek": 20,
-              "endWeek": 38,
+              "endWeek": 46,
               "regionName": "Coquimbo y Valparaíso"
             },
             {
@@ -3067,7 +3167,7 @@ const String globalCatalogJsonRaw = r'''{
               "country": "Chile",
               "countryCode": "CL",
               "hemisphere": 1,
-              "startWeek": 48,
+              "startWeek": 46,
               "endWeek": 16,
               "regionName": "Maule (Linares y Parral) y Ñuble"
             },

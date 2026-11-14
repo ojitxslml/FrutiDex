@@ -24,6 +24,15 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
         varietyTranslationsTable.varietyId.equalsExp(varietiesTable.id) &
             varietyTranslationsTable.languageCode.equals(lang),
       ),
+      leftOuterJoin(
+        speciesTable,
+        speciesTable.id.equalsExp(varietiesTable.speciesId),
+      ),
+      leftOuterJoin(
+        speciesTranslationsTable,
+        speciesTranslationsTable.speciesId.equalsExp(varietiesTable.speciesId) &
+            speciesTranslationsTable.languageCode.equals(lang),
+      ),
     ])
       ..where(varietiesTable.speciesId.equals(speciesId));
 
@@ -33,12 +42,16 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
     for (final row in rows) {
       final variety = row.readTable(varietiesTable);
       final translation = row.readTableOrNull(varietyTranslationsTable);
+      final species = row.readTableOrNull(speciesTable);
+      final speciesTranslation = row.readTableOrNull(speciesTranslationsTable);
       final harvestWindows = await _getHarvestWindows(variety.id);
 
       results.add(VarietyWithDetails(
         variety: variety,
         translation: translation,
         harvestWindows: harvestWindows,
+        species: species,
+        speciesTranslation: speciesTranslation,
       ));
     }
     return results;
@@ -52,6 +65,15 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
         varietyTranslationsTable.varietyId.equalsExp(varietiesTable.id) &
             varietyTranslationsTable.languageCode.equals(lang),
       ),
+      leftOuterJoin(
+        speciesTable,
+        speciesTable.id.equalsExp(varietiesTable.speciesId),
+      ),
+      leftOuterJoin(
+        speciesTranslationsTable,
+        speciesTranslationsTable.speciesId.equalsExp(varietiesTable.speciesId) &
+            speciesTranslationsTable.languageCode.equals(lang),
+      ),
     ])
       ..where(varietiesTable.id.equals(id));
 
@@ -60,12 +82,16 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
 
     final variety = row.readTable(varietiesTable);
     final translation = row.readTableOrNull(varietyTranslationsTable);
+    final species = row.readTableOrNull(speciesTable);
+    final speciesTranslation = row.readTableOrNull(speciesTranslationsTable);
     final harvestWindows = await _getHarvestWindows(variety.id);
 
     return VarietyWithDetails(
       variety: variety,
       translation: translation,
       harvestWindows: harvestWindows,
+      species: species,
+      speciesTranslation: speciesTranslation,
     );
   }
 
@@ -99,6 +125,15 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
         varietyTranslationsTable.varietyId.equalsExp(varietiesTable.id) &
             varietyTranslationsTable.languageCode.equals(lang),
       ),
+      leftOuterJoin(
+        speciesTable,
+        speciesTable.id.equalsExp(varietiesTable.speciesId),
+      ),
+      leftOuterJoin(
+        speciesTranslationsTable,
+        speciesTranslationsTable.speciesId.equalsExp(varietiesTable.speciesId) &
+            speciesTranslationsTable.languageCode.equals(lang),
+      ),
     ])
       ..where(varietiesTable.id.isIn(varietyIds));
 
@@ -107,12 +142,16 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
     for (final row in rows) {
       final variety = row.readTable(varietiesTable);
       final translation = row.readTableOrNull(varietyTranslationsTable);
+      final species = row.readTableOrNull(speciesTable);
+      final speciesTranslation = row.readTableOrNull(speciesTranslationsTable);
       final hvWindows = await _getHarvestWindows(variety.id);
 
       results.add(VarietyWithDetails(
         variety: variety,
         translation: translation,
         harvestWindows: hvWindows,
+        species: species,
+        speciesTranslation: speciesTranslation,
       ));
     }
     return results;
@@ -129,6 +168,15 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
         varietyTranslationsTable.varietyId.equalsExp(varietiesTable.id) &
             varietyTranslationsTable.languageCode.equals(lang),
       ),
+      leftOuterJoin(
+        speciesTable,
+        speciesTable.id.equalsExp(varietiesTable.speciesId),
+      ),
+      leftOuterJoin(
+        speciesTranslationsTable,
+        speciesTranslationsTable.speciesId.equalsExp(varietiesTable.speciesId) &
+            speciesTranslationsTable.languageCode.equals(lang),
+      ),
     ])
       ..where(
         varietiesTable.name.like(pattern) |
@@ -141,12 +189,16 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
     for (final row in rows) {
       final variety = row.readTable(varietiesTable);
       final translation = row.readTableOrNull(varietyTranslationsTable);
+      final species = row.readTableOrNull(speciesTable);
+      final speciesTranslation = row.readTableOrNull(speciesTranslationsTable);
       final harvestWindows = await _getHarvestWindows(variety.id);
 
       results.add(VarietyWithDetails(
         variety: variety,
         translation: translation,
         harvestWindows: harvestWindows,
+        species: species,
+        speciesTranslation: speciesTranslation,
       ));
     }
     return results;
@@ -165,15 +217,21 @@ class VarietyWithDetails {
   final VarietiesTableData variety;
   final VarietyTranslationsTableData? translation;
   final List<HarvestWindowsTableData> harvestWindows;
+  final SpeciesTableData? species;
+  final SpeciesTranslationsTableData? speciesTranslation;
 
   VarietyWithDetails({
     required this.variety,
     this.translation,
     this.harvestWindows = const [],
+    this.species,
+    this.speciesTranslation,
   });
 
   String get name => variety.name;
   String? get description => translation?.description;
   String? get skinColorDescription => translation?.skinColorDescription;
+  String? get speciesCommonName => speciesTranslation?.commonName;
+  String? get speciesIconName => species?.iconName;
 }
 

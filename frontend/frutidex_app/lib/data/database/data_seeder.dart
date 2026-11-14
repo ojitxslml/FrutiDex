@@ -14,8 +14,8 @@ class DataSeeder {
         .getSingle();
     final count = varietyCountQuery.read(db.varietiesTable.id.count()) ?? 0;
 
-    // Si ya tiene las 64 variedades del catálogo global y no se fuerza, salir
-    if (count >= 64 && !force) return;
+    // Si ya tiene las 66 variedades del catálogo global y no se fuerza, salir
+    if (count >= 66 && !force) return;
 
     final now = DateTime.now();
     final dynamic catalog = jsonDecode(globalCatalogJsonRaw);

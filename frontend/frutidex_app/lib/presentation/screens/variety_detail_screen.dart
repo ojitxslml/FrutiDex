@@ -115,24 +115,49 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Origen y Obtentor
-                          if (variety.breederOrigin != null) ...[
-                            Row(
-                              children: [
+                          // Especie y Origen
+                          Row(
+                            children: [
+                              if (variety.speciesCommonName != null) ...[
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(
+                                      color: AppColors.primary.withValues(alpha: 0.25),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    variety.speciesCommonName!.toUpperCase(),
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.5,
+                                      color: AppColors.primaryDark,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                              if (variety.breederOrigin != null) ...[
                                 const Icon(Icons.location_on, size: 16, color: AppColors.accent),
                                 const SizedBox(width: 4),
-                                Text(
-                                  variety.breederOrigin!,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.textSecondary,
+                                Expanded(
+                                  child: Text(
+                                    variety.breederOrigin!,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                               ],
-                            ),
-                            const SizedBox(height: 12),
-                          ],
+                            ],
+                          ),
+                          const SizedBox(height: 12),
 
                           // Color de piel
                           Container(
