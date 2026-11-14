@@ -8,6 +8,7 @@ import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/species/species_bloc.dart';
 import '../bloc/variety/variety_bloc.dart';
 import '../widgets/country_selector_sheet.dart';
+import '../widgets/language_selector_button.dart';
 import '../widgets/species_card_large.dart';
 import '../widgets/variety_card.dart';
 import 'species_varieties_screen.dart';
@@ -36,6 +37,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
       appBar: AppBar(
         title: const Text('FrutiDex'),
         actions: const [
+          LanguageSelectorButton(),
+          SizedBox(width: 8),
           CountrySelectorButton(),
           SizedBox(width: 12),
         ],

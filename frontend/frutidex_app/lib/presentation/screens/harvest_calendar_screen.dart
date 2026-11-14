@@ -7,6 +7,7 @@ import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/harvest_calendar/harvest_calendar_bloc.dart';
 import '../bloc/variety/variety_bloc.dart';
 import '../widgets/country_selector_sheet.dart';
+import '../widgets/language_selector_button.dart';
 import '../widgets/variety_card.dart';
 import 'variety_detail_screen.dart';
 
@@ -19,6 +20,8 @@ class HarvestCalendarScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Calendario de Cosecha'),
         actions: const [
+          LanguageSelectorButton(),
+          SizedBox(width: 8),
           CountrySelectorButton(),
           SizedBox(width: 12),
         ],

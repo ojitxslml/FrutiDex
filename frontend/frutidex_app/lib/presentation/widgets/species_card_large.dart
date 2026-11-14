@@ -157,6 +157,36 @@ class SpeciesCardLarge extends StatelessWidget {
         return AppColors.blueberry;
       case 'avocado':
         return AppColors.avocado;
+      case 'peach':
+        return AppColors.peach;
+      case 'pear':
+        return AppColors.pear;
+      case 'plum':
+        return AppColors.plum;
+      case 'apricot':
+        return AppColors.apricot;
+      case 'orange':
+        return AppColors.orange;
+      case 'lemon':
+        return AppColors.lemon;
+      case 'mandarin':
+        return AppColors.mandarin;
+      case 'mango':
+        return AppColors.mango;
+      case 'strawberry':
+        return AppColors.strawberry;
+      case 'banana':
+        return AppColors.banana;
+      case 'pineapple':
+        return AppColors.pineapple;
+      case 'fig':
+        return AppColors.fig;
+      case 'olive':
+        return AppColors.olive;
+      case 'almond':
+        return AppColors.almond;
+      case 'grapefruit':
+        return AppColors.grapefruit;
       default:
         return AppColors.primary;
     }
@@ -174,6 +204,36 @@ class SpeciesCardLarge extends StatelessWidget {
         return 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80';
       case 'avocado':
         return 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80';
+      case 'peach':
+        return 'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=80';
+      case 'pear':
+        return 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=600&q=80';
+      case 'plum':
+        return 'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=600&q=80';
+      case 'apricot':
+        return 'https://images.unsplash.com/photo-1501746877-14782df58970?auto=format&fit=crop&w=600&q=80';
+      case 'orange':
+        return 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80';
+      case 'lemon':
+        return 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80';
+      case 'mandarin':
+        return 'https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80';
+      case 'mango':
+        return 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80';
+      case 'strawberry':
+        return 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80';
+      case 'banana':
+        return 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80';
+      case 'pineapple':
+        return 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80';
+      case 'fig':
+        return 'https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=600&q=80';
+      case 'olive':
+        return 'https://images.unsplash.com/photo-1541256942802-7b299b483ae8?auto=format&fit=crop&w=600&q=80';
+      case 'almond':
+        return 'https://images.unsplash.com/photo-1508061252224-23757423b363?auto=format&fit=crop&w=600&q=80';
+      case 'grapefruit':
+        return 'https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=600&q=80';
       default:
         return 'https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?auto=format&fit=crop&w=600&q=80';
     }

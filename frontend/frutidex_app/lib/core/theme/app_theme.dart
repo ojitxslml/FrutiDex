@@ -29,6 +29,21 @@ class AppColors {
   static const Color grape = Color(0xFFA32842);
   static const Color blueberry = Color(0xFF2B3A67);
   static const Color avocado = Color(0xFF384E29);
+  static const Color peach = Color(0xFFE57373);
+  static const Color pear = Color(0xFF7CB342);
+  static const Color plum = Color(0xFF4A154B);
+  static const Color apricot = Color(0xFFFB8C00);
+  static const Color orange = Color(0xFFEF6C00);
+  static const Color lemon = Color(0xFFF9A825);
+  static const Color mandarin = Color(0xFFFF9800);
+  static const Color mango = Color(0xFFFFA000);
+  static const Color strawberry = Color(0xFFC2185B);
+  static const Color banana = Color(0xFFFBC02D);
+  static const Color pineapple = Color(0xFFE65100);
+  static const Color fig = Color(0xFF6A1B9A);
+  static const Color olive = Color(0xFF558B2F);
+  static const Color almond = Color(0xFF8D6E63);
+  static const Color grapefruit = Color(0xFFF06292);
 
   // Utilidad
   static const Color divider = Color(0xFFE0E0E0);

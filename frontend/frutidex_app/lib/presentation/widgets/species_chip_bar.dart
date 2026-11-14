@@ -76,6 +76,36 @@ class SpeciesChipBar extends StatelessWidget {
         return AppColors.blueberry;
       case 'avocado':
         return AppColors.avocado;
+      case 'peach':
+        return AppColors.peach;
+      case 'pear':
+        return AppColors.pear;
+      case 'plum':
+        return AppColors.plum;
+      case 'apricot':
+        return AppColors.apricot;
+      case 'orange':
+        return AppColors.orange;
+      case 'lemon':
+        return AppColors.lemon;
+      case 'mandarin':
+        return AppColors.mandarin;
+      case 'mango':
+        return AppColors.mango;
+      case 'strawberry':
+        return AppColors.strawberry;
+      case 'banana':
+        return AppColors.banana;
+      case 'pineapple':
+        return AppColors.pineapple;
+      case 'fig':
+        return AppColors.fig;
+      case 'olive':
+        return AppColors.olive;
+      case 'almond':
+        return AppColors.almond;
+      case 'grapefruit':
+        return AppColors.grapefruit;
       default:
         return AppColors.primary;
     }
@@ -93,6 +123,36 @@ class SpeciesChipBar extends StatelessWidget {
         return Icons.brightness_1;
       case 'avocado':
         return Icons.eco;
+      case 'peach':
+        return Icons.favorite;
+      case 'pear':
+        return Icons.eco_outlined;
+      case 'plum':
+        return Icons.lens;
+      case 'apricot':
+        return Icons.wb_sunny;
+      case 'orange':
+        return Icons.circle_outlined;
+      case 'lemon':
+        return Icons.local_florist;
+      case 'mandarin':
+        return Icons.album;
+      case 'mango':
+        return Icons.terrain;
+      case 'strawberry':
+        return Icons.change_history;
+      case 'banana':
+        return Icons.nightlight_round;
+      case 'pineapple':
+        return Icons.nature;
+      case 'fig':
+        return Icons.flare;
+      case 'olive':
+        return Icons.opacity;
+      case 'almond':
+        return Icons.scatter_plot;
+      case 'grapefruit':
+        return Icons.donut_large;
       default:
         return Icons.spa;
     }

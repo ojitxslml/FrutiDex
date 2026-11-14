@@ -9,6 +9,7 @@ import 'domain/repositories/catalog_repository.dart';
 import 'presentation/bloc/country/country_cubit.dart';
 import 'presentation/bloc/favorites/favorites_bloc.dart';
 import 'presentation/bloc/harvest_calendar/harvest_calendar_bloc.dart';
+import 'presentation/bloc/language/language_cubit.dart';
 import 'presentation/bloc/species/species_bloc.dart';
 import 'presentation/bloc/variety/variety_bloc.dart';
 import 'presentation/screens/home_screen.dart';
@@ -42,6 +43,9 @@ class FrutiDexApp extends StatelessWidget {
       ],
       child: MultiBlocProvider(
         providers: [
+          BlocProvider<LanguageCubit>(
+            create: (_) => LanguageCubit(),
+          ),
           BlocProvider<CountryCubit>(
             create: (_) => CountryCubit(),
           ),
