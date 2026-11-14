@@ -39,15 +39,15 @@ public static class DbSeeder
             await context.SaveChangesAsync();
         }
 
-        // 2. Catálogo Global de Especies y Variedades (20 especies de la FAO)
-        var speciesCount = await context.Species.CountAsync();
-        if (speciesCount < 20)
+        // 2. Catálogo Global de Especies y Variedades (20 especies y 52 variedades)
+        var varietyCount = await context.Varieties.CountAsync();
+        if (varietyCount < 50)
         {
             var jsonPath = FindCatalogJsonPath();
             if (File.Exists(jsonPath))
             {
                 // Limpiar catálogo anterior si existe
-                if (speciesCount > 0)
+                if (varietyCount > 0)
                 {
                     context.HarvestWindows.RemoveRange(context.HarvestWindows);
                     context.VarietyTranslations.RemoveRange(context.VarietyTranslations);

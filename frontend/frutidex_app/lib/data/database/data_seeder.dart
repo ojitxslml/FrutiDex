@@ -9,13 +9,13 @@ class DataSeeder {
   DataSeeder(this.db);
 
   Future<void> seedIfEmpty({bool force = false}) async {
-    final speciesCountQuery = await (db.selectOnly(db.speciesTable)
-          ..addColumns([db.speciesTable.id.count()]))
+    final varietyCountQuery = await (db.selectOnly(db.varietiesTable)
+          ..addColumns([db.varietiesTable.id.count()]))
         .getSingle();
-    final count = speciesCountQuery.read(db.speciesTable.id.count()) ?? 0;
+    final count = varietyCountQuery.read(db.varietiesTable.id.count()) ?? 0;
 
-    // Si ya tiene todas las 20 especies del catálogo y no se fuerza, salir
-    if (count >= 20 && !force) return;
+    // Si ya tiene las 52 variedades del catálogo global y no se fuerza, salir
+    if (count >= 50 && !force) return;
 
     final now = DateTime.now();
     final dynamic catalog = jsonDecode(globalCatalogJsonRaw);
