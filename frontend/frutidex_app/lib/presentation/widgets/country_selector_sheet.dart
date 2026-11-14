@@ -106,21 +106,27 @@ class _CountryPickerModal extends StatefulWidget {
 
 class _CountryPickerModalState extends State<_CountryPickerModal> {
   final TextEditingController _searchController = TextEditingController();
-  List<CountryInfo> _filteredCountries = CountryInfo.supportedCountries;
+  bool _onlyWithData = true;
+  late List<CountryInfo> _filteredCountries;
 
   @override
   void initState() {
     super.initState();
+    _filteredCountries = CountryInfo.supportedCountries.where((c) => c.hasCommercialData).toList();
     _searchController.addListener(_filter);
   }
 
   void _filter() {
     final query = _searchController.text.trim().toLowerCase();
     setState(() {
+      final baseList = _onlyWithData
+          ? CountryInfo.supportedCountries.where((c) => c.hasCommercialData).toList()
+          : CountryInfo.supportedCountries;
+
       if (query.isEmpty) {
-        _filteredCountries = CountryInfo.supportedCountries;
+        _filteredCountries = baseList;
       } else {
-        _filteredCountries = CountryInfo.supportedCountries.where((c) {
+        _filteredCountries = baseList.where((c) {
           return c.getName(widget.lang).toLowerCase().contains(query) ||
               c.nameEs.toLowerCase().contains(query) ||
               c.nameEn.toLowerCase().contains(query) ||
@@ -147,7 +153,7 @@ class _CountryPickerModalState extends State<_CountryPickerModal> {
 
     return SafeArea(
       child: Container(
-        height: MediaQuery.of(context).size.height * 0.75,
+        height: MediaQuery.of(context).size.height * 0.78,
         padding: const EdgeInsets.only(top: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +198,58 @@ class _CountryPickerModalState extends State<_CountryPickerModal> {
                 ),
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
+
+            // Filtros de categoría de países (Activos vs Todos)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: [
+                  ChoiceChip(
+                    label: Text(
+                      isSpanish ? 'Productores Activos (19)' : 'Active Producers (19)',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: _onlyWithData ? FontWeight.w800 : FontWeight.w500,
+                      ),
+                    ),
+                    selected: _onlyWithData,
+                    onSelected: (val) {
+                      setState(() {
+                        _onlyWithData = true;
+                        _filter();
+                      });
+                    },
+                    selectedColor: AppColors.primary.withValues(alpha: 0.15),
+                    labelStyle: TextStyle(
+                      color: _onlyWithData ? AppColors.primary : AppColors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  ChoiceChip(
+                    label: Text(
+                      isSpanish ? 'Todos (Red FAO)' : 'All Countries (FAO)',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: !_onlyWithData ? FontWeight.w800 : FontWeight.w500,
+                      ),
+                    ),
+                    selected: !_onlyWithData,
+                    onSelected: (val) {
+                      setState(() {
+                        _onlyWithData = false;
+                        _filter();
+                      });
+                    },
+                    selectedColor: AppColors.primary.withValues(alpha: 0.15),
+                    labelStyle: TextStyle(
+                      color: !_onlyWithData ? AppColors.primary : AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
 
             // Buscador de países
             Padding(
@@ -241,6 +298,10 @@ class _CountryPickerModalState extends State<_CountryPickerModal> {
                             ? (isSpanish ? 'Hemisferio Sur (Nov - Abr)' : 'Southern Hemisphere (Nov - Apr)')
                             : (isSpanish ? 'Hemisferio Norte (May - Oct)' : 'Northern Hemisphere (May - Oct)');
 
+                        final subtitleText = country.hasCommercialData
+                            ? '${country.code} • $hemisphereText • ${country.mainRegion ?? ""}'
+                            : '${country.code} • $hemisphereText • Red FAO (sin variedades)';
+
                         return ListTile(
                           leading: Text(
                             country.flag,
@@ -254,12 +315,35 @@ class _CountryPickerModalState extends State<_CountryPickerModal> {
                             ),
                           ),
                           subtitle: Text(
-                            '${country.code} • $hemisphereText',
+                            subtitleText,
                             style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          trailing: isSelected
-                              ? const Icon(Icons.check_circle, color: AppColors.primary)
-                              : null,
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (country.hasCommercialData)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    '${country.activeVarieties} var.',
+                                    style: const TextStyle(
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
+                                ),
+                              if (isSelected) ...[
+                                const SizedBox(width: 8),
+                                const Icon(Icons.check_circle, color: AppColors.primary),
+                              ],
+                            ],
+                          ),
                           onTap: () => widget.onSelect(country),
                         );
                       },

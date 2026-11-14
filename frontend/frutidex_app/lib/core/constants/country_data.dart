@@ -3,13 +3,24 @@ class CountryInfo {
   final String nameEs;
   final String nameEn;
   final int defaultHemisphere; // 1 = South, 2 = North
+  final int activeVarieties;
+  final String? mainRegion;
+  final double? latitude;
+  final double? longitude;
 
   const CountryInfo({
     required this.code,
     required this.nameEs,
     required this.nameEn,
     required this.defaultHemisphere,
+    this.activeVarieties = 0,
+    this.mainRegion,
+    this.latitude,
+    this.longitude,
   });
+
+  /// Indica si el país tiene datos comerciales de cosecha en FrutiDex
+  bool get hasCommercialData => activeVarieties > 0;
 
   /// Bandera dinámica generada mediante símbolos indicadores regionales Unicode
   String get flag {
@@ -28,23 +39,26 @@ class CountryInfo {
   String get name => nameEs;
 
   static const List<CountryInfo> supportedCountries = [
-    // --- Principales Productores y Exportadores Mundiales ---
-    CountryInfo(code: 'CL', nameEs: 'Chile', nameEn: 'Chile', defaultHemisphere: 1),
-    CountryInfo(code: 'ES', nameEs: 'España', nameEn: 'Spain', defaultHemisphere: 2),
-    CountryInfo(code: 'PE', nameEs: 'Perú', nameEn: 'Peru', defaultHemisphere: 1),
-    CountryInfo(code: 'AR', nameEs: 'Argentina', nameEn: 'Argentina', defaultHemisphere: 1),
-    CountryInfo(code: 'US', nameEs: 'Estados Unidos', nameEn: 'United States', defaultHemisphere: 2),
-    CountryInfo(code: 'MX', nameEs: 'México', nameEn: 'Mexico', defaultHemisphere: 2),
-    CountryInfo(code: 'BR', nameEs: 'Brasil', nameEn: 'Brazil', defaultHemisphere: 1),
-    CountryInfo(code: 'IT', nameEs: 'Italia', nameEn: 'Italy', defaultHemisphere: 2),
-    CountryInfo(code: 'FR', nameEs: 'Francia', nameEn: 'France', defaultHemisphere: 2),
-    CountryInfo(code: 'ZA', nameEs: 'Sudáfrica', nameEn: 'South Africa', defaultHemisphere: 1),
-    CountryInfo(code: 'AU', nameEs: 'Australia', nameEn: 'Australia', defaultHemisphere: 1),
-    CountryInfo(code: 'NZ', nameEs: 'Nueva Zelanda', nameEn: 'New Zealand', defaultHemisphere: 1),
-    CountryInfo(code: 'TR', nameEs: 'Turquía', nameEn: 'Turkey', defaultHemisphere: 2),
-    CountryInfo(code: 'GR', nameEs: 'Grecia', nameEn: 'Greece', defaultHemisphere: 2),
-    CountryInfo(code: 'PT', nameEs: 'Portugal', nameEn: 'Portugal', defaultHemisphere: 2),
-    CountryInfo(code: 'DE', nameEs: 'Alemania', nameEn: 'Germany', defaultHemisphere: 2),
+    // --- Principales Productores y Exportadores Mundiales con Catálogo Activo ---
+    CountryInfo(code: 'CL', nameEs: 'Chile', nameEn: 'Chile', defaultHemisphere: 1, activeVarieties: 56, mainRegion: 'Valle Central (Curicó/O\'Higgins)', latitude: -34.98, longitude: -71.24),
+    CountryInfo(code: 'ES', nameEs: 'España', nameEn: 'Spain', defaultHemisphere: 2, activeVarieties: 51, mainRegion: 'Murcia y Valle del Ebro', latitude: 37.99, longitude: -1.13),
+    CountryInfo(code: 'US', nameEs: 'Estados Unidos', nameEn: 'United States', defaultHemisphere: 2, activeVarieties: 38, mainRegion: 'California Central Valley', latitude: 36.74, longitude: -119.78),
+    CountryInfo(code: 'AR', nameEs: 'Argentina', nameEn: 'Argentina', defaultHemisphere: 1, activeVarieties: 33, mainRegion: 'Mendoza y Alto Valle', latitude: -39.03, longitude: -67.58),
+    CountryInfo(code: 'MX', nameEs: 'México', nameEn: 'Mexico', defaultHemisphere: 2, activeVarieties: 32, mainRegion: 'Chihuahua, Michoacán y Sonora', latitude: 28.40, longitude: -106.86),
+    CountryInfo(code: 'IT', nameEs: 'Italia', nameEn: 'Italy', defaultHemisphere: 2, activeVarieties: 23, mainRegion: 'Trentino y Emilia-Romaña', latitude: 44.83, longitude: 11.62),
+    CountryInfo(code: 'PE', nameEs: 'Perú', nameEn: 'Peru', defaultHemisphere: 1, activeVarieties: 20, mainRegion: 'Valle de Ica y Piura', latitude: -14.06, longitude: -75.72),
+    CountryInfo(code: 'ZA', nameEs: 'Sudáfrica', nameEn: 'South Africa', defaultHemisphere: 1, activeVarieties: 19, mainRegion: 'Western Cape (Ceres)', latitude: -33.37, longitude: 19.31),
+    CountryInfo(code: 'BR', nameEs: 'Brasil', nameEn: 'Brazil', defaultHemisphere: 1, activeVarieties: 13, mainRegion: 'São Joaquim y Petrolina', latitude: -9.39, longitude: -40.50),
+    CountryInfo(code: 'AU', nameEs: 'Australia', nameEn: 'Australia', defaultHemisphere: 1, activeVarieties: 8, mainRegion: 'Victoria y Tasmania', latitude: -36.38, longitude: 145.40),
+    CountryInfo(code: 'FR', nameEs: 'Francia', nameEn: 'France', defaultHemisphere: 2, activeVarieties: 8, mainRegion: 'Valle del Loira y Aquitania', latitude: 47.21, longitude: -1.55),
+    CountryInfo(code: 'TR', nameEs: 'Turquía', nameEn: 'Turkey', defaultHemisphere: 2, activeVarieties: 7, mainRegion: 'Malatya y Antalya', latitude: 38.35, longitude: 38.30),
+    CountryInfo(code: 'NZ', nameEs: 'Nueva Zelanda', nameEn: 'New Zealand', defaultHemisphere: 1, activeVarieties: 6, mainRegion: 'Bay of Plenty y Hawke\'s Bay', latitude: -37.75, longitude: 176.32),
+    CountryInfo(code: 'CO', nameEs: 'Colombia', nameEn: 'Colombia', defaultHemisphere: 2, activeVarieties: 6, mainRegion: 'Antioquia y Tolima', latitude: 6.24, longitude: -75.58),
+    CountryInfo(code: 'EC', nameEs: 'Ecuador', nameEn: 'Ecuador', defaultHemisphere: 1, activeVarieties: 6, mainRegion: 'Guayas y Los Ríos', latitude: -2.18, longitude: -79.92),
+    CountryInfo(code: 'MA', nameEs: 'Marruecos', nameEn: 'Morocco', defaultHemisphere: 2, activeVarieties: 2, mainRegion: 'Berkane y Souss', latitude: 30.42, longitude: -9.60),
+    CountryInfo(code: 'PT', nameEs: 'Portugal', nameEn: 'Portugal', defaultHemisphere: 2, activeVarieties: 1, mainRegion: 'Alentejo', latitude: 38.01, longitude: -7.86),
+    CountryInfo(code: 'GR', nameEs: 'Grecia', nameEn: 'Greece', defaultHemisphere: 2, activeVarieties: 1, mainRegion: 'Pieria y Creta', latitude: 35.24, longitude: 24.80),
+    CountryInfo(code: 'DE', nameEs: 'Alemania', nameEn: 'Germany', defaultHemisphere: 2, activeVarieties: 1, mainRegion: 'Altes Land y Bodensee', latitude: 53.53, longitude: 9.68),
 
     // --- Países de la Red Oficial FAO Crop Calendar ---
     CountryInfo(code: 'DZ', nameEs: 'Argelia', nameEn: 'Algeria', defaultHemisphere: 2),

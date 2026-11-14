@@ -200,6 +200,22 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 22,
               "endWeek": 26,
               "regionName": "Puglia (Turi) y Módena (Vignola)"
+            },
+            {
+              "country": "Australia",
+              "countryCode": "AU",
+              "hemisphere": 1,
+              "startWeek": 51,
+              "endWeek": 4,
+              "regionName": "Tasmania (Huon Valley)"
+            },
+            {
+              "country": "Nueva Zelanda",
+              "countryCode": "NZ",
+              "hemisphere": 1,
+              "startWeek": 51,
+              "endWeek": 4,
+              "regionName": "Central Otago (Cromwell)"
             }
           ]
         },
@@ -420,6 +436,22 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 33,
               "endWeek": 37,
               "regionName": "Valle del Loira y Provenza"
+            },
+            {
+              "country": "Australia",
+              "countryCode": "AU",
+              "hemisphere": 1,
+              "startWeek": 6,
+              "endWeek": 10,
+              "regionName": "Victoria (Goulburn Valley)"
+            },
+            {
+              "country": "Nueva Zelanda",
+              "countryCode": "NZ",
+              "hemisphere": 1,
+              "startWeek": 7,
+              "endWeek": 12,
+              "regionName": "Hawke's Bay"
             }
           ]
         },
@@ -576,6 +608,14 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 39,
               "endWeek": 43,
               "regionName": "Alto Adige y Véneto"
+            },
+            {
+              "country": "Nueva Zelanda",
+              "countryCode": "NZ",
+              "hemisphere": 1,
+              "startWeek": 12,
+              "endWeek": 16,
+              "regionName": "Nelson y Hawke's Bay"
             }
           ]
         },
@@ -646,6 +686,14 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 38,
               "endWeek": 42,
               "regionName": "Trentino"
+            },
+            {
+              "country": "Australia",
+              "countryCode": "AU",
+              "hemisphere": 1,
+              "startWeek": 10,
+              "endWeek": 14,
+              "regionName": "New South Wales (Orange y Batlow)"
             }
           ]
         }
@@ -750,6 +798,14 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 48,
               "endWeek": 4,
               "regionName": "Orange River y Hex River Valley"
+            },
+            {
+              "country": "Australia",
+              "countryCode": "AU",
+              "hemisphere": 1,
+              "startWeek": 2,
+              "endWeek": 8,
+              "regionName": "Sunraysia (Victoria y Riverland)"
             }
           ]
         },
@@ -1344,6 +1400,30 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 12,
               "endWeek": 32,
               "regionName": "Limpopo y Mpumalanga"
+            },
+            {
+              "country": "Australia",
+              "countryCode": "AU",
+              "hemisphere": 1,
+              "startWeek": 18,
+              "endWeek": 36,
+              "regionName": "Queensland y Western Australia"
+            },
+            {
+              "country": "Nueva Zelanda",
+              "countryCode": "NZ",
+              "hemisphere": 1,
+              "startWeek": 36,
+              "endWeek": 12,
+              "regionName": "Bay of Plenty y Northland"
+            },
+            {
+              "country": "Ecuador",
+              "countryCode": "EC",
+              "hemisphere": 1,
+              "startWeek": 32,
+              "endWeek": 48,
+              "regionName": "Pichincha e Imbabura"
             }
           ]
         },
@@ -2270,6 +2350,14 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 10,
               "endWeek": 24,
               "regionName": "Sicilia y Calabria"
+            },
+            {
+              "country": "Australia",
+              "countryCode": "AU",
+              "hemisphere": 1,
+              "startWeek": 26,
+              "endWeek": 40,
+              "regionName": "Riverina y Riverland"
             }
           ]
         },
@@ -2452,6 +2540,14 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 16,
               "endWeek": 36,
               "regionName": "Eastern Cape (Sundays River)"
+            },
+            {
+              "country": "Colombia",
+              "countryCode": "CO",
+              "hemisphere": 2,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Santander y Caldas"
             }
           ]
         },
@@ -2806,6 +2902,22 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 36,
               "endWeek": 50,
               "regionName": "Bahía (Juazeiro) y Petrolina"
+            },
+            {
+              "country": "Colombia",
+              "countryCode": "CO",
+              "hemisphere": 2,
+              "startWeek": 44,
+              "endWeek": 4,
+              "regionName": "Tolima y Cundinamarca"
+            },
+            {
+              "country": "Ecuador",
+              "countryCode": "EC",
+              "hemisphere": 1,
+              "startWeek": 42,
+              "endWeek": 2,
+              "regionName": "Guayas"
             }
           ]
         },
@@ -2852,6 +2964,22 @@ const String globalCatalogJsonRaw = r'''{
               "startWeek": 40,
               "endWeek": 50,
               "regionName": "Valle de San Francisco"
+            },
+            {
+              "country": "Colombia",
+              "countryCode": "CO",
+              "hemisphere": 2,
+              "startWeek": 18,
+              "endWeek": 34,
+              "regionName": "Tolima y Cundinamarca"
+            },
+            {
+              "country": "Ecuador",
+              "countryCode": "EC",
+              "hemisphere": 1,
+              "startWeek": 40,
+              "endWeek": 52,
+              "regionName": "Guayas"
             }
           ]
         }

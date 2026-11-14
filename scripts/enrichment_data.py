@@ -11,7 +11,9 @@ ADDITIONAL_HARVEST_WINDOWS = {
         {"country": "Turquía", "countryCode": "TR", "hemisphere": 2, "startWeek": 22, "endWeek": 25, "regionName": "Esmirna y Manisa"}
     ],
     ("Cereza", "Lapins"): [
-        {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 22, "endWeek": 26, "regionName": "Puglia (Turi) y Módena (Vignola)"}
+        {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 22, "endWeek": 26, "regionName": "Puglia (Turi) y Módena (Vignola)"},
+        {"country": "Australia", "countryCode": "AU", "hemisphere": 1, "startWeek": 51, "endWeek": 4, "regionName": "Tasmania (Huon Valley)"},
+        {"country": "Nueva Zelanda", "countryCode": "NZ", "hemisphere": 1, "startWeek": 51, "endWeek": 4, "regionName": "Central Otago (Cromwell)"}
     ],
     ("Cereza", "Regina"): [
         {"country": "Argentina", "countryCode": "AR", "hemisphere": 1, "startWeek": 52, "endWeek": 4, "regionName": "Los Antiguos (Santa Cruz) y Valle de Uco"},
@@ -24,7 +26,9 @@ ADDITIONAL_HARVEST_WINDOWS = {
         {"country": "Brasil", "countryCode": "BR", "hemisphere": 1, "startWeek": 4, "endWeek": 9, "regionName": "São Joaquim (SC) y Vacaria (RS)"},
         {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 33, "endWeek": 37, "regionName": "Trentino-Alto Adige (Tirol del Sur)"},
         {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 4, "endWeek": 8, "regionName": "Western Cape (Ceres y Elgin)"},
-        {"country": "Francia", "countryCode": "FR", "hemisphere": 2, "startWeek": 33, "endWeek": 37, "regionName": "Valle del Loira y Provenza"}
+        {"country": "Francia", "countryCode": "FR", "hemisphere": 2, "startWeek": 33, "endWeek": 37, "regionName": "Valle del Loira y Provenza"},
+        {"country": "Australia", "countryCode": "AU", "hemisphere": 1, "startWeek": 6, "endWeek": 10, "regionName": "Victoria (Goulburn Valley)"},
+        {"country": "Nueva Zelanda", "countryCode": "NZ", "hemisphere": 1, "startWeek": 7, "endWeek": 12, "regionName": "Hawke's Bay"}
     ],
     ("Manzana", "Cripps Pink (Pink Lady)"): [
         {"country": "México", "countryCode": "MX", "hemisphere": 2, "startWeek": 38, "endWeek": 44, "regionName": "Chihuahua (Cuauhtémoc y Namiquipa)"},
@@ -35,11 +39,13 @@ ADDITIONAL_HARVEST_WINDOWS = {
     ("Manzana", "Fuji"): [
         {"country": "Argentina", "countryCode": "AR", "hemisphere": 1, "startWeek": 10, "endWeek": 14, "regionName": "Alto Valle de Río Negro"},
         {"country": "Brasil", "countryCode": "BR", "hemisphere": 1, "startWeek": 12, "endWeek": 16, "regionName": "São Joaquim (Santa Catarina)"},
-        {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 39, "endWeek": 43, "regionName": "Alto Adige y Véneto"}
+        {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 39, "endWeek": 43, "regionName": "Alto Adige y Véneto"},
+        {"country": "Nueva Zelanda", "countryCode": "NZ", "hemisphere": 1, "startWeek": 12, "endWeek": 16, "regionName": "Nelson y Hawke's Bay"}
     ],
     ("Manzana", "Granny Smith"): [
         {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 10, "endWeek": 14, "regionName": "Elgin (Western Cape)"},
-        {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 38, "endWeek": 42, "regionName": "Trentino"}
+        {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 38, "endWeek": 42, "regionName": "Trentino"},
+        {"country": "Australia", "countryCode": "AU", "hemisphere": 1, "startWeek": 10, "endWeek": 14, "regionName": "New South Wales (Orange y Batlow)"}
     ],
 
     # 3. UVA DE MESA
@@ -47,7 +53,8 @@ ADDITIONAL_HARVEST_WINDOWS = {
         {"country": "México", "countryCode": "MX", "hemisphere": 2, "startWeek": 19, "endWeek": 25, "regionName": "Hermosillo, Pesqueira y Caborca (Sonora)"},
         {"country": "Argentina", "countryCode": "AR", "hemisphere": 1, "startWeek": 48, "endWeek": 4, "regionName": "San Juan (Valle de Tulum)"},
         {"country": "Brasil", "countryCode": "BR", "hemisphere": 1, "startWeek": 36, "endWeek": 48, "regionName": "Valle del São Francisco (Petrolina)"},
-        {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 48, "endWeek": 4, "regionName": "Orange River y Hex River Valley"}
+        {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 48, "endWeek": 4, "regionName": "Orange River y Hex River Valley"},
+        {"country": "Australia", "countryCode": "AU", "hemisphere": 1, "startWeek": 2, "endWeek": 8, "regionName": "Sunraysia (Victoria y Riverland)"}
     ],
     ("Uva de Mesa", "Crimson Seedless"): [
         {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 4, "endWeek": 12, "regionName": "Hex River Valley (Western Cape)"}
@@ -79,7 +86,10 @@ ADDITIONAL_HARVEST_WINDOWS = {
     # 5. PALTA / AGUACATE
     ("Palta / Aguacate", "Hass"): [
         {"country": "Brasil", "countryCode": "BR", "hemisphere": 1, "startWeek": 16, "endWeek": 30, "regionName": "São Paulo y Minas Gerais"},
-        {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 12, "endWeek": 32, "regionName": "Limpopo y Mpumalanga"}
+        {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 12, "endWeek": 32, "regionName": "Limpopo y Mpumalanga"},
+        {"country": "Australia", "countryCode": "AU", "hemisphere": 1, "startWeek": 18, "endWeek": 36, "regionName": "Queensland y Western Australia"},
+        {"country": "Nueva Zelanda", "countryCode": "NZ", "hemisphere": 1, "startWeek": 36, "endWeek": 12, "regionName": "Bay of Plenty y Northland"},
+        {"country": "Ecuador", "countryCode": "EC", "hemisphere": 1, "startWeek": 32, "endWeek": 48, "regionName": "Pichincha e Imbabura"}
     ],
     ("Palta / Aguacate", "Fuerte"): [
         {"country": "México", "countryCode": "MX", "hemisphere": 2, "startWeek": 20, "endWeek": 36, "regionName": "Puebla (Atlixco) y Michoacán"},
@@ -138,7 +148,8 @@ ADDITIONAL_HARVEST_WINDOWS = {
         {"country": "México", "countryCode": "MX", "hemisphere": 2, "startWeek": 44, "endWeek": 24, "regionName": "Veracruz y Tamaulipas"},
         {"country": "Argentina", "countryCode": "AR", "hemisphere": 1, "startWeek": 32, "endWeek": 44, "regionName": "Entre Ríos y Corrientes"},
         {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 30, "endWeek": 42, "regionName": "Limpopo y Eastern Cape"},
-        {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 10, "endWeek": 24, "regionName": "Sicilia y Calabria"}
+        {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 10, "endWeek": 24, "regionName": "Sicilia y Calabria"},
+        {"country": "Australia", "countryCode": "AU", "hemisphere": 1, "startWeek": 26, "endWeek": 40, "regionName": "Riverina y Riverland"}
     ],
     ("Naranja", "Navel Late"): [
         {"country": "Argentina", "countryCode": "AR", "hemisphere": 1, "startWeek": 24, "endWeek": 34, "regionName": "San Pedro (Buenos Aires)"},
@@ -152,7 +163,8 @@ ADDITIONAL_HARVEST_WINDOWS = {
         {"country": "México", "countryCode": "MX", "hemisphere": 2, "startWeek": 1, "endWeek": 52, "regionName": "Colima y Michoacán"},
         {"country": "Brasil", "countryCode": "BR", "hemisphere": 1, "startWeek": 1, "endWeek": 52, "regionName": "São Paulo (Bebedouro)"},
         {"country": "Italia", "countryCode": "IT", "hemisphere": 2, "startWeek": 1, "endWeek": 52, "regionName": "Sicilia y Campania (Sorrento)"},
-        {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 16, "endWeek": 36, "regionName": "Eastern Cape (Sundays River)"}
+        {"country": "Sudáfrica", "countryCode": "ZA", "hemisphere": 1, "startWeek": 16, "endWeek": 36, "regionName": "Eastern Cape (Sundays River)"},
+        {"country": "Colombia", "countryCode": "CO", "hemisphere": 2, "startWeek": 1, "endWeek": 52, "regionName": "Santander y Caldas"}
     ],
     ("Limón", "Fino (Primofiori)"): [
         {"country": "México", "countryCode": "MX", "hemisphere": 2, "startWeek": 1, "endWeek": 52, "regionName": "Veracruz (Martínez de la Torre)"},
@@ -178,10 +190,14 @@ ADDITIONAL_HARVEST_WINDOWS = {
     # 13. MANGO
     ("Mango", "Kent"): [
         {"country": "Brasil", "countryCode": "BR", "hemisphere": 1, "startWeek": 36, "endWeek": 50, "regionName": "Bahía (Juazeiro) y Petrolina"},
-        {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 36, "endWeek": 44, "regionName": "Málaga (Axarquía) y Granada"}
+        {"country": "España", "countryCode": "ES", "hemisphere": 2, "startWeek": 36, "endWeek": 44, "regionName": "Málaga (Axarquía) y Granada"},
+        {"country": "Colombia", "countryCode": "CO", "hemisphere": 2, "startWeek": 44, "endWeek": 4, "regionName": "Tolima y Cundinamarca"},
+        {"country": "Ecuador", "countryCode": "EC", "hemisphere": 1, "startWeek": 42, "endWeek": 2, "regionName": "Guayas"}
     ],
     ("Mango", "Tommy Atkins"): [
-        {"country": "Brasil", "countryCode": "BR", "hemisphere": 1, "startWeek": 32, "endWeek": 52, "regionName": "Valle del São Francisco (Petrolina)"}
+        {"country": "Brasil", "countryCode": "BR", "hemisphere": 1, "startWeek": 32, "endWeek": 52, "regionName": "Valle del São Francisco (Petrolina)"},
+        {"country": "Colombia", "countryCode": "CO", "hemisphere": 2, "startWeek": 18, "endWeek": 34, "regionName": "Tolima y Cundinamarca"},
+        {"country": "Ecuador", "countryCode": "EC", "hemisphere": 1, "startWeek": 40, "endWeek": 52, "regionName": "Guayas"}
     ],
 
     # 14. FRUTILLA / FRESA
@@ -287,3 +303,4 @@ ADDITIONAL_HARVEST_WINDOWS = {
 print(f"Total variety targets for enrichment: {len(ADDITIONAL_HARVEST_WINDOWS)}")
 total_windows_to_add = sum(len(windows) for windows in ADDITIONAL_HARVEST_WINDOWS.values())
 print(f"Total harvest windows to add: {total_windows_to_add}")
+

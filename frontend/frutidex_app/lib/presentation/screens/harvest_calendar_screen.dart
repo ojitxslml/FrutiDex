@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/country_data.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../data/services/agro_weather_service.dart';
 import '../bloc/country/country_cubit.dart';
 import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/harvest_calendar/harvest_calendar_bloc.dart';
@@ -170,6 +171,68 @@ class HarvestCalendarScreen extends StatelessWidget {
                       ),
                     ),
                     const Divider(height: 1),
+
+                    // Clima y Fenología en Vivo en el Valle Productivo
+                    BlocBuilder<CountryCubit, CountryInfo>(
+                      builder: (context, country) {
+                        if (country.latitude == null || country.longitude == null) {
+                          return const SizedBox.shrink();
+                        }
+                        return FutureBuilder<AgroWeatherData?>(
+                          future: AgroWeatherService().getWeatherData(country.latitude!, country.longitude!),
+                          builder: (context, snapshot) {
+                            if (!snapshot.hasData || snapshot.data == null) {
+                              return const SizedBox.shrink();
+                            }
+                            final weather = snapshot.data!;
+                            return Container(
+                              margin: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: weather.weatherColor.withValues(alpha: 0.08),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: weather.weatherColor.withValues(alpha: 0.2)),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(weather.weatherIcon, color: weather.weatherColor, size: 22),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Text(
+                                              '${weather.temperature.toStringAsFixed(1)}°C • ${weather.humidity}% HR',
+                                              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Expanded(
+                                              child: Text(
+                                                '(${country.mainRegion ?? country.getName(lang)})',
+                                                style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        Text(
+                                          weather.getAgronomicAdvice(lang),
+                                          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
 
                     // 3. Encabezado de Resultados
                     BlocBuilder<CountryCubit, CountryInfo>(
