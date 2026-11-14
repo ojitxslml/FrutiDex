@@ -33,7 +33,7 @@ catalog = {
                     "name": "Brooks", "breederOrigin": "EE.UU. (UC Davis)",
                     "brixMin": 17.0, "brixMax": 20.5, "acidityLevel": 7.5, "caliberStandard": "28-30mm",
                     "hexColorSample": "#520417",
-                    "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Cereza extra temprana de notable firmeza y pulpa crujiente. Esencial para abrir los primeros embarques aéreos a Asia en noviembre.", "skinColorDescription": "Rojo caoba brillante"},
                         "en": {"description": "Ultra-early firm cherry with crunchy sweet flesh, coveted for early November air-freight export to Asian markets.", "skinColorDescription": "Glossy bright mahogany red"}
@@ -48,7 +48,7 @@ catalog = {
                     "name": "Santina", "breederOrigin": "Canadá (Summerland)",
                     "brixMin": 17.0, "brixMax": 21.0, "acidityLevel": 7.2, "caliberStandard": "28-30mm",
                     "hexColorSample": "#5C061C",
-                    "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad temprana muy codiciada para envíos aéreos. Pulpa firme y sabor suave.", "skinColorDescription": "Rojo caoba brillante"},
                         "en": {"description": "Early variety coveted for opening air-freight markets. Firm flesh and mild flavor.", "skinColorDescription": "Bright mahogany red"}
@@ -79,7 +79,7 @@ catalog = {
                     "name": "Regina", "breederOrigin": "Alemania (Jork)",
                     "brixMin": 19.0, "brixMax": 23.0, "acidityLevel": 8.5, "caliberStandard": "28-32mm",
                     "hexColorSample": "#3F0310",
-                    "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad tardía de excelente calidad poscosecha para largos viajes marítimos. Pedúnculo firme.", "skinColorDescription": "Rojo caoba muy oscuro"},
                         "en": {"description": "Late-season variety outstanding for ocean shipping. Long, firm stem.", "skinColorDescription": "Very dark mahogany"}
@@ -170,7 +170,7 @@ catalog = {
                     "name": "Granny Smith", "breederOrigin": "Australia",
                     "brixMin": 11.0, "brixMax": 13.5, "acidityLevel": 9.5, "caliberStandard": "70-80mm",
                     "hexColorSample": "#7BB643",
-                    "imageUrl": "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1590005354167-6da97870c757?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La reina de las manzanas ácidas y verdes. Pulpa muy dura, jugosa y fresca.", "skinColorDescription": "Verde esmeralda brillante con lenticelas"},
                         "en": {"description": "The quintessential tart green apple. Very crisp, hard texture and high acidity.", "skinColorDescription": "Bright emerald green with white lenticels"}
@@ -232,7 +232,7 @@ catalog = {
                     "name": "Sweet Globe", "breederOrigin": "EE.UU. (IFG)",
                     "brixMin": 18.0, "brixMax": 22.0, "acidityLevel": 4.5, "caliberStandard": "22-26mm",
                     "hexColorSample": "#8EB021",
-                    "imageUrl": "https://images.unsplash.com/photo-1596363505729-4190a9506133?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1528132596460-787bb7adfd5f?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Uva blanca sin semilla de calibre jumbo. Textura extremadamente crocante.", "skinColorDescription": "Verde claro brillante"},
                         "en": {"description": "Jumbo seedless green grape. Exceptionally crunchy texture and refreshing flavor.", "skinColorDescription": "Bright light green"}
@@ -247,7 +247,7 @@ catalog = {
                     "name": "Thompson Seedless", "breederOrigin": "EE.UU. / Sultana",
                     "brixMin": 16.5, "brixMax": 20.0, "acidityLevel": 5.5, "caliberStandard": "16-19mm",
                     "hexColorSample": "#A2B75A",
-                    "imageUrl": "https://images.unsplash.com/photo-1596363505729-4190a9506133?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1528132596460-787bb7adfd5f?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "El clásico cultivar blanco sin semilla. Baya ovalada, jugosa y de suave dulzor.", "skinColorDescription": "Verde ámbar transparente"},
                         "en": {"description": "The benchmark seedless green grape. Oval berries with sweet, tender flesh.", "skinColorDescription": "Pale green to amber"}
@@ -427,7 +427,7 @@ catalog = {
                     "name": "Rich Lady", "breederOrigin": "EE.UU. (Zaiger)",
                     "brixMin": 12.0, "brixMax": 15.0, "acidityLevel": 6.0, "caliberStandard": "Calibre A/AA (70-75mm)",
                     "hexColorSample": "#E57373",
-                    "imageUrl": "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Durazno temprano de pulpa amarilla, firmeza sobresaliente y rubor rojo intenso.", "skinColorDescription": "Rojo intenso luminoso"},
                         "en": {"description": "Early yellow-fleshed peach with superior firmness and bright red blush.", "skinColorDescription": "Bright solid red"}
@@ -442,7 +442,7 @@ catalog = {
                     "name": "Elegant Lady", "breederOrigin": "EE.UU. (California)",
                     "brixMin": 13.0, "brixMax": 16.5, "acidityLevel": 5.2, "caliberStandard": "Calibre AA/AAA (75-82mm)",
                     "hexColorSample": "#E05A67",
-                    "imageUrl": "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Considerado el estándar de calidad de media estación. Muy aromático y pulpa densa.", "skinColorDescription": "Rojo carmesí sobre fondo dorado"},
                         "en": {"description": "Benchmark mid-season yellow peach. Exceptional aromatics and dense texture.", "skinColorDescription": "Crimson red over golden yellow"}
@@ -457,7 +457,7 @@ catalog = {
                     "name": "O'Henry", "breederOrigin": "EE.UU. (California)",
                     "brixMin": 14.0, "brixMax": 17.5, "acidityLevel": 5.8, "caliberStandard": "Calibre AAA (80-88mm)",
                     "hexColorSample": "#C44152",
-                    "imageUrl": "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "El durazno tardío por excelencia. Gran calibre, pulpa consistente y coloración roja profunda.", "skinColorDescription": "Rojo oscuro veteado"},
                         "en": {"description": "Classic late-season yellow peach. Jumbo size, firm texture, and deep red blush.", "skinColorDescription": "Mottled deep red"}
@@ -545,7 +545,7 @@ catalog = {
                     "name": "Angeleno", "breederOrigin": "EE.UU. (California)",
                     "brixMin": 16.0, "brixMax": 20.0, "acidityLevel": 6.5, "caliberStandard": "50-55mm",
                     "hexColorSample": "#4A154B",
-                    "imageUrl": "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Ciruela japonesa tardía de piel oscura y pulpa amarilla. La principal ciruela de exportación marítima.", "skinColorDescription": "Rojo violáceo casi negro"},
                         "en": {"description": "Late Japanese plum with dark skin and yellow flesh. Premier ocean shipping plum.", "skinColorDescription": "Dark purple-black"}
@@ -560,7 +560,7 @@ catalog = {
                     "name": "Black Amber", "breederOrigin": "EE.UU. (California)",
                     "brixMin": 14.5, "brixMax": 18.0, "acidityLevel": 7.0, "caliberStandard": "50-60mm",
                     "hexColorSample": "#360C38",
-                    "imageUrl": "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Ciruela negra temprana de fruto redondo y pulpa ámbar firme. Gran precocidad comercial.", "skinColorDescription": "Negro azulado brillante"},
                         "en": {"description": "Early round black plum with firm amber flesh. Excellent early market window.", "skinColorDescription": "Glossy blue-black"}
@@ -575,7 +575,7 @@ catalog = {
                     "name": "D'Agen", "breederOrigin": "Francia",
                     "brixMin": 22.0, "brixMax": 28.0, "acidityLevel": 4.0, "caliberStandard": "30-38mm",
                     "hexColorSample": "#532159",
-                    "imageUrl": "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La famosa ciruela de desecado o ciruela pasa. Muy alto contenido de azúcares naturales.", "skinColorDescription": "Púrpura rojizo con pruina azul"},
                         "en": {"description": "The world benchmark prune plum for drying and fresh sweetness.", "skinColorDescription": "Reddish-purple with blue bloom"}
@@ -692,7 +692,7 @@ catalog = {
                     "name": "Eureka", "breederOrigin": "EE.UU. (California)",
                     "brixMin": 7.5, "brixMax": 9.5, "acidityLevel": 50.0, "caliberStandard": "Calibre 95-140 (55-68mm)",
                     "hexColorSample": "#F9A825",
-                    "imageUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1534531173927-aeb928d54385?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad de limón amarillo por excelencia. Floración casi continua, jugo abundante y piel fina.", "skinColorDescription": "Amarillo canario brillante"},
                         "en": {"description": "The classic commercial lemon. High juice content, seedless or low seed, thin smooth rind.", "skinColorDescription": "Bright canary yellow"}
@@ -708,7 +708,7 @@ catalog = {
                     "name": "Fino (Primofiori)", "breederOrigin": "España",
                     "brixMin": 7.0, "brixMax": 9.0, "acidityLevel": 52.0, "caliberStandard": "Calibre 110-150 (53-65mm)",
                     "hexColorSample": "#FBC02D",
-                    "imageUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1534531173927-aeb928d54385?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "El limón más representativo de la cuenca mediterránea. Corteza fina, lisa y muy alto rendimiento en zumo.", "skinColorDescription": "Amarillo pálido liso"},
                         "en": {"description": "Dominant Mediterranean variety. Smooth thin peel and exceptionally high juice ratio.", "skinColorDescription": "Smooth pale yellow"}
@@ -969,7 +969,7 @@ catalog = {
                     "name": "Cuello de Dama (Black Mission)", "breederOrigin": "España / Mediterráneo",
                     "brixMin": 18.0, "brixMax": 25.0, "acidityLevel": 2.5, "caliberStandard": "35-45mm",
                     "hexColorSample": "#6A1B9A",
-                    "imageUrl": "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1635341814161-d696d538542c?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Higo negro de pulpa roja acaramelada. Considerado el más fino y dulce del mundo.", "skinColorDescription": "Púrpura muy oscuro a negro"},
                         "en": {"description": "Richly sweet black fig with strawberry-red pulp and chewy honeyed texture.", "skinColorDescription": "Deep purple to black"}
@@ -984,7 +984,7 @@ catalog = {
                     "name": "Brown Turkey", "breederOrigin": "Mediterráneo / Reino Unido",
                     "brixMin": 16.0, "brixMax": 21.0, "acidityLevel": 3.0, "caliberStandard": "40-52mm",
                     "hexColorSample": "#512DA8",
-                    "imageUrl": "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1635341814161-d696d538542c?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad bifera de frutos grandes con pulpa rosada de sabor suave. Gran resistencia al frío.", "skinColorDescription": "Marrón cobrizo con toques púrpuras"},
                         "en": {"description": "Hardy, reliable variety with copper-brown skin and amber-pink flesh.", "skinColorDescription": "Copper brown to purplish"}
@@ -1013,7 +1013,7 @@ catalog = {
                     "name": "Arbequina", "breederOrigin": "España (Cataluña)",
                     "brixMin": 16.0, "brixMax": 22.0, "acidityLevel": 0.2, "caliberStandard": "Pequeño (1-2g)",
                     "hexColorSample": "#558B2F",
-                    "imageUrl": "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1634657443172-efbae44fd04b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad reina del cultivo superintensivo. Aceite muy frutado, aromático, sin amargor.", "skinColorDescription": "Verde amarillento a violáceo negro"},
                         "en": {"description": "Premier high-density grove olive. Delivers mild, fruity and sweetly aromatic oil.", "skinColorDescription": "Green to dark purple at harvest"}
@@ -1028,7 +1028,7 @@ catalog = {
                     "name": "Picual", "breederOrigin": "España (Jaén)",
                     "brixMin": 15.0, "brixMax": 20.0, "acidityLevel": 0.3, "caliberStandard": "Mediano (2.5-3.5g)",
                     "hexColorSample": "#33691E",
-                    "imageUrl": "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1634657443172-efbae44fd04b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La variedad de olivo más extendida del planeta. Aceite con altísima estabilidad y polifenoles.", "skinColorDescription": "Negro brillante en madurez"},
                         "en": {"description": "The world's most planted olive. Exceptionally high polyphenol and oleic acid content.", "skinColorDescription": "Glossy black when fully ripe"}
@@ -1056,7 +1056,7 @@ catalog = {
                     "name": "Nonpareil", "breederOrigin": "EE.UU. (California)",
                     "brixMin": 4.0, "brixMax": 6.0, "acidityLevel": 1.0, "caliberStandard": "Calibre 23-25 (pepitas/onza)",
                     "hexColorSample": "#8D6E63",
-                    "imageUrl": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1641430470762-13c3489762e7?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La almendra más cotizada del mercado global. Cáscara blanda de fácil quebrado y pepa dulce.", "skinColorDescription": "Cáscara clara y semilla café canela"},
                         "en": {"description": "The gold standard California almond. Paper-thin shell and sweet, smooth kernel.", "skinColorDescription": "Light tan shell, cinnamon kernel"}
@@ -1072,7 +1072,7 @@ catalog = {
                     "name": "Guara", "breederOrigin": "España (CITA Aragón)",
                     "brixMin": 4.5, "brixMax": 6.5, "acidityLevel": 1.1, "caliberStandard": "Calibre 25-27",
                     "hexColorSample": "#6D4C41",
-                    "imageUrl": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1641430470762-13c3489762e7?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad autofértil de floración tardía que esquiva las heladas primaverales. Pepa sabrosa y cáscara dura.", "skinColorDescription": "Cáscara semidura marrón"},
                         "en": {"description": "Late-blooming self-fertile Spanish variety avoiding spring frosts. Hearty flavor.", "skinColorDescription": "Hard brown shell, plump kernel"}
@@ -1161,7 +1161,7 @@ catalog = {
                     "name": "SunGold (Zespri G3)", "breederOrigin": "Nueva Zelanda (Plant & Food Research)",
                     "brixMin": 15.0, "brixMax": 19.5, "acidityLevel": 9.0, "caliberStandard": "Calibre 22-30 (110-150g)",
                     "hexColorSample": "#F2BA38",
-                    "imageUrl": "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1653192317227-03ab81a86a9b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Kiwi amarillo prémium de piel lisa y pico pronunciado. Pulpa dorada translúcida, dulzor tropical de baja acidez y el triple de vitamina C que una naranja.", "skinColorDescription": "Piel marrón bronce lisa sin vellosidades y pulpa amarillo dorada"},
                         "en": {"description": "World-leading yellow kiwi club variety with smooth, hairless skin. Juicy golden pulp, intensely sweet tropical flavor, and 3x the vitamin C of an orange.", "skinColorDescription": "Smooth hairless bronze skin with golden yellow flesh"}
@@ -1205,7 +1205,7 @@ catalog = {
                     "name": "Heritage", "breederOrigin": "EE.UU. (Cornell Univ., Nueva York)",
                     "brixMin": 9.0, "brixMax": 12.5, "acidityLevel": 14.0, "caliberStandard": "Calibre 2.5-3.5g",
                     "hexColorSample": "#B71C1C",
-                    "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad remontante clásica de enorme difusión agronómica. Fruto cónico firme, de sabor tradicional profundo, excelente para fresco y congelado IQF.", "skinColorDescription": "Rojo carmín brillante homogéneo"},
                         "en": {"description": "Classic primocane-fruiting standard berry. Firm conic drupelets with deep traditional raspberry punch, suitable for fresh market and IQF freezing.", "skinColorDescription": "Bright uniform carmine red"}
@@ -1221,7 +1221,7 @@ catalog = {
                     "name": "Meeker", "breederOrigin": "EE.UU. (Washington State Univ.)",
                     "brixMin": 10.5, "brixMax": 13.5, "acidityLevel": 13.0, "caliberStandard": "Calibre 3.0-4.2g",
                     "hexColorSample": "#880E4F",
-                    "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad unífera de gran vigor. Fruto consistente con alto contenido de sólidos solubles y color rubí intenso, favorita de la industria de procesamiento.", "skinColorDescription": "Rojo rubí oscuro aterciopelado"},
                         "en": {"description": "Vigorous floricane variety. Exceptionally high soluble solids, firm texture, and uniform deep ruby coloration preferred for premium packs.", "skinColorDescription": "Deep velvety ruby red"}
@@ -1235,7 +1235,7 @@ catalog = {
                     "name": "Adelita", "breederOrigin": "España (Planasa, Huelva)",
                     "brixMin": 10.0, "brixMax": 13.0, "acidityLevel": 11.5, "caliberStandard": "Calibre grande (4.5-6.0g)",
                     "hexColorSample": "#C2185B",
-                    "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La frambuesa de club líder en exportación de contratemporada invernal. Frutos cónicos extra grandes, pulpa carnosa firme y larga vida poscosecha.", "skinColorDescription": "Rojo vivo luminoso atractivo"},
                         "en": {"description": "Industry benchmark club variety for winter supply windows. Extra-large conical berries, superior firmness, and exceptional shelf life.", "skinColorDescription": "Luminous vivid bright red"}
@@ -1264,7 +1264,7 @@ catalog = {
                     "name": "Wonderful", "breederOrigin": "EE.UU. (Florida / California)",
                     "brixMin": 15.5, "brixMax": 18.5, "acidityLevel": 15.0, "caliberStandard": "Calibre 6-12 (350-550g)",
                     "hexColorSample": "#A81C2B",
-                    "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "El cultivar de granada más plantado a escala global. Piel rojo rubí intenso, arilos granate jugosos con sabor agridulce potente y hueso firme.", "skinColorDescription": "Rojo carmesí brillante sobre fondo amarillo"},
                         "en": {"description": "The global benchmark pomegranate cultivar. Deep crimson rind, succulent dark ruby arils, and high-energy sweet-tart juice profile.", "skinColorDescription": "Deep crimson ruby rind"}
@@ -1281,7 +1281,7 @@ catalog = {
                     "name": "Acco", "breederOrigin": "Israel (Volcani Center)",
                     "brixMin": 14.0, "brixMax": 16.5, "acidityLevel": 7.0, "caliberStandard": "Calibre 8-14 (280-420g)",
                     "hexColorSample": "#D32F2F",
-                    "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad precoz que se recolecta hasta un mes antes que Wonderful. Coloración externa e interna roja muy temprana, semilla blanda y sabor dulce.", "skinColorDescription": "Rojo brillante homogéneo muy temprano"},
                         "en": {"description": "Early-season export cultivar maturing four weeks ahead of Wonderful. Brilliant red blush, soft chewable seeds, and mild sweet acidity.", "skinColorDescription": "Uniform bright vivid red"}
@@ -1295,7 +1295,7 @@ catalog = {
                     "name": "Mollar de Elche", "breederOrigin": "España (Alicante - DOP)",
                     "brixMin": 14.5, "brixMax": 17.5, "acidityLevel": 3.5, "caliberStandard": "Calibre 6-10 (350-500g)",
                     "hexColorSample": "#C62828",
-                    "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La granada dulce con Denominación de Origen Protegida. Arilos de semilla blanda leñosa casi imperceptible al masticar, dulzor puro meloso y acidez mínima.", "skinColorDescription": "Color crema amarillento con rubor rosáceo"},
                         "en": {"description": "Prestigious Protected Designation of Origin sweet pomegranate. Tender, imperceptible seeds and luscious honey sweetness with zero astringency.", "skinColorDescription": "Creamy yellowish background with delicate rose blush"}
@@ -1323,7 +1323,7 @@ catalog = {
                     "name": "Chandler", "breederOrigin": "EE.UU. (Univ. de California Davis)",
                     "brixMin": 3.5, "brixMax": 5.5, "acidityLevel": 0.8, "caliberStandard": "Calibre 32-36mm (Mariposa Extra Light)",
                     "hexColorSample": "#795548",
-                    "imageUrl": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1524593000379-d4729b2c4f99?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La reina indiscutida del mercado mundial de nueces. Cáscara delgada fácil de quebrar, rendimiento de pulpa mayor al 50% y color extra claro 'mariposa' altamente valorado.", "skinColorDescription": "Cáscara beige clara y pepa marfil extra light"},
                         "en": {"description": "The undisputed global benchmark walnut variety. Thin easy-to-crack shell, kernel yield above 50%, and pearly extra-light butterfly meat.", "skinColorDescription": "Light tan shell with extra-light pearl kernel"}
@@ -1339,7 +1339,7 @@ catalog = {
                     "name": "Serr", "breederOrigin": "EE.UU. (UC Davis)",
                     "brixMin": 3.0, "brixMax": 5.0, "acidityLevel": 0.9, "caliberStandard": "Calibre 34-38mm (Jumbo)",
                     "hexColorSample": "#8D6E63",
-                    "imageUrl": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1524593000379-d4729b2c4f99?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad precoz de gran tamaño y cáscara dura perfectamente sellada. Excelente comportamiento para exportación con cáscara a mercados de Medio Oriente.", "skinColorDescription": "Cáscara rugosa marrón claro y mariposa ámbar claro"},
                         "en": {"description": "Early harvest jumbo walnut with firmly sealed shell, preferred for in-shell international trade across Europe and the Middle East.", "skinColorDescription": "Stout light brown shell with light amber kernel"}
@@ -1392,5 +1392,14 @@ with open(out_path, "w", encoding="utf-8") as f:
     json.dump(catalog, f, ensure_ascii=False, indent=2)
 
 total_windows = sum(len(v.get('harvestWindows', [])) for s in catalog['species'] for v in s['varieties'])
+
+dart_path = os.path.join("frontend", "frutidex_app", "lib", "data", "database", "catalog_seed_data.dart")
+with open(dart_path, "w", encoding="utf-8") as f:
+    f.write("// AUTO-GENERATED - DO NOT EDIT MANUALLY\n")
+    f.write("// Source: data/global_varieties_catalog.json\n")
+    f.write("const String globalCatalogJsonRaw = " + 'r' + chr(39)*3)
+    json.dump(catalog, f, ensure_ascii=False, indent=2)
+    f.write(chr(39)*3 + ";\n")
+
 print(f"Generated {out_path} with {len(catalog['species'])} species, {sum(len(s['varieties']) for s in catalog['species'])} total varieties, and {total_windows} global harvest windows.")
 
