@@ -14,8 +14,13 @@ class DataSeeder {
         .getSingle();
     final count = varietyCountQuery.read(db.varietiesTable.id.count()) ?? 0;
 
-    // Si ya tiene las 66 variedades del catálogo global y no se fuerza, salir
-    if (count >= 66 && !force) return;
+    final windowCountQuery = await (db.selectOnly(db.harvestWindowsTable)
+          ..addColumns([db.harvestWindowsTable.id.count()]))
+        .getSingle();
+    final windowCount = windowCountQuery.read(db.harvestWindowsTable.id.count()) ?? 0;
+
+    // Si ya tiene las 66 variedades y al menos 310 ventanas de cosecha globales, salir
+    if (count >= 66 && windowCount >= 310 && !force) return;
 
     final now = DateTime.now();
     final dynamic catalog = jsonDecode(globalCatalogJsonRaw);

@@ -78,6 +78,10 @@ ehthumbs.db
 Thumbs.db
 [Dd]esktop.ini
 
+# --- Python ---
+__pycache__/
+*.py[cod]
+
 # --- Logs & Temp ---
 *.log
 *.tmp

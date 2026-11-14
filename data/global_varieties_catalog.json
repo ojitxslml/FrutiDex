@@ -74,6 +74,14 @@
               "startWeek": 18,
               "endWeek": 21,
               "regionName": "Murcia y Valle del Ebro"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 46,
+              "endWeek": 49,
+              "regionName": "Mendoza (Valle de Uco)"
             }
           ]
         },
@@ -117,9 +125,17 @@
               "country": "Argentina",
               "countryCode": "AR",
               "hemisphere": 1,
-              "startWeek": 48,
+              "startWeek": 46,
               "endWeek": 50,
               "regionName": "Mendoza y Valle de Uco"
+            },
+            {
+              "country": "Turquía",
+              "countryCode": "TR",
+              "hemisphere": 2,
+              "startWeek": 22,
+              "endWeek": 25,
+              "regionName": "Esmirna y Manisa"
             }
           ]
         },
@@ -174,6 +190,14 @@
               "startWeek": 51,
               "endWeek": 1,
               "regionName": "Valle de Uco y Neuquén"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 22,
+              "endWeek": 26,
+              "regionName": "Puglia (Turi) y Módena (Vignola)"
             }
           ]
         },
@@ -220,6 +244,22 @@
               "startWeek": 27,
               "endWeek": 30,
               "regionName": "Hood River (Oregon) y Wenatchee (WA)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 52,
+              "endWeek": 4,
+              "regionName": "Los Antiguos (Santa Cruz) y Valle de Uco"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 24,
+              "endWeek": 28,
+              "regionName": "Trentino-Alto Adige"
             }
           ]
         },
@@ -338,6 +378,46 @@
               "startWeek": 33,
               "endWeek": 37,
               "regionName": "Wenatchee y Yakima (WA)"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 32,
+              "endWeek": 38,
+              "regionName": "Cuauhtémoc y Bachíniva (Chihuahua)"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 4,
+              "endWeek": 9,
+              "regionName": "São Joaquim (SC) y Vacaria (RS)"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 33,
+              "endWeek": 37,
+              "regionName": "Trentino-Alto Adige (Tirol del Sur)"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 4,
+              "endWeek": 8,
+              "regionName": "Western Cape (Ceres y Elgin)"
+            },
+            {
+              "country": "Francia",
+              "countryCode": "FR",
+              "hemisphere": 2,
+              "startWeek": 33,
+              "endWeek": 37,
+              "regionName": "Valle del Loira y Provenza"
             }
           ]
         },
@@ -392,6 +472,38 @@
               "startWeek": 42,
               "endWeek": 46,
               "regionName": "Columbia Basin (Washington)"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 38,
+              "endWeek": 44,
+              "regionName": "Chihuahua (Cuauhtémoc y Namiquipa)"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 42,
+              "endWeek": 46,
+              "regionName": "Alto Adige y Trentino"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 15,
+              "endWeek": 19,
+              "regionName": "Ceres (Western Cape)"
+            },
+            {
+              "country": "Francia",
+              "countryCode": "FR",
+              "hemisphere": 2,
+              "startWeek": 43,
+              "endWeek": 47,
+              "regionName": "Sureste y Valle del Ródano"
             }
           ]
         },
@@ -438,6 +550,30 @@
               "startWeek": 40,
               "endWeek": 44,
               "regionName": "Yakima y Wenatchee (WA)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 10,
+              "endWeek": 14,
+              "regionName": "Alto Valle de Río Negro"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 12,
+              "endWeek": 16,
+              "regionName": "São Joaquim (Santa Catarina)"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 39,
+              "endWeek": 43,
+              "regionName": "Alto Adige y Véneto"
             }
           ]
         },
@@ -492,6 +628,22 @@
               "startWeek": 37,
               "endWeek": 41,
               "regionName": "Washington State"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 10,
+              "endWeek": 14,
+              "regionName": "Elgin (Western Cape)"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 38,
+              "endWeek": 42,
+              "regionName": "Trentino"
             }
           ]
         }
@@ -564,6 +716,38 @@
               "startWeek": 41,
               "endWeek": 47,
               "regionName": "Piura"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 19,
+              "endWeek": 25,
+              "regionName": "Hermosillo, Pesqueira y Caborca (Sonora)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 48,
+              "endWeek": 4,
+              "regionName": "San Juan (Valle de Tulum)"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 36,
+              "endWeek": 48,
+              "regionName": "Valle del São Francisco (Petrolina)"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 48,
+              "endWeek": 4,
+              "regionName": "Orange River y Hex River Valley"
             }
           ]
         },
@@ -618,6 +802,14 @@
               "startWeek": 34,
               "endWeek": 42,
               "regionName": "San Joaquin Valley (CA)"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 4,
+              "endWeek": 12,
+              "regionName": "Hex River Valley (Western Cape)"
             }
           ]
         },
@@ -664,6 +856,14 @@
               "startWeek": 32,
               "endWeek": 38,
               "regionName": "Alicante y Murcia"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 2,
+              "endWeek": 8,
+              "regionName": "Western Cape"
             }
           ]
         },
@@ -710,6 +910,30 @@
               "startWeek": 28,
               "endWeek": 34,
               "regionName": "Coachella y San Joaquin (CA)"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 20,
+              "endWeek": 26,
+              "regionName": "Caborca y Hermosillo (Sonora)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 2,
+              "endWeek": 7,
+              "regionName": "San Juan"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 46,
+              "endWeek": 52,
+              "regionName": "Orange River"
             }
           ]
         },
@@ -756,6 +980,38 @@
               "startWeek": 36,
               "endWeek": 42,
               "regionName": "Murcia"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 5,
+              "endWeek": 11,
+              "regionName": "San Juan y Mendoza"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 34,
+              "endWeek": 46,
+              "regionName": "Petrolina (Pernambuco)"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 34,
+              "endWeek": 44,
+              "regionName": "Puglia y Sicilia"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 22,
+              "endWeek": 28,
+              "regionName": "Hermosillo (Sonora)"
             }
           ]
         }
@@ -828,6 +1084,22 @@
               "startWeek": 26,
               "endWeek": 30,
               "regionName": "Willamette Valley (Oregon)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 40,
+              "endWeek": 45,
+              "regionName": "Entre Ríos (Concordia)"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 38,
+              "endWeek": 46,
+              "regionName": "Western Cape"
             }
           ]
         },
@@ -863,7 +1135,7 @@
               "country": "Argentina",
               "countryCode": "AR",
               "hemisphere": 1,
-              "startWeek": 40,
+              "startWeek": 38,
               "endWeek": 46,
               "regionName": "Entre Ríos y Tucumán"
             },
@@ -947,8 +1219,8 @@
               "country": "Perú",
               "countryCode": "PE",
               "hemisphere": 1,
-              "startWeek": 28,
-              "endWeek": 42,
+              "startWeek": 26,
+              "endWeek": 46,
               "regionName": "Trujillo e Ica"
             },
             {
@@ -966,6 +1238,14 @@
               "startWeek": 42,
               "endWeek": 48,
               "regionName": "Coquimbo y Valparaíso"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 40,
+              "endWeek": 18,
+              "regionName": "Jalisco, Michoacán y Sinaloa"
             }
           ]
         }
@@ -1019,8 +1299,8 @@
               "country": "Perú",
               "countryCode": "PE",
               "hemisphere": 1,
-              "startWeek": 16,
-              "endWeek": 34,
+              "startWeek": 10,
+              "endWeek": 36,
               "regionName": "La Libertad, Ica y Lima"
             },
             {
@@ -1046,6 +1326,22 @@
               "startWeek": 14,
               "endWeek": 36,
               "regionName": "San Diego y Ventura (CA)"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 16,
+              "endWeek": 30,
+              "regionName": "São Paulo y Minas Gerais"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 12,
+              "endWeek": 32,
+              "regionName": "Limpopo y Mpumalanga"
             }
           ]
         },
@@ -1092,6 +1388,22 @@
               "startWeek": 44,
               "endWeek": 8,
               "regionName": "Málaga y Granada"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 20,
+              "endWeek": 36,
+              "regionName": "Puebla (Atlixco) y Michoacán"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 12,
+              "endWeek": 22,
+              "regionName": "São Paulo"
             }
           ]
         },
@@ -1202,6 +1514,30 @@
               "startWeek": 24,
               "endWeek": 28,
               "regionName": "Fresno y Central Valley (CA)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 48,
+              "endWeek": 3,
+              "regionName": "Mendoza y San Juan"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 24,
+              "endWeek": 32,
+              "regionName": "Chihuahua y Zacatecas"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 24,
+              "endWeek": 28,
+              "regionName": "Emilia-Romaña y Campania"
             }
           ]
         },
@@ -1248,6 +1584,22 @@
               "startWeek": 28,
               "endWeek": 33,
               "regionName": "San Joaquin Valley (CA)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 2,
+              "endWeek": 6,
+              "regionName": "Mendoza"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 28,
+              "endWeek": 32,
+              "regionName": "Forlì-Cesena y Véneto"
             }
           ]
         },
@@ -1294,6 +1646,14 @@
               "startWeek": 33,
               "endWeek": 37,
               "regionName": "California"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 6,
+              "endWeek": 10,
+              "regionName": "Mendoza"
             }
           ]
         }
@@ -1358,6 +1718,30 @@
               "startWeek": 34,
               "endWeek": 38,
               "regionName": "Lleida y Aragón"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 3,
+              "endWeek": 8,
+              "regionName": "Western Cape (Ceres y Elgin)"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 33,
+              "endWeek": 37,
+              "regionName": "Emilia-Romaña"
+            },
+            {
+              "country": "Francia",
+              "countryCode": "FR",
+              "hemisphere": 2,
+              "startWeek": 34,
+              "endWeek": 38,
+              "regionName": "Valle del Loira"
             }
           ]
         },
@@ -1404,6 +1788,22 @@
               "startWeek": 4,
               "endWeek": 8,
               "regionName": "Río Negro"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 4,
+              "endWeek": 9,
+              "regionName": "Ceres (Western Cape)"
+            },
+            {
+              "country": "Francia",
+              "countryCode": "FR",
+              "hemisphere": 2,
+              "startWeek": 35,
+              "endWeek": 39,
+              "regionName": "Valle del Ródano"
             }
           ]
         },
@@ -1450,6 +1850,14 @@
               "startWeek": 7,
               "endWeek": 11,
               "regionName": "Maule"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 5,
+              "endWeek": 10,
+              "regionName": "Ceres (Western Cape)"
             }
           ]
         }
@@ -1514,6 +1922,22 @@
               "startWeek": 34,
               "endWeek": 39,
               "regionName": "San Joaquin Valley (CA)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 6,
+              "endWeek": 11,
+              "regionName": "Mendoza"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 34,
+              "endWeek": 40,
+              "regionName": "Emilia-Romaña"
             }
           ]
         },
@@ -1560,6 +1984,14 @@
               "startWeek": 26,
               "endWeek": 30,
               "regionName": "California"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 49,
+              "endWeek": 3,
+              "regionName": "Mendoza y Río Negro"
             }
           ]
         },
@@ -1670,6 +2102,14 @@
               "startWeek": 24,
               "endWeek": 28,
               "regionName": "Malatya"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 20,
+              "endWeek": 24,
+              "regionName": "Patterson y Fresno (California)"
             }
           ]
         },
@@ -1708,6 +2148,22 @@
               "startWeek": 48,
               "endWeek": 51,
               "regionName": "O'Higgins"
+            },
+            {
+              "country": "Francia",
+              "countryCode": "FR",
+              "hemisphere": 2,
+              "startWeek": 24,
+              "endWeek": 28,
+              "regionName": "Valle del Ródano y Rosellón"
+            },
+            {
+              "country": "Turquía",
+              "countryCode": "TR",
+              "hemisphere": 2,
+              "startWeek": 26,
+              "endWeek": 30,
+              "regionName": "Malatya"
             }
           ]
         }
@@ -1780,6 +2236,38 @@
               "startWeek": 26,
               "endWeek": 46,
               "regionName": "São Paulo Citrus Belt"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 44,
+              "endWeek": 24,
+              "regionName": "Veracruz y Tamaulipas"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 32,
+              "endWeek": 44,
+              "regionName": "Entre Ríos y Corrientes"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 30,
+              "endWeek": 42,
+              "regionName": "Limpopo y Eastern Cape"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 10,
+              "endWeek": 24,
+              "regionName": "Sicilia y Calabria"
             }
           ]
         },
@@ -1826,6 +2314,38 @@
               "startWeek": 48,
               "endWeek": 14,
               "regionName": "San Joaquin Valley (CA)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 24,
+              "endWeek": 34,
+              "regionName": "San Pedro (Buenos Aires)"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 40,
+              "endWeek": 8,
+              "regionName": "Veracruz"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 24,
+              "endWeek": 34,
+              "regionName": "Sundays River Valley"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 46,
+              "endWeek": 12,
+              "regionName": "Sicilia"
             }
           ]
         }
@@ -1879,8 +2399,8 @@
               "country": "Argentina",
               "countryCode": "AR",
               "hemisphere": 1,
-              "startWeek": 16,
-              "endWeek": 36,
+              "startWeek": 14,
+              "endWeek": 42,
               "regionName": "Tucumán"
             },
             {
@@ -1898,6 +2418,38 @@
               "startWeek": 42,
               "endWeek": 18,
               "regionName": "Ventura County (California)"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Colima y Michoacán"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "São Paulo (Bebedouro)"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Sicilia y Campania (Sorrento)"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 16,
+              "endWeek": 36,
+              "regionName": "Eastern Cape (Sundays River)"
             }
           ]
         },
@@ -1936,6 +2488,30 @@
               "startWeek": 18,
               "endWeek": 30,
               "regionName": "Región Metropolitana y O'Higgins"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Veracruz (Martínez de la Torre)"
+            },
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Piura (Chulucanas y Olmos)"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 42,
+              "endWeek": 20,
+              "regionName": "Sicilia (Siracusa)"
             }
           ]
         }
@@ -2008,6 +2584,30 @@
               "startWeek": 2,
               "endWeek": 16,
               "regionName": "Souss-Massa y Berkane"
+            },
+            {
+              "country": "Sudáfrica",
+              "countryCode": "ZA",
+              "hemisphere": 1,
+              "startWeek": 26,
+              "endWeek": 36,
+              "regionName": "Western Cape y Citrusdal"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 26,
+              "endWeek": 38,
+              "regionName": "Entre Ríos y Salta"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 44,
+              "endWeek": 8,
+              "regionName": "Veracruz y Puebla"
             }
           ]
         },
@@ -2062,6 +2662,14 @@
               "startWeek": 4,
               "endWeek": 18,
               "regionName": "California"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 2,
+              "endWeek": 12,
+              "regionName": "Sicilia y Calabria"
             }
           ]
         },
@@ -2100,6 +2708,30 @@
               "startWeek": 18,
               "endWeek": 28,
               "regionName": "Coquimbo (Limarí)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 18,
+              "endWeek": 28,
+              "regionName": "Entre Ríos (Concordia)"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 42,
+              "endWeek": 4,
+              "regionName": "Tamaulipas y Nuevo León"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 44,
+              "endWeek": 4,
+              "regionName": "Calabria y Basilicata"
             }
           ]
         }
@@ -2145,8 +2777,8 @@
               "country": "Perú",
               "countryCode": "PE",
               "hemisphere": 1,
-              "startWeek": 48,
-              "endWeek": 10,
+              "startWeek": 46,
+              "endWeek": 12,
               "regionName": "Piura (Valle del Chira)"
             },
             {
@@ -2164,6 +2796,14 @@
               "startWeek": 36,
               "endWeek": 44,
               "regionName": "Málaga (La Axarquía)"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 36,
+              "endWeek": 50,
+              "regionName": "Bahía (Juazeiro) y Petrolina"
             }
           ]
         },
@@ -2274,6 +2914,22 @@
               "startWeek": 10,
               "endWeek": 44,
               "regionName": "Watsonville y Salinas (CA)"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 42,
+              "endWeek": 18,
+              "regionName": "Michoacán (Zamora y Jacona)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 36,
+              "endWeek": 50,
+              "regionName": "Santa Fe (Coronda) y Tucumán (Lules)"
             }
           ]
         },
@@ -2320,6 +2976,22 @@
               "startWeek": 12,
               "endWeek": 42,
               "regionName": "California"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 40,
+              "endWeek": 16,
+              "regionName": "Guanajuato (Irapuato)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 34,
+              "endWeek": 48,
+              "regionName": "Buenos Aires (Mar del Plata)"
             }
           ]
         }
@@ -2384,6 +3056,30 @@
               "startWeek": 1,
               "endWeek": 52,
               "regionName": "Islas Canarias (Todo el año)"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Chiapas (Tapachula) y Tabasco (Teapa)"
+            },
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Piura (Valle del Chira - Orgánico)"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "São Paulo (Vale do Ribeira) y Bahía"
             }
           ]
         },
@@ -2422,6 +3118,22 @@
               "startWeek": 1,
               "endWeek": 52,
               "regionName": "Magdalena"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Chiapas y Veracruz"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Santa Catarina y São Paulo"
             }
           ]
         }
@@ -2478,6 +3190,22 @@
               "startWeek": 1,
               "endWeek": 52,
               "regionName": "Santo Domingo y Los Ríos"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Veracruz (Isla y Juan Rodríguez Clara)"
+            },
+            {
+              "country": "Brasil",
+              "countryCode": "BR",
+              "hemisphere": 1,
+              "startWeek": 1,
+              "endWeek": 52,
+              "regionName": "Pará y Bahía"
             }
           ]
         },
@@ -2580,6 +3308,22 @@
               "startWeek": 33,
               "endWeek": 41,
               "regionName": "Aydin y Egeo"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 20,
+              "endWeek": 34,
+              "regionName": "Morelos y Puebla"
+            },
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 1,
+              "endWeek": 12,
+              "regionName": "Arequipa e Ica"
             }
           ]
         },
@@ -2626,6 +3370,14 @@
               "startWeek": 28,
               "endWeek": 38,
               "regionName": "California y Texas"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 22,
+              "endWeek": 38,
+              "regionName": "Baja California Sur (Vizcaíno) y Puebla"
             }
           ]
         }
@@ -2690,6 +3442,22 @@
               "startWeek": 16,
               "endWeek": 25,
               "regionName": "Catamarca y La Rioja"
+            },
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 16,
+              "endWeek": 24,
+              "regionName": "Tacna (La Yarada) y Arequipa"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 40,
+              "endWeek": 48,
+              "regionName": "Toscana y Umbría"
             }
           ]
         },
@@ -2728,6 +3496,22 @@
               "startWeek": 18,
               "endWeek": 28,
               "regionName": "O'Higgins y Maule"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 18,
+              "endWeek": 26,
+              "regionName": "Mendoza y San Juan"
+            },
+            {
+              "country": "Italia",
+              "countryCode": "IT",
+              "hemisphere": 2,
+              "startWeek": 42,
+              "endWeek": 50,
+              "regionName": "Puglia y Calabria"
             }
           ]
         }
@@ -2838,6 +3622,14 @@
               "startWeek": 8,
               "endWeek": 13,
               "regionName": "Valle Central"
+            },
+            {
+              "country": "Portugal",
+              "countryCode": "PT",
+              "hemisphere": 2,
+              "startWeek": 33,
+              "endWeek": 38,
+              "regionName": "Alentejo"
             }
           ]
         }
@@ -2902,6 +3694,14 @@
               "startWeek": 42,
               "endWeek": 14,
               "regionName": "Murcia y Valencia"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 40,
+              "endWeek": 14,
+              "regionName": "Tamaulipas (Victoria) y Veracruz"
             }
           ]
         },
@@ -2940,6 +3740,14 @@
               "startWeek": 16,
               "endWeek": 29,
               "regionName": "Mpumalanga"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 38,
+              "endWeek": 16,
+              "regionName": "Tamaulipas y Nuevo León"
             }
           ]
         }
@@ -3028,6 +3836,14 @@
               "startWeek": 44,
               "endWeek": 49,
               "regionName": "Galicia (Pontevedra) y Asturias"
+            },
+            {
+              "country": "Francia",
+              "countryCode": "FR",
+              "hemisphere": 2,
+              "startWeek": 43,
+              "endWeek": 49,
+              "regionName": "Landas y Valle del Garona"
             }
           ]
         },
@@ -3192,6 +4008,14 @@
               "startWeek": 12,
               "endWeek": 24,
               "regionName": "Huelva (Andalucía)"
+            },
+            {
+              "country": "Polonia",
+              "countryCode": "PL",
+              "hemisphere": 2,
+              "startWeek": 30,
+              "endWeek": 42,
+              "regionName": "Lublin"
             }
           ]
         },
@@ -3276,6 +4100,14 @@
               "startWeek": 46,
               "endWeek": 14,
               "regionName": "Valle de Aconcagua y Central"
+            },
+            {
+              "country": "Marruecos",
+              "countryCode": "MA",
+              "hemisphere": 2,
+              "startWeek": 42,
+              "endWeek": 16,
+              "regionName": "Souss-Massa"
             }
           ]
         }
@@ -3321,7 +4153,7 @@
               "country": "Perú",
               "countryCode": "PE",
               "hemisphere": 1,
-              "startWeek": 8,
+              "startWeek": 6,
               "endWeek": 18,
               "regionName": "Valle de Ica y Arequipa"
             },
@@ -3356,6 +4188,14 @@
               "startWeek": 38,
               "endWeek": 45,
               "regionName": "Antalya y Çukurova"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 32,
+              "endWeek": 40,
+              "regionName": "Hidalgo (Valle del Mezquital) y Sonora"
             }
           ]
         },
@@ -3394,6 +4234,14 @@
               "startWeek": 4,
               "endWeek": 10,
               "regionName": "Piura e Ica"
+            },
+            {
+              "country": "Turquía",
+              "countryCode": "TR",
+              "hemisphere": 2,
+              "startWeek": 34,
+              "endWeek": 40,
+              "regionName": "Adana"
             }
           ]
         },
@@ -3504,6 +4352,22 @@
               "startWeek": 38,
               "endWeek": 43,
               "regionName": "Egeo y Mármara"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 38,
+              "endWeek": 46,
+              "regionName": "Chihuahua (Casas Grandes) y Coahuila"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 12,
+              "endWeek": 18,
+              "regionName": "Catamarca, La Rioja y Mendoza"
             }
           ]
         },
@@ -3542,6 +4406,14 @@
               "startWeek": 36,
               "endWeek": 41,
               "regionName": "California Central Valley"
+            },
+            {
+              "country": "México",
+              "countryCode": "MX",
+              "hemisphere": 2,
+              "startWeek": 36,
+              "endWeek": 44,
+              "regionName": "Sonora y Durango"
             }
           ]
         }

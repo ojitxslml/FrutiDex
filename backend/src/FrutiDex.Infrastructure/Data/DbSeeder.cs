@@ -39,9 +39,10 @@ public static class DbSeeder
             await context.SaveChangesAsync();
         }
 
-        // 2. Catálogo Global de Especies y Variedades (24 especies y 66 variedades)
+        // 2. Catálogo Global de Especies y Variedades (24 especies, 66 variedades y 315 ventanas de cosecha)
         var varietyCount = await context.Varieties.CountAsync();
-        if (varietyCount < 66)
+        var windowCount = await context.HarvestWindows.CountAsync();
+        if (varietyCount < 66 || windowCount < 310)
         {
             var jsonPath = FindCatalogJsonPath();
             if (File.Exists(jsonPath))

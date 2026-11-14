@@ -1354,9 +1354,43 @@ catalog = {
     ]
 }
 
+# Enriquecimiento agronómico multinactional (México, Argentina, Perú, Brasil, Italia, Sudáfrica, etc.)
+try:
+    import sys
+    sys.path.append(os.path.dirname(__file__))
+    from enrichment_data import ADDITIONAL_HARVEST_WINDOWS
+    UPDATES = {
+        ("Cereza", "Santina", "Argentina"): {"startWeek": 46, "endWeek": 50},
+        ("Limón", "Eureka", "Argentina"): {"startWeek": 14, "endWeek": 42},
+        ("Arándano", "Legacy", "Argentina"): {"startWeek": 38, "endWeek": 46},
+        ("Arándano", "Ventura", "Perú"): {"startWeek": 26, "endWeek": 46},
+        ("Palta / Aguacate", "Hass", "Perú"): {"startWeek": 10, "endWeek": 36},
+        ("Mango", "Kent", "Perú"): {"startWeek": 46, "endWeek": 12},
+        ("Granada", "Wonderful", "Perú"): {"startWeek": 6, "endWeek": 18},
+    }
+    for s in catalog['species']:
+        sp_name = s['translations']['es']['commonName']
+        for v in s['varieties']:
+            var_name = v['name']
+            hws = v.setdefault('harvestWindows', [])
+            for hw in hws:
+                key = (sp_name, var_name, hw.get('country'))
+                if key in UPDATES:
+                    hw['startWeek'] = UPDATES[key]['startWeek']
+                    hw['endWeek'] = UPDATES[key]['endWeek']
+            target_windows = ADDITIONAL_HARVEST_WINDOWS.get((sp_name, var_name), [])
+            existing_countries = set(hw['country'] for hw in hws)
+            for tw in target_windows:
+                if tw['country'] not in existing_countries:
+                    hws.append(tw)
+                    existing_countries.add(tw['country'])
+except Exception as e:
+    print(f"Aviso al enriquecer catálogo: {e}")
+
 out_path = os.path.join("data", "global_varieties_catalog.json")
 with open(out_path, "w", encoding="utf-8") as f:
     json.dump(catalog, f, ensure_ascii=False, indent=2)
 
-print(f"Generated {out_path} with {len(catalog['species'])} species and {sum(len(s['varieties']) for s in catalog['species'])} total varieties.")
+total_windows = sum(len(v.get('harvestWindows', [])) for s in catalog['species'] for v in s['varieties'])
+print(f"Generated {out_path} with {len(catalog['species'])} species, {sum(len(s['varieties']) for s in catalog['species'])} total varieties, and {total_windows} global harvest windows.")
 
