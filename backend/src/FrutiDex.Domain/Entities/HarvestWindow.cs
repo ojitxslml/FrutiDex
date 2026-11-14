@@ -14,6 +14,9 @@ public class HarvestWindow
     // Hemisferio donde aplica esta ventana
     public Hemisphere Hemisphere { get; set; } = Hemisphere.South;
 
+    // País donde aplica esta ventana (ej. "Chile", "España", "Perú", "Argentina", "Estados Unidos")
+    public string Country { get; set; } = "Chile";
+
     // Región o valle específico (opcional, ej. "Valle de Curicó", "Valle del Maipo")
     public string? RegionName { get; set; }
 

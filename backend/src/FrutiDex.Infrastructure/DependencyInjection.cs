@@ -27,6 +27,11 @@ public static class DependencyInjection
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
+        services.AddHttpClient<IFaoCropCalendarService, FaoCropCalendarService>(client =>
+        {
+            client.BaseAddress = new Uri("https://api-cropcalendar.apps.fao.org/api/v1/");
+        });
+
         return services;
     }
 }

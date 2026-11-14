@@ -1,0 +1,761 @@
+{
+  "catalogVersion": "1.0.0",
+  "dataSources": [
+    {
+      "name": "FAO Crop Calendar API",
+      "provider": "Food and Agriculture Organization of the United Nations (FAO)",
+      "url": "https://cropcalendar.apps.fao.org/api/v1",
+      "scope": "Global baseline planting and harvesting windows by country and agro-ecological zone"
+    },
+    {
+      "name": "INIA Chile",
+      "provider": "Instituto de Investigaciones Agropecuarias",
+      "scope": "Commercial fruit varieties and phenological timing in Chile"
+    },
+    {
+      "name": "IRTA / MAPA España",
+      "provider": "Institut de Recerca i Tecnologia Agroalimentàries / Ministerio de Agricultura",
+      "scope": "Temperate fruit phenology in Spain and Mediterranean EU"
+    },
+    {
+      "name": "MIDAGRI / SENASA Perú",
+      "provider": "Ministerio de Desarrollo Agrario y Riego",
+      "scope": "Subtropical table grapes, blueberries, and avocados in Coastal valleys"
+    },
+    {
+      "name": "USDA-ARS & UC Davis",
+      "provider": "United States Department of Agriculture Agricultural Research Service",
+      "scope": "Fruit tree and vine phenology in California, Washington, and Oregon"
+    },
+    {
+      "name": "INTA Argentina",
+      "provider": "Instituto Nacional de Tecnología Agropecuaria",
+      "scope": "Pome fruits in Alto Valle de Río Negro and stone fruits in Mendoza"
+    }
+  ],
+  "species": [
+    {
+      "id": 1,
+      "scientificName": "Prunus avium",
+      "iconName": "cherry",
+      "faoCropId": "0088",
+      "translations": {
+        "es": {
+          "commonName": "Cereza",
+          "description": "Fruto carnoso de carozo, de color rojo oscuro a caoba, alta demanda de exportación."
+        },
+        "en": {
+          "commonName": "Sweet Cherry",
+          "description": "Fleshy stone fruit, deep red to dark mahogany, premium export crop."
+        }
+      },
+      "varieties": [
+        {
+          "name": "Santina",
+          "breederOrigin": "Canadá (Summerland)",
+          "brixMin": 17.0,
+          "brixMax": 21.0,
+          "acidityLevel": 7.2,
+          "caliberStandard": "28-30mm",
+          "hexColorSample": "#5C061C",
+          "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Variedad temprana muy codiciada para los envíos aéreos iniciales. Pulpa firme y sabor suave.",
+              "skinColorDescription": "Rojo caoba brillante"
+            },
+            "en": {
+              "description": "Early variety highly coveted for opening air-freight markets. Firm flesh and mild flavor.",
+              "skinColorDescription": "Bright mahogany red"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 47,
+              "endWeek": 49,
+              "startMonth": "Noviembre",
+              "endMonth": "Diciembre",
+              "regionName": "Valle Central (O'Higgins y Maule)"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 20,
+              "endWeek": 22,
+              "startMonth": "Mayo",
+              "endMonth": "Junio",
+              "regionName": "Valle del Jerte (Extremadura)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 48,
+              "endWeek": 50,
+              "startMonth": "Noviembre",
+              "endMonth": "Diciembre",
+              "regionName": "Mendoza y Valle de Uco"
+            }
+          ]
+        },
+        {
+          "name": "Lapins",
+          "breederOrigin": "Canadá (Summerland)",
+          "brixMin": 18.0,
+          "brixMax": 22.0,
+          "acidityLevel": 8.0,
+          "caliberStandard": "28-32mm",
+          "hexColorSample": "#4A0413",
+          "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Variedad autofértil de enorme productividad. Fruto grande, firme y resistente a la partidura por lluvia.",
+              "skinColorDescription": "Rojo oscuro purpúreo"
+            },
+            "en": {
+              "description": "Self-fertile variety with high yields. Large, firm fruit with high resistance to rain cracking.",
+              "skinColorDescription": "Dark purple red"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 50,
+              "endWeek": 52,
+              "startMonth": "Diciembre",
+              "endMonth": "Diciembre",
+              "regionName": "Valle de Curicó y Maule"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 23,
+              "endWeek": 25,
+              "startMonth": "Junio",
+              "endMonth": "Junio",
+              "regionName": "Zaragoza y Valle del Ebro"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 51,
+              "endWeek": 1,
+              "startMonth": "Diciembre",
+              "endMonth": "Enero",
+              "regionName": "Valle de Uco y Neuquén"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 25,
+              "endWeek": 28,
+              "startMonth": "Junio",
+              "endMonth": "Julio",
+              "regionName": "Yakima Valley (Washington)"
+            }
+          ]
+        },
+        {
+          "name": "Regina",
+          "breederOrigin": "Alemania (Jork)",
+          "brixMin": 19.0,
+          "brixMax": 23.0,
+          "acidityLevel": 8.5,
+          "caliberStandard": "28-32mm",
+          "hexColorSample": "#3F0310",
+          "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Variedad tardía de excelente calidad poscosecha para largos viajes marítimos. Pedúnculo largo y firme.",
+              "skinColorDescription": "Rojo caoba muy oscuro"
+            },
+            "en": {
+              "description": "Late-season variety outstanding for prolonged ocean shipping. Long, firm stem.",
+              "skinColorDescription": "Very dark mahogany"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 52,
+              "endWeek": 2,
+              "startMonth": "Diciembre",
+              "endMonth": "Enero",
+              "regionName": "Región de Los Lagos (Osorno)"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 25,
+              "endWeek": 28,
+              "startMonth": "Junio",
+              "endMonth": "Julio",
+              "regionName": "Lleida y El Bierzo"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 27,
+              "endWeek": 30,
+              "startMonth": "Julio",
+              "endMonth": "Julio",
+              "regionName": "Hood River (Oregon) y Wenatchee (WA)"
+            }
+          ]
+        },
+        {
+          "name": "Bing",
+          "breederOrigin": "EE.UU. (Oregon)",
+          "brixMin": 18.0,
+          "brixMax": 22.0,
+          "acidityLevel": 7.8,
+          "caliberStandard": "26-30mm",
+          "hexColorSample": "#460010",
+          "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "El clásico histórico de cerezas de exportación mundial. Pulpa firme, crocante y muy dulce.",
+              "skinColorDescription": "Granate oscuro a negro"
+            },
+            "en": {
+              "description": "The historic benchmark for sweet cherries. Extremely firm, crunchy, and richly sweet.",
+              "skinColorDescription": "Dark garnet to near black"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 23,
+              "endWeek": 26,
+              "startMonth": "Junio",
+              "endMonth": "Junio",
+              "regionName": "San Joaquin Valley CA y Yakima WA"
+            },
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 49,
+              "endWeek": 51,
+              "startMonth": "Diciembre",
+              "endMonth": "Diciembre",
+              "regionName": "Rancagua y O'Higgins"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 49,
+              "endWeek": 52,
+              "startMonth": "Diciembre",
+              "endMonth": "Diciembre",
+              "regionName": "Mendoza y Alto Valle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scientificName": "Malus domestica",
+      "iconName": "apple",
+      "faoCropId": "0280",
+      "translations": {
+        "es": {
+          "commonName": "Manzana",
+          "description": "Fruta pomácea de gran versatilidad agronómica y prolongada capacidad de almacenaje."
+        },
+        "en": {
+          "commonName": "Apple",
+          "description": "Pome fruit known for versatile cultivation and extended cold storage capability."
+        }
+      },
+      "varieties": [
+        {
+          "name": "Royal Gala",
+          "breederOrigin": "Nueva Zelanda",
+          "brixMin": 12.0,
+          "brixMax": 15.0,
+          "acidityLevel": 4.5,
+          "caliberStandard": "75-80mm",
+          "hexColorSample": "#DE3831",
+          "imageUrl": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Manzana bicolor dulce y aromática. Pulpa densa, muy jugosa y crujiente al morder.",
+              "skinColorDescription": "Estrías rojas sobre fondo amarillo"
+            },
+            "en": {
+              "description": "Sweet and aromatic bi-colored apple. Dense, highly juicy and crisp texture.",
+              "skinColorDescription": "Red stripes over yellow background"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 6,
+              "endWeek": 9,
+              "startMonth": "Febrero",
+              "endMonth": "Marzo",
+              "regionName": "Valle del Maule"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 32,
+              "endWeek": 35,
+              "startMonth": "Agosto",
+              "endMonth": "Agosto",
+              "regionName": "Girona (Cataluña)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 4,
+              "endWeek": 8,
+              "startMonth": "Enero",
+              "endMonth": "Febrero",
+              "regionName": "Alto Valle de Río Negro"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 33,
+              "endWeek": 37,
+              "startMonth": "Agosto",
+              "endMonth": "Septiembre",
+              "regionName": "Wenatchee y Yakima (WA)"
+            }
+          ]
+        },
+        {
+          "name": "Cripps Pink (Pink Lady)",
+          "breederOrigin": "Australia",
+          "brixMin": 13.5,
+          "brixMax": 16.0,
+          "acidityLevel": 6.0,
+          "caliberStandard": "70-80mm",
+          "hexColorSample": "#E86D82",
+          "imageUrl": "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Distinguida por su rubor rosado sobre piel verde-amarilla. Gran balance azúcar-acidez.",
+              "skinColorDescription": "Rosa intenso / ruborizado"
+            },
+            "en": {
+              "description": "Known for its distinct pink blush over green-yellow skin. Outstanding sugar-acid balance.",
+              "skinColorDescription": "Deep pink blush"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 15,
+              "endWeek": 18,
+              "startMonth": "Abril",
+              "endMonth": "Mayo",
+              "regionName": "Región de O'Higgins y Maule"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 43,
+              "endWeek": 46,
+              "startMonth": "Octubre",
+              "endMonth": "Noviembre",
+              "regionName": "Lleida (Cataluña)"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 14,
+              "endWeek": 17,
+              "startMonth": "Abril",
+              "endMonth": "Abril",
+              "regionName": "Río Negro y Neuquén"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 42,
+              "endWeek": 46,
+              "startMonth": "Octubre",
+              "endMonth": "Noviembre",
+              "regionName": "Columbia Basin (Washington)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scientificName": "Vitis vinifera",
+      "iconName": "grape",
+      "faoCropId": "0151",
+      "translations": {
+        "es": {
+          "commonName": "Uva de Mesa",
+          "description": "Baya agrupada en racimos carnosos, altamente seleccionada por crocancia y ausencia de semillas."
+        },
+        "en": {
+          "commonName": "Table Grape",
+          "description": "Clustered berries bred specifically for crunchiness and seedlessness."
+        }
+      },
+      "varieties": [
+        {
+          "name": "Crimson Seedless",
+          "breederOrigin": "EE.UU. (USDA Fresno)",
+          "brixMin": 18.0,
+          "brixMax": 21.0,
+          "acidityLevel": 5.0,
+          "caliberStandard": "18-22mm",
+          "hexColorSample": "#A32842",
+          "imageUrl": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Uva roja apirena tardía. Bayas elípticas de pulpa crujiente y excelente tenacidad de pedicelo.",
+              "skinColorDescription": "Rojo carmesí brillante"
+            },
+            "en": {
+              "description": "Late season seedless red grape. Elongated berries with crunchy flesh and strong pedicel attachment.",
+              "skinColorDescription": "Bright crimson red"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 8,
+              "endWeek": 13,
+              "startMonth": "Febrero",
+              "endMonth": "Marzo",
+              "regionName": "Valle de Aconcagua"
+            },
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 44,
+              "endWeek": 50,
+              "startMonth": "Noviembre",
+              "endMonth": "Diciembre",
+              "regionName": "Valle de Ica"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 35,
+              "endWeek": 41,
+              "startMonth": "Septiembre",
+              "endMonth": "Octubre",
+              "regionName": "Región de Murcia"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 34,
+              "endWeek": 42,
+              "startMonth": "Agosto",
+              "endMonth": "Octubre",
+              "regionName": "San Joaquin Valley (California)"
+            }
+          ]
+        },
+        {
+          "name": "Sweet Globe",
+          "breederOrigin": "EE.UU. (IFG)",
+          "brixMin": 18.0,
+          "brixMax": 22.0,
+          "acidityLevel": 4.5,
+          "caliberStandard": "22-26mm",
+          "hexColorSample": "#8EB021",
+          "imageUrl": "https://images.unsplash.com/photo-1596363505729-4190a9506133?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Uva blanca sin semilla de calibre jumbo. Textura extremadamente crocante y sabor muy refrescante.",
+              "skinColorDescription": "Verde claro brillante"
+            },
+            "en": {
+              "description": "Jumbo seedless green grape. Exceptionally crunchy texture and highly refreshing flavor.",
+              "skinColorDescription": "Bright light green"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 40,
+              "endWeek": 48,
+              "startMonth": "Octubre",
+              "endMonth": "Noviembre",
+              "regionName": "Piura e Ica"
+            },
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 5,
+              "endWeek": 10,
+              "startMonth": "Febrero",
+              "endMonth": "Marzo",
+              "regionName": "Copiapó y San Felipe"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 32,
+              "endWeek": 38,
+              "startMonth": "Agosto",
+              "endMonth": "Septiembre",
+              "regionName": "Alicante y Murcia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scientificName": "Vaccinium corymbosum",
+      "iconName": "blueberry",
+      "faoCropId": "0095",
+      "translations": {
+        "es": {
+          "commonName": "Arándano",
+          "description": "Baya azul oscura de alto contenido antioxidante, demanda global constante."
+        },
+        "en": {
+          "commonName": "Blueberry",
+          "description": "Dark blue antioxidant-rich superfruit with sustained global market demand."
+        }
+      },
+      "varieties": [
+        {
+          "name": "Duke",
+          "breederOrigin": "EE.UU. (USDA Beltsville)",
+          "brixMin": 12.0,
+          "brixMax": 14.5,
+          "acidityLevel": 6.5,
+          "caliberStandard": "16-20mm",
+          "hexColorSample": "#2B3A67",
+          "imageUrl": "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Variedad estándar temprana de arándano alto. Frutos de calibre uniforme, pruina clara y cicatriz pequeña.",
+              "skinColorDescription": "Azul claro con abundante pruina"
+            },
+            "en": {
+              "description": "Standard early highbush blueberry. Uniform berry size, light blue bloom and small dry picking scar.",
+              "skinColorDescription": "Light blue with heavy wax bloom"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 46,
+              "endWeek": 49,
+              "startMonth": "Noviembre",
+              "endMonth": "Diciembre",
+              "regionName": "Centro-Sur (Ñuble y Biobío)"
+            },
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 32,
+              "endWeek": 40,
+              "startMonth": "Agosto",
+              "endMonth": "Octubre",
+              "regionName": "La Libertad (Trujillo y Chao)"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 18,
+              "endWeek": 23,
+              "startMonth": "Mayo",
+              "endMonth": "Junio",
+              "regionName": "Huelva (Andalucía)"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 26,
+              "endWeek": 30,
+              "startMonth": "Junio",
+              "endMonth": "Julio",
+              "regionName": "Willamette Valley (Oregon)"
+            }
+          ]
+        },
+        {
+          "name": "Legacy",
+          "breederOrigin": "EE.UU. (USDA)",
+          "brixMin": 13.0,
+          "brixMax": 16.0,
+          "acidityLevel": 5.8,
+          "caliberStandard": "16-19mm",
+          "hexColorSample": "#1F2D52",
+          "imageUrl": "https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "Gran productividad y excepcional sabor dulce y aromático. Excelente firmeza de poscosecha.",
+              "skinColorDescription": "Azul medio con pruina persistente"
+            },
+            "en": {
+              "description": "High yielding with exceptional sweet and aromatic flavor. Superior post-harvest firmness.",
+              "skinColorDescription": "Medium blue with persistent bloom"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 50,
+              "endWeek": 2,
+              "startMonth": "Diciembre",
+              "endMonth": "Enero",
+              "regionName": "Maule, Ñuble y La Araucanía"
+            },
+            {
+              "country": "Argentina",
+              "countryCode": "AR",
+              "hemisphere": 1,
+              "startWeek": 40,
+              "endWeek": 46,
+              "startMonth": "Octubre",
+              "endMonth": "Noviembre",
+              "regionName": "Concordia (Entre Ríos) y Tucumán"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 28,
+              "endWeek": 32,
+              "startMonth": "Julio",
+              "endMonth": "Agosto",
+              "regionName": "Hammonton (New Jersey) y Michigan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scientificName": "Persea americana",
+      "iconName": "avocado",
+      "faoCropId": "0020",
+      "translations": {
+        "es": {
+          "commonName": "Palta / Aguacate",
+          "description": "Fruto oleaginoso subtropical con pulpa cremosa y grasas saludables monoinsaturadas."
+        },
+        "en": {
+          "commonName": "Avocado",
+          "description": "Subtropical oil-rich fruit with creamy texture and healthy monounsaturated fats."
+        }
+      },
+      "varieties": [
+        {
+          "name": "Hass",
+          "breederOrigin": "EE.UU. (Rudolph Hass, California)",
+          "brixMin": 22.0,
+          "brixMax": 28.0,
+          "acidityLevel": 1.2,
+          "caliberStandard": "Calibre 12-24 (170-260g)",
+          "hexColorSample": "#384E29",
+          "imageUrl": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80",
+          "translations": {
+            "es": {
+              "description": "La variedad reina del comercio mundial. Piel rugosa que vira a negro al madurar. Pulpa untuosa de alto contenido de aceite.",
+              "skinColorDescription": "Verde oscuro rugoso que pasa a violáceo negro"
+            },
+            "en": {
+              "description": "The dominant commercial avocado worldwide. Pebbly skin that turns purple-black when ripe. Creamy high-oil flesh.",
+              "skinColorDescription": "Rough dark green turning to purplish black"
+            }
+          },
+          "harvestWindows": [
+            {
+              "country": "Chile",
+              "countryCode": "CL",
+              "hemisphere": 1,
+              "startWeek": 32,
+              "endWeek": 48,
+              "startMonth": "Agosto",
+              "endMonth": "Noviembre",
+              "regionName": "Valle de Petorca y Quillota"
+            },
+            {
+              "country": "Perú",
+              "countryCode": "PE",
+              "hemisphere": 1,
+              "startWeek": 16,
+              "endWeek": 34,
+              "startMonth": "Abril",
+              "endMonth": "Agosto",
+              "regionName": "La Libertad, Ica y Lima"
+            },
+            {
+              "country": "España",
+              "countryCode": "ES",
+              "hemisphere": 2,
+              "startWeek": 48,
+              "endWeek": 16,
+              "startMonth": "Diciembre",
+              "endMonth": "Abril",
+              "regionName": "La Axarquía (Málaga y Granada)"
+            },
+            {
+              "country": "Estados Unidos",
+              "countryCode": "US",
+              "hemisphere": 2,
+              "startWeek": 14,
+              "endWeek": 36,
+              "startMonth": "Abril",
+              "endMonth": "Septiembre",
+              "regionName": "San Diego y Ventura (California)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+

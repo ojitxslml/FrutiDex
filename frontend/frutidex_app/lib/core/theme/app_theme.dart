@@ -28,6 +28,7 @@ class AppColors {
   static const Color apple = Color(0xFFDE3831);
   static const Color grape = Color(0xFFA32842);
   static const Color blueberry = Color(0xFF2B3A67);
+  static const Color avocado = Color(0xFF384E29);
 
   // Utilidad
   static const Color divider = Color(0xFFE0E0E0);

@@ -21,6 +21,11 @@ public class HarvestWindowConfiguration : IEntityTypeConfiguration<HarvestWindow
         builder.Property(h => h.Hemisphere)
             .IsRequired();
 
+        builder.Property(h => h.Country)
+            .HasMaxLength(100)
+            .HasDefaultValue("Chile")
+            .IsRequired();
+
         builder.Property(h => h.RegionName)
             .HasMaxLength(150);
     }

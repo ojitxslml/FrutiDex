@@ -15,6 +15,7 @@ public class HarvestWindowDto
     public int StartWeek { get; set; }
     public int EndWeek { get; set; }
     public string Hemisphere { get; set; } = string.Empty;
+    public string Country { get; set; } = "Chile";
     public string? RegionName { get; set; }
 }
 
@@ -23,6 +24,7 @@ public class CreateHarvestWindowRequestDto
     public int StartWeek { get; set; }
     public int EndWeek { get; set; }
     public Hemisphere Hemisphere { get; set; } = Hemisphere.South;
+    public string Country { get; set; } = "Chile";
     public string? RegionName { get; set; }
 }
 

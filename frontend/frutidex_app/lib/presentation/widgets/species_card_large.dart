@@ -155,6 +155,8 @@ class SpeciesCardLarge extends StatelessWidget {
         return AppColors.grape;
       case 'blueberry':
         return AppColors.blueberry;
+      case 'avocado':
+        return AppColors.avocado;
       default:
         return AppColors.primary;
     }
@@ -170,6 +172,8 @@ class SpeciesCardLarge extends StatelessWidget {
         return 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80';
       case 'blueberry':
         return 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80';
+      case 'avocado':
+        return 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80';
       default:
         return 'https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?auto=format&fit=crop&w=600&q=80';
     }

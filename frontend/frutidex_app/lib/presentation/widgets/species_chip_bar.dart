@@ -74,6 +74,8 @@ class SpeciesChipBar extends StatelessWidget {
         return AppColors.grape;
       case 'blueberry':
         return AppColors.blueberry;
+      case 'avocado':
+        return AppColors.avocado;
       default:
         return AppColors.primary;
     }
@@ -89,6 +91,8 @@ class SpeciesChipBar extends StatelessWidget {
         return Icons.grain;
       case 'blueberry':
         return Icons.brightness_1;
+      case 'avocado':
+        return Icons.eco;
       default:
         return Icons.spa;
     }

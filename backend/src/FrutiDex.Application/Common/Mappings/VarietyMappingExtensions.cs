@@ -39,6 +39,7 @@ public static class VarietyMappingExtensions
                 StartWeek = hw.StartWeek,
                 EndWeek = hw.EndWeek,
                 Hemisphere = hw.Hemisphere.ToString(),
+                Country = hw.Country,
                 RegionName = hw.RegionName
             }).ToList(),
             Translations = variety.Translations.Select(t => new VarietyTranslationDto
@@ -74,6 +75,7 @@ public static class VarietyMappingExtensions
                 StartWeek = hw.StartWeek,
                 EndWeek = hw.EndWeek,
                 Hemisphere = hw.Hemisphere,
+                Country = hw.Country,
                 RegionName = hw.RegionName
             }).ToList()
         };

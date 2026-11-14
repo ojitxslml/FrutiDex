@@ -101,6 +101,7 @@ public class VarietyService : IVarietyService
                     StartWeek = hwDto.StartWeek,
                     EndWeek = hwDto.EndWeek,
                     Hemisphere = hwDto.Hemisphere,
+                    Country = hwDto.Country,
                     RegionName = hwDto.RegionName
                 });
             }
