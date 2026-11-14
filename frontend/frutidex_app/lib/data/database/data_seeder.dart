@@ -14,15 +14,15 @@ class DataSeeder {
         .getSingle();
     final count = varietyCountQuery.read(db.varietiesTable.id.count()) ?? 0;
 
-    // Si ya tiene las 52 variedades del catálogo global y no se fuerza, salir
-    if (count >= 50 && !force) return;
+    // Si ya tiene las 64 variedades del catálogo global y no se fuerza, salir
+    if (count >= 64 && !force) return;
 
     final now = DateTime.now();
     final dynamic catalog = jsonDecode(globalCatalogJsonRaw);
     final List<dynamic> speciesList = catalog['species'] as List<dynamic>;
 
     await db.transaction(() async {
-      // Limpiar datos antiguos para actualizar al catálogo de 20 especies
+      // Limpiar datos antiguos para actualizar al catálogo de 24 especies
       if (count > 0) {
         await db.delete(db.harvestWindowsTable).go();
         await db.delete(db.varietyTranslationsTable).go();

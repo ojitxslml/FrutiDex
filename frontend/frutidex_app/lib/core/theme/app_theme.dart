@@ -44,6 +44,10 @@ class AppColors {
   static const Color olive = Color(0xFF558B2F);
   static const Color almond = Color(0xFF8D6E63);
   static const Color grapefruit = Color(0xFFF06292);
+  static const Color kiwi = Color(0xFF758A2B);
+  static const Color raspberry = Color(0xFFC2185B);
+  static const Color pomegranate = Color(0xFFA81C2B);
+  static const Color walnut = Color(0xFF6D4C41);
 
   // Utilidad
   static const Color divider = Color(0xFFE0E0E0);

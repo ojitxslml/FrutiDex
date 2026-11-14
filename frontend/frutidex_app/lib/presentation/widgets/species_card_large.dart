@@ -187,6 +187,14 @@ class SpeciesCardLarge extends StatelessWidget {
         return AppColors.almond;
       case 'grapefruit':
         return AppColors.grapefruit;
+      case 'kiwi':
+        return AppColors.kiwi;
+      case 'raspberry':
+        return AppColors.raspberry;
+      case 'pomegranate':
+        return AppColors.pomegranate;
+      case 'walnut':
+        return AppColors.walnut;
       default:
         return AppColors.primary;
     }
@@ -234,6 +242,14 @@ class SpeciesCardLarge extends StatelessWidget {
         return 'https://images.unsplash.com/photo-1508061252224-23757423b363?auto=format&fit=crop&w=600&q=80';
       case 'grapefruit':
         return 'https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=600&q=80';
+      case 'kiwi':
+        return 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80';
+      case 'raspberry':
+        return 'https://images.unsplash.com/photo-1577069808021-50e55fb7e5d8?auto=format&fit=crop&w=600&q=80';
+      case 'pomegranate':
+        return 'https://images.unsplash.com/photo-1541344999736-83eca872f240?auto=format&fit=crop&w=600&q=80';
+      case 'walnut':
+        return 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80';
       default:
         return 'https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?auto=format&fit=crop&w=600&q=80';
     }

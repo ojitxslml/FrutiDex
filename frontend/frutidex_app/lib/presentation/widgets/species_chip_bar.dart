@@ -106,6 +106,14 @@ class SpeciesChipBar extends StatelessWidget {
         return AppColors.almond;
       case 'grapefruit':
         return AppColors.grapefruit;
+      case 'kiwi':
+        return AppColors.kiwi;
+      case 'raspberry':
+        return AppColors.raspberry;
+      case 'pomegranate':
+        return AppColors.pomegranate;
+      case 'walnut':
+        return AppColors.walnut;
       default:
         return AppColors.primary;
     }
@@ -153,6 +161,14 @@ class SpeciesChipBar extends StatelessWidget {
         return Icons.scatter_plot;
       case 'grapefruit':
         return Icons.donut_large;
+      case 'kiwi':
+        return Icons.filter_vintage;
+      case 'raspberry':
+        return Icons.bubble_chart;
+      case 'pomegranate':
+        return Icons.donut_small;
+      case 'walnut':
+        return Icons.hexagon_outlined;
       default:
         return Icons.spa;
     }
