@@ -243,8 +243,24 @@ FrutiDex combines official multilateral open data with published phenological re
 
 ---
 
+## 🤖 Academic Honesty & AI Collaboration Disclosure
+
+In accordance with Harvard CS50's academic integrity and AI collaboration policy, this project was developed by **Juan Pablo Urra (`ojitxslml`)** as the lead developer and domain architect, with collaborative assistance from **Antigravity (Google DeepMind / Gemini)** acting as an AI pair-programmer.
+
+### Division of Contributions:
+- **Concept, Design & Direction (Juan Pablo Urra)**: Project ideation, real-world horticultural problem framing, user experience workflow (catalog drill-down, harvest calendar timeline, favorites system), functional requirements, and continuous validation.
+- **AI Pair-Programming & Implementation Assistance (Antigravity / Gemini)**:
+  - **Data Engineering & Seed Pipeline**: Automated the Python synchronization scripts (`scripts/generate_full_catalog.py`, `scripts/enrichment_data.py`) to compile the canonical multi-country catalog (24 species, 66 varieties, 331 harvest windows) simultaneously into raw JSON and embedded Drift SQLite Dart code.
+  - **Open-Meteo Agro-Weather Service**: Integrated live agricultural weather queries and calculated Growing Degree Days (GDD base 10°C) across global fruit valleys.
+  - **Bilingual Localization System**: Co-designed the ubiquitous `LanguageCubit` and `AppStrings` localization engine for complete Spanish/English parity across all screens and datasets.
+  - **Visual Asset Audit**: Assisted in conducting visual audits of Unsplash horticultural image URLs, replacing mismatched stock photos with authentic cultivar photography.
+  - **Automated Testing Suite**: Implemented automated unit test suites (`frontend/frutidex_app/test/unit/`) validating calendar math, bilingual dictionaries, and value equality.
+
+---
+
 ## 📄 License & Academic Integrity
 
 This project was developed by **ojitxslml** as the Final Project for **CS50's Introduction to Computer Science** (Harvard University / edX).  
 Licensed under the [MIT License](LICENSE).
+
 
