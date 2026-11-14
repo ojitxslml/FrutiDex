@@ -13,3 +13,4 @@ class LanguageCubit extends Cubit<String> {
     emit(state == 'es' ? 'en' : 'es');
   }
 }
+
