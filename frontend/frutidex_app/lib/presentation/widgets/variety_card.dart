@@ -1,7 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/variety_model.dart';
+import '../bloc/language/language_cubit.dart';
 
 class VarietyCard extends StatelessWidget {
   final VarietyModel variety;
@@ -130,13 +133,19 @@ class VarietyCard extends StatelessWidget {
               ),
 
               // 3. Botón de favorito
-              IconButton(
-                icon: Icon(
-                  variety.isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: variety.isFavorite ? Colors.red : AppColors.textSecondary,
-                ),
-                onPressed: onToggleFavorite,
-                tooltip: variety.isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos',
+              BlocBuilder<LanguageCubit, String>(
+                builder: (context, lang) {
+                  return IconButton(
+                    icon: Icon(
+                      variety.isFavorite ? Icons.favorite : Icons.favorite_border,
+                      color: variety.isFavorite ? Colors.red : AppColors.textSecondary,
+                    ),
+                    onPressed: onToggleFavorite,
+                    tooltip: variety.isFavorite
+                        ? AppStrings.removeFromFavorites(lang)
+                        : AppStrings.addToFavorites(lang),
+                  );
+                },
               ),
             ],
           ),

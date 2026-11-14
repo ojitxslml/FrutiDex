@@ -4,6 +4,7 @@ import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/harvest_calendar/harvest_calendar_bloc.dart';
 import '../bloc/language/language_cubit.dart';
 import '../bloc/species/species_bloc.dart';
+import '../bloc/variety/variety_bloc.dart';
 
 class LanguageSelectorButton extends StatelessWidget {
   const LanguageSelectorButton({super.key});
@@ -19,9 +20,22 @@ class LanguageSelectorButton extends StatelessWidget {
             final newLang = isSpanish ? 'en' : 'es';
             context.read<LanguageCubit>().setLanguage(newLang);
 
-            // Refrescar los BLoCs con el nuevo idioma
+            // Refrescar todos los BLoCs con el nuevo idioma
             context.read<SpeciesBloc>().add(LoadSpeciesEvent(lang: newLang));
             context.read<FavoritesBloc>().add(LoadFavoritesEvent(lang: newLang));
+
+            final varietyState = context.read<VarietyBloc>().state;
+            if (varietyState is VarietyLoaded) {
+              if (varietyState.isSearch && varietyState.searchQuery != null) {
+                context.read<VarietyBloc>().add(
+                      SearchVarietiesEvent(varietyState.searchQuery!, lang: newLang),
+                    );
+              } else if (varietyState.speciesId != null) {
+                context.read<VarietyBloc>().add(
+                      LoadVarietiesBySpeciesEvent(varietyState.speciesId!, lang: newLang),
+                    );
+              }
+            }
 
             final harvestState = context.read<HarvestCalendarBloc>().state;
             if (harvestState is HarvestCalendarLoaded) {

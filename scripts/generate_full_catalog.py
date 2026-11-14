@@ -982,7 +982,7 @@ catalog = {
                     "name": "Arbequina", "breederOrigin": "España (Cataluña)",
                     "brixMin": 16.0, "brixMax": 22.0, "acidityLevel": 0.2, "caliberStandard": "Pequeño (1-2g)",
                     "hexColorSample": "#558B2F",
-                    "imageUrl": "https://images.unsplash.com/photo-1541256942802-7b299b483ae8?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad reina del cultivo superintensivo. Aceite muy frutado, aromático, sin amargor.", "skinColorDescription": "Verde amarillento a violáceo negro"},
                         "en": {"description": "Premier high-density grove olive. Delivers mild, fruity and sweetly aromatic oil.", "skinColorDescription": "Green to dark purple at harvest"}
@@ -997,7 +997,7 @@ catalog = {
                     "name": "Picual", "breederOrigin": "España (Jaén)",
                     "brixMin": 15.0, "brixMax": 20.0, "acidityLevel": 0.3, "caliberStandard": "Mediano (2.5-3.5g)",
                     "hexColorSample": "#33691E",
-                    "imageUrl": "https://images.unsplash.com/photo-1541256942802-7b299b483ae8?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La variedad de olivo más extendida del planeta. Aceite con altísima estabilidad y polifenoles.", "skinColorDescription": "Negro brillante en madurez"},
                         "en": {"description": "The world's most planted olive. Exceptionally high polyphenol and oleic acid content.", "skinColorDescription": "Glossy black when fully ripe"}
@@ -1025,7 +1025,7 @@ catalog = {
                     "name": "Nonpareil", "breederOrigin": "EE.UU. (California)",
                     "brixMin": 4.0, "brixMax": 6.0, "acidityLevel": 1.0, "caliberStandard": "Calibre 23-25 (pepitas/onza)",
                     "hexColorSample": "#8D6E63",
-                    "imageUrl": "https://images.unsplash.com/photo-1508061252224-23757423b363?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La almendra más cotizada del mercado global. Cáscara blanda de fácil quebrado y pepa dulce.", "skinColorDescription": "Cáscara clara y semilla café canela"},
                         "en": {"description": "The gold standard California almond. Paper-thin shell and sweet, smooth kernel.", "skinColorDescription": "Light tan shell, cinnamon kernel"}
@@ -1041,7 +1041,7 @@ catalog = {
                     "name": "Guara", "breederOrigin": "España (CITA Aragón)",
                     "brixMin": 4.5, "brixMax": 6.5, "acidityLevel": 1.1, "caliberStandard": "Calibre 25-27",
                     "hexColorSample": "#6D4C41",
-                    "imageUrl": "https://images.unsplash.com/photo-1508061252224-23757423b363?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad autofértil de floración tardía que esquiva las heladas primaverales. Pepa sabrosa y cáscara dura.", "skinColorDescription": "Cáscara semidura marrón"},
                         "en": {"description": "Late-blooming self-fertile Spanish variety avoiding spring frosts. Hearty flavor.", "skinColorDescription": "Hard brown shell, plump kernel"}
@@ -1174,7 +1174,7 @@ catalog = {
                     "name": "Heritage", "breederOrigin": "EE.UU. (Cornell Univ., Nueva York)",
                     "brixMin": 9.0, "brixMax": 12.5, "acidityLevel": 14.0, "caliberStandard": "Calibre 2.5-3.5g",
                     "hexColorSample": "#B71C1C",
-                    "imageUrl": "https://images.unsplash.com/photo-1577069808021-50e55fb7e5d8?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad remontante clásica de enorme difusión agronómica. Fruto cónico firme, de sabor tradicional profundo, excelente para fresco y congelado IQF.", "skinColorDescription": "Rojo carmín brillante homogéneo"},
                         "en": {"description": "Classic primocane-fruiting standard berry. Firm conic drupelets with deep traditional raspberry punch, suitable for fresh market and IQF freezing.", "skinColorDescription": "Bright uniform carmine red"}
@@ -1190,7 +1190,7 @@ catalog = {
                     "name": "Meeker", "breederOrigin": "EE.UU. (Washington State Univ.)",
                     "brixMin": 10.5, "brixMax": 13.5, "acidityLevel": 13.0, "caliberStandard": "Calibre 3.0-4.2g",
                     "hexColorSample": "#880E4F",
-                    "imageUrl": "https://images.unsplash.com/photo-1577069808021-50e55fb7e5d8?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad unífera de gran vigor. Fruto consistente con alto contenido de sólidos solubles y color rubí intenso, favorita de la industria de procesamiento.", "skinColorDescription": "Rojo rubí oscuro aterciopelado"},
                         "en": {"description": "Vigorous floricane variety. Exceptionally high soluble solids, firm texture, and uniform deep ruby coloration preferred for premium packs.", "skinColorDescription": "Deep velvety ruby red"}
@@ -1204,7 +1204,7 @@ catalog = {
                     "name": "Adelita", "breederOrigin": "España (Planasa, Huelva)",
                     "brixMin": 10.0, "brixMax": 13.0, "acidityLevel": 11.5, "caliberStandard": "Calibre grande (4.5-6.0g)",
                     "hexColorSample": "#C2185B",
-                    "imageUrl": "https://images.unsplash.com/photo-1577069808021-50e55fb7e5d8?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La frambuesa de club líder en exportación de contratemporada invernal. Frutos cónicos extra grandes, pulpa carnosa firme y larga vida poscosecha.", "skinColorDescription": "Rojo vivo luminoso atractivo"},
                         "en": {"description": "Industry benchmark club variety for winter supply windows. Extra-large conical berries, superior firmness, and exceptional shelf life.", "skinColorDescription": "Luminous vivid bright red"}
@@ -1233,7 +1233,7 @@ catalog = {
                     "name": "Wonderful", "breederOrigin": "EE.UU. (Florida / California)",
                     "brixMin": 15.5, "brixMax": 18.5, "acidityLevel": 15.0, "caliberStandard": "Calibre 6-12 (350-550g)",
                     "hexColorSample": "#A81C2B",
-                    "imageUrl": "https://images.unsplash.com/photo-1541344999736-83eca872f240?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "El cultivar de granada más plantado a escala global. Piel rojo rubí intenso, arilos granate jugosos con sabor agridulce potente y hueso firme.", "skinColorDescription": "Rojo carmesí brillante sobre fondo amarillo"},
                         "en": {"description": "The global benchmark pomegranate cultivar. Deep crimson rind, succulent dark ruby arils, and high-energy sweet-tart juice profile.", "skinColorDescription": "Deep crimson ruby rind"}
@@ -1250,7 +1250,7 @@ catalog = {
                     "name": "Acco", "breederOrigin": "Israel (Volcani Center)",
                     "brixMin": 14.0, "brixMax": 16.5, "acidityLevel": 7.0, "caliberStandard": "Calibre 8-14 (280-420g)",
                     "hexColorSample": "#D32F2F",
-                    "imageUrl": "https://images.unsplash.com/photo-1541344999736-83eca872f240?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "Variedad precoz que se recolecta hasta un mes antes que Wonderful. Coloración externa e interna roja muy temprana, semilla blanda y sabor dulce.", "skinColorDescription": "Rojo brillante homogéneo muy temprano"},
                         "en": {"description": "Early-season export cultivar maturing four weeks ahead of Wonderful. Brilliant red blush, soft chewable seeds, and mild sweet acidity.", "skinColorDescription": "Uniform bright vivid red"}
@@ -1264,7 +1264,7 @@ catalog = {
                     "name": "Mollar de Elche", "breederOrigin": "España (Alicante - DOP)",
                     "brixMin": 14.5, "brixMax": 17.5, "acidityLevel": 3.5, "caliberStandard": "Calibre 6-10 (350-500g)",
                     "hexColorSample": "#C62828",
-                    "imageUrl": "https://images.unsplash.com/photo-1541344999736-83eca872f240?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
                     "translations": {
                         "es": {"description": "La granada dulce con Denominación de Origen Protegida. Arilos de semilla blanda leñosa casi imperceptible al masticar, dulzor puro meloso y acidez mínima.", "skinColorDescription": "Color crema amarillento con rubor rosáceo"},
                         "en": {"description": "Prestigious Protected Designation of Origin sweet pomegranate. Tender, imperceptible seeds and luscious honey sweetness with zero astringency.", "skinColorDescription": "Creamy yellowish background with delicate rose blush"}

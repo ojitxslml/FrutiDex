@@ -21,14 +21,45 @@ class HarvestWindowModel extends Equatable {
 
   String get hemisphereName => hemisphere == 1 ? 'Hemisferio Sur' : 'Hemisferio Norte';
 
+  static int weekToMonthInt(int week) {
+    if (week <= 4) return 1;
+    if (week <= 8) return 2;
+    if (week <= 13) return 3;
+    if (week <= 17) return 4;
+    if (week <= 21) return 5;
+    if (week <= 26) return 6;
+    if (week <= 30) return 7;
+    if (week <= 35) return 8;
+    if (week <= 39) return 9;
+    if (week <= 44) return 10;
+    if (week <= 48) return 11;
+    return 12;
+  }
+
   String get startMonth => weekToMonth(startWeek);
   String get endMonth => weekToMonth(endWeek);
 
-  String get formattedMonths {
-    if (startMonth == endMonth) {
-      return 'Durante $startMonth';
+  String get formattedMonths => getFormattedMonths('es');
+
+  String getFormattedMonths(String lang) {
+    final startM = weekToMonthInt(startWeek);
+    final endM = weekToMonthInt(endWeek);
+    const esMonths = [
+      '', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+    const enMonths = [
+      '', 'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    final isEn = lang.toLowerCase().startsWith('en');
+    final startName = isEn ? enMonths[startM] : esMonths[startM];
+    final endName = isEn ? enMonths[endM] : esMonths[endM];
+
+    if (startM == endM) {
+      return isEn ? 'Throughout $startName' : 'Durante $startName';
     }
-    return 'De $startMonth a $endMonth';
+    return isEn ? 'From $startName to $endName' : 'De $startName a $endName';
   }
 
   String get countryFlag {

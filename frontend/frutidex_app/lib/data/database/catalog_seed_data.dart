@@ -2557,7 +2557,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 0.2,
           "caliberStandard": "Pequeño (1-2g)",
           "hexColorSample": "#558B2F",
-          "imageUrl": "https://images.unsplash.com/photo-1541256942802-7b299b483ae8?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "Variedad reina del cultivo superintensivo. Aceite muy frutado, aromático, sin amargor.",
@@ -2603,7 +2603,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 0.3,
           "caliberStandard": "Mediano (2.5-3.5g)",
           "hexColorSample": "#33691E",
-          "imageUrl": "https://images.unsplash.com/photo-1541256942802-7b299b483ae8?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "La variedad de olivo más extendida del planeta. Aceite con altísima estabilidad y polifenoles.",
@@ -2659,7 +2659,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 1.0,
           "caliberStandard": "Calibre 23-25 (pepitas/onza)",
           "hexColorSample": "#8D6E63",
-          "imageUrl": "https://images.unsplash.com/photo-1508061252224-23757423b363?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "La almendra más cotizada del mercado global. Cáscara blanda de fácil quebrado y pepa dulce.",
@@ -2713,7 +2713,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 1.1,
           "caliberStandard": "Calibre 25-27",
           "hexColorSample": "#6D4C41",
-          "imageUrl": "https://images.unsplash.com/photo-1508061252224-23757423b363?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "Variedad autofértil de floración tardía que esquiva las heladas primaverales. Pepa sabrosa y cáscara dura.",
@@ -3051,7 +3051,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 14.0,
           "caliberStandard": "Calibre 2.5-3.5g",
           "hexColorSample": "#B71C1C",
-          "imageUrl": "https://images.unsplash.com/photo-1577069808021-50e55fb7e5d8?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "Variedad remontante clásica de enorme difusión agronómica. Fruto cónico firme, de sabor tradicional profundo, excelente para fresco y congelado IQF.",
@@ -3105,7 +3105,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 13.0,
           "caliberStandard": "Calibre 3.0-4.2g",
           "hexColorSample": "#880E4F",
-          "imageUrl": "https://images.unsplash.com/photo-1577069808021-50e55fb7e5d8?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "Variedad unífera de gran vigor. Fruto consistente con alto contenido de sólidos solubles y color rubí intenso, favorita de la industria de procesamiento.",
@@ -3143,7 +3143,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 11.5,
           "caliberStandard": "Calibre grande (4.5-6.0g)",
           "hexColorSample": "#C2185B",
-          "imageUrl": "https://images.unsplash.com/photo-1577069808021-50e55fb7e5d8?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "La frambuesa de club líder en exportación de contratemporada invernal. Frutos cónicos extra grandes, pulpa carnosa firme y larga vida poscosecha.",
@@ -3207,7 +3207,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 15.0,
           "caliberStandard": "Calibre 6-12 (350-550g)",
           "hexColorSample": "#A81C2B",
-          "imageUrl": "https://images.unsplash.com/photo-1541344999736-83eca872f240?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "El cultivar de granada más plantado a escala global. Piel rojo rubí intenso, arilos granate jugosos con sabor agridulce potente y hueso firme.",
@@ -3269,7 +3269,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.0,
           "caliberStandard": "Calibre 8-14 (280-420g)",
           "hexColorSample": "#D32F2F",
-          "imageUrl": "https://images.unsplash.com/photo-1541344999736-83eca872f240?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "Variedad precoz que se recolecta hasta un mes antes que Wonderful. Coloración externa e interna roja muy temprana, semilla blanda y sabor dulce.",
@@ -3307,7 +3307,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 3.5,
           "caliberStandard": "Calibre 6-10 (350-500g)",
           "hexColorSample": "#C62828",
-          "imageUrl": "https://images.unsplash.com/photo-1541344999736-83eca872f240?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
           "translations": {
             "es": {
               "description": "La granada dulce con Denominación de Origen Protegida. Arilos de semilla blanda leñosa casi imperceptible al masticar, dulzor puro meloso y acidez mínima.",

@@ -48,15 +48,17 @@ class VarietyLoaded extends VarietyState {
   final List<VarietyModel> varieties;
   final bool isSearch;
   final String? searchQuery;
+  final int? speciesId;
 
   const VarietyLoaded(
     this.varieties, {
     this.isSearch = false,
     this.searchQuery,
+    this.speciesId,
   });
 
   @override
-  List<Object?> get props => [varieties, isSearch, searchQuery];
+  List<Object?> get props => [varieties, isSearch, searchQuery, speciesId];
 }
 
 class VarietyError extends VarietyState {
@@ -75,7 +77,7 @@ class VarietyBloc extends Bloc<VarietyEvent, VarietyState> {
       emit(VarietyLoading());
       try {
         final list = await repository.getVarietiesBySpecies(event.speciesId, lang: event.lang);
-        emit(VarietyLoaded(list));
+        emit(VarietyLoaded(list, speciesId: event.speciesId));
       } catch (e) {
         emit(VarietyError('Error al cargar variedades: $e'));
       }

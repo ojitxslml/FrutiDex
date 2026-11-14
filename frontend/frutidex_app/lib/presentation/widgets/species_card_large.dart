@@ -1,7 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/species_model.dart';
+import '../bloc/language/language_cubit.dart';
 
 class SpeciesCardLarge extends StatelessWidget {
   final SpeciesModel species;
@@ -77,13 +80,17 @@ class SpeciesCardLarge extends StatelessWidget {
                             children: [
                               const Icon(Icons.inventory_2_outlined, color: Colors.white, size: 14),
                               const SizedBox(width: 5),
-                              Text(
-                                '${species.varietiesCount} Variedades',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 12,
-                                ),
+                              BlocBuilder<LanguageCubit, String>(
+                                builder: (context, lang) {
+                                  return Text(
+                                    AppStrings.varietiesCount(lang, species.varietiesCount),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 12,
+                                    ),
+                                  );
+                                },
                               ),
                             ],
                           ),
@@ -237,17 +244,17 @@ class SpeciesCardLarge extends StatelessWidget {
       case 'fig':
         return 'https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=600&q=80';
       case 'olive':
-        return 'https://images.unsplash.com/photo-1541256942802-7b299b483ae8?auto=format&fit=crop&w=600&q=80';
+        return 'https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=600&q=80';
       case 'almond':
-        return 'https://images.unsplash.com/photo-1508061252224-23757423b363?auto=format&fit=crop&w=600&q=80';
+        return 'https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80';
       case 'grapefruit':
         return 'https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=600&q=80';
       case 'kiwi':
         return 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80';
       case 'raspberry':
-        return 'https://images.unsplash.com/photo-1577069808021-50e55fb7e5d8?auto=format&fit=crop&w=600&q=80';
+        return 'https://images.unsplash.com/photo-1587393855524-087f83d95bc9?auto=format&fit=crop&w=600&q=80';
       case 'pomegranate':
-        return 'https://images.unsplash.com/photo-1541344999736-83eca872f240?auto=format&fit=crop&w=600&q=80';
+        return 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80';
       case 'walnut':
         return 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80';
       default:
