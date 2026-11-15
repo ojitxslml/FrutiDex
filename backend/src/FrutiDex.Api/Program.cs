@@ -1,4 +1,5 @@
 using System.Text;
+using Azure.Identity;
 using FrutiDex.Api.Middlewares;
 using FrutiDex.Application;
 using FrutiDex.Infrastructure;
@@ -10,6 +11,22 @@ using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configuración opcional de Azure Key Vault (en nube o si VaultUri está configurado)
+var keyVaultUri = builder.Configuration["KeyVault:VaultUri"];
+if (!string.IsNullOrWhiteSpace(keyVaultUri))
+{
+    try
+    {
+        builder.Configuration.AddAzureKeyVault(
+            new Uri(keyVaultUri),
+            new DefaultAzureCredential());
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"[KeyVault] Aviso: No se pudo conectar a Azure Key Vault ({keyVaultUri}): {ex.Message}");
+    }
+}
 
 // 1. Inyección de dependencias de Application e Infrastructure
 builder.Services.AddApplicationServices();

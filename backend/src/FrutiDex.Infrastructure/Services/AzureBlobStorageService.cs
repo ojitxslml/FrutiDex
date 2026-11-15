@@ -8,16 +8,31 @@ namespace FrutiDex.Infrastructure.Services;
 
 public class AzureBlobStorageService : IBlobStorageService
 {
-    private readonly BlobServiceClient _blobServiceClient;
+    private readonly BlobServiceClient? _blobServiceClient;
     private readonly ILogger<AzureBlobStorageService> _logger;
 
     public AzureBlobStorageService(IConfiguration configuration, ILogger<AzureBlobStorageService> logger)
     {
         _logger = logger;
         var connectionString = configuration["AzureBlobStorage:ConnectionString"]
-            ?? throw new InvalidOperationException("AzureBlobStorage:ConnectionString configuration is missing.");
+            ?? configuration["AzureStorageConnectionString"]
+            ?? configuration["AzureBlobStorage--ConnectionString"];
 
-        _blobServiceClient = new BlobServiceClient(connectionString);
+        if (!string.IsNullOrWhiteSpace(connectionString))
+        {
+            try
+            {
+                _blobServiceClient = new BlobServiceClient(connectionString);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Error al inicializar BlobServiceClient con la cadena de conexión provista.");
+            }
+        }
+        else
+        {
+            _logger.LogWarning("Azure Storage ConnectionString no está configurada. Configure Azure Key Vault, dotnet user-secrets o variables de entorno.");
+        }
     }
 
     public async Task<string> UploadImageAsync(
@@ -27,6 +42,11 @@ public class AzureBlobStorageService : IBlobStorageService
         string containerName,
         CancellationToken cancellationToken = default)
     {
+        if (_blobServiceClient == null)
+        {
+            throw new InvalidOperationException("Azure Blob Storage no está configurado. Por favor configure la cadena de conexión mediante Azure Key Vault o dotnet user-secrets.");
+        }
+
         try
         {
             var containerClient = _blobServiceClient.GetBlobContainerClient(containerName.ToLowerInvariant());
@@ -82,7 +102,7 @@ public class AzureBlobStorageService : IBlobStorageService
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(fileUrl)) return false;
+            if (_blobServiceClient == null || string.IsNullOrWhiteSpace(fileUrl)) return false;
 
             var uri = new Uri(fileUrl);
             var blobName = Path.GetFileName(uri.LocalPath);
