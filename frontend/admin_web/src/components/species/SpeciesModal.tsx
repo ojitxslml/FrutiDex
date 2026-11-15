@@ -191,3 +191,4 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
     </div>
   );
 };
+

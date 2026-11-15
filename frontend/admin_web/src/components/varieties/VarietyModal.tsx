@@ -432,3 +432,4 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
     </div>
   );
 };
+

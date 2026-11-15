@@ -62,3 +62,4 @@ export const HarvestCurveChart: React.FC<HarvestCurveProps> = ({ data }) => {
     </div>
   );
 };
+

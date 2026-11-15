@@ -235,7 +235,6 @@ Open your browser at `http://localhost:5173`.
 - **Default Seeded Admin Credentials**:
   - Email: `admin@frutidex.com`
   - Password: `Admin123!`
-- *Resilience Feature*: If the .NET backend is not yet started, the portal provides a one-click *"Modo Explorador / Offline"* with the complete canonical catalog loaded in-memory.
 
 ---
 
