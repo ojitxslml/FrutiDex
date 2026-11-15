@@ -46,12 +46,14 @@ Cada ficha contiene:
 
 ## 4. Roles y Permisos
 
-| Capacidad | Usuario Anónimo (Sin login) | Usuario Registrado | Administrador |
+| Capacidad | Usuario en Terreno (Sin login) | Usuario Registrado | Administrador (Web / API) |
 | :--- | :---: | :---: | :---: |
 | Explorar catálogo de especies y variedades | ✅ | ✅ | ✅ |
-| Filtrar por fecha / ventana de cosecha | ✅ | ✅ | ✅ |
+| Filtrar por fecha / ventana de cosecha (52 semanas) | ✅ | ✅ | ✅ |
 | Búsqueda por texto y parámetros (Brix, calibre) | ✅ | ✅ | ✅ |
-| Guardar variedades en Favoritos | ❌ | ✅ | ✅ |
-| Sincronizar favoritos entre dispositivos | ❌ | ✅ | ✅ |
+| Consultar clima en vivo y Grados Día (GDD) | ✅ | ✅ | ✅ |
+| Guardar variedades en Favoritos locales (Drift SQLite) | ✅ | ✅ | ✅ |
+| Sincronizar favoritos en la nube entre dispositivos | ❌ | ✅ | ✅ |
 | Crear / Editar / Eliminar especies y variedades | ❌ | ❌ | ✅ |
-| Publicar actualizaciones de catálogo | ❌ | ❌ | ✅ |
+| Subir fotografías directas a Azure Blob Storage | ❌ | ❌ | ✅ |
+| Acceso al Portal de Administración Web (React) | ❌ | ❌ | ✅ |

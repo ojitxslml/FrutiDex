@@ -1,6 +1,6 @@
 # 🗄️ FrutiDex — Modelo de Datos
 
-Este documento define el modelo de datos relacional para el Backend (SQL Server con Entity Framework Core) y su equivalente local en Flutter (colecciones Isar).
+Este documento define el modelo de datos relacional para el Backend (SQL Server con Entity Framework Core) y su equivalente local offline en Flutter (Drift SQLite).
 
 ---
 
@@ -133,14 +133,16 @@ Almacena las variedades marcadas como favoritas por los usuarios registrados.
 
 ---
 
-## 3. Modelo Local en Mobile (Isar Database)
+## 3. Modelo Local en Mobile (Drift Database / SQLite)
 
-En la app móvil con Flutter, los modelos de Isar (`@collection`) replican esta estructura con optimizaciones para búsqueda rápida:
+En la app móvil con Flutter (`frontend/frutidex_app/lib/data/database/`), las tablas de **Drift** (`AppDatabase`) proporcionan almacenamiento relacional tipado y compilado con SQLite:
 
-1. **`SpeciesModel`**: Colección local indexada por `id` y `common_name`.
-2. **`VarietyModel`**: Colección local con índices en:
+1. **`SpeciesEntries`**: Tabla local indexada por `id` y nombres científicos y comunes bilingües.
+2. **`VarietyEntries`**: Tabla local con índices en:
    - `speciesId` (para cargar variedades por especie instantáneamente).
-   - `name` (para el buscador en tiempo real).
-3. **`HarvestWindowModel`**: Permite consultas directas como:
-   * *"Mostrar variedades donde `start_week <= semanaActual && end_week >= semanaActual`"*.
-4. **`FavoriteLocalModel`**: Para usuarios sin autenticación, los favoritos se guardan localmente en el dispositivo sin requerir `user_id`. Si el usuario decide iniciar sesión más tarde, los favoritos locales se suben y asocian a su cuenta.
+   - `name` (para el buscador agronómico en tiempo real).
+   - `brixMin`, `brixMax`, `acidityLevel` y `caliberStandard`.
+3. **`HarvestWindowEntries`**: Permite consultas directas de calendario 52 semanas:
+   * *"Mostrar variedades activas donde `startWeek <= semanaSeleccionada && endWeek >= semanaSeleccionada`"* filtradas por país o hemisferio.
+4. **`FavoriteEntries`**: Para agrónomos en terreno, los favoritos se persisten localmente en el dispositivo sin requerir registro ni conexión a internet.
+5. **`catalog_seed_data.dart`**: Semilla canónica compilada a partir de `scripts/generate_full_catalog.py` que preinserta las 24 especies, 66 variedades y 331 ventanas de cosecha al crear la base de datos por primera vez.

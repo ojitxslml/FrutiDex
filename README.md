@@ -119,8 +119,9 @@ Every single cultivar in the catalog is paired with an authentic, verified high-
 | **Architecture** | Clean Architecture | Decoupled Domain, Application, Infrastructure, API |
 | **ORM** | Entity Framework Core 10 | Code-first migrations and relational modeling |
 | **Validation** | FluentValidation | Expressive, strongly typed business rule validation |
-| **Cloud Storage** | Azure Blob Storage | Scalable cloud asset hosting for species and cultivar photography |
-| **API Docs** | Swagger / OpenAPI | Interactive endpoint testing and contract generation |
+| **Cloud Storage** | Azure Blob Storage | Dedicated blob containers (`fd-species`, `fd-varieties`) for high-resolution photography |
+| **Security & Secrets** | Azure Key Vault & Secret Manager | Enterprise secret injection via `DefaultAzureCredential` without credentials in source code |
+| **API Docs** | Scalar OpenAPI | Modern, interactive API specification at `/scalar/v1` |
 
 ---
 
@@ -147,9 +148,9 @@ FrutiDex/
 │   ├── admin_web/                 # React 19 + TypeScript Web Administration Portal
 │   │   ├── src/
 │   │   │   ├── api/               # Axios REST client with JWT Bearer interceptor & healthcheck
-│   │   │   ├── components/        # Layout, StatCards, Recharts charts, CRUD Modals
+│   │   │   ├── components/        # Layout, StatCards, Recharts charts, CRUD & Image Upload Modals
 │   │   │   ├── context/           # AuthContext (JWT Authentication & Demo Fallback)
-│   │   │   ├── pages/             # Dashboard, Species, Varieties, 52-Week Matrix, Mobile Preview
+│   │   │   ├── pages/             # Dashboard, Species, Varieties, Images Manager, 52-Week Matrix, Mobile Preview
 │   │   │   └── types/             # TypeScript models aligned with .NET 10 DTOs
 │   │   ├── package.json
 │   │   └── vite.config.ts         # Reverse-proxy to http://localhost:5000/api
@@ -214,8 +215,15 @@ dotnet build FrutiDex.sln
 dotnet run --project src/FrutiDex.Api
 ```
 
-Once running, access the interactive Swagger documentation at:  
-👉 `http://localhost:5000/swagger` or `https://localhost:5001/swagger`
+Once running, access the interactive Scalar documentation at:  
+👉 `http://localhost:5000/scalar/v1` or simply navigate to `http://localhost:5000` (automatically redirected)
+
+#### Cloud Storage & Secret Management (Optional)
+The backend supports **Azure Key Vault** (`https://frutidexkv.vault.azure.net/`) and **Azure Blob Storage** (`fd-species`, `fd-varieties`) for direct photographic uploads. For local development, you can configure your connection string safely via the .NET Secret Manager without modifying tracked files:
+```bash
+dotnet user-secrets set "AzureBlobStorage:ConnectionString" "<connection-string>" --project src/FrutiDex.Api
+```
+*(If no Azure Storage connection is configured, the API continues operating normally with default catalog photo URLs).*
 
 ---
 
