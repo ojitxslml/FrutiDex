@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, Save, AlertCircle, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { X, Save, AlertCircle, Image as ImageIcon, Sparkles, Upload, Loader2, Cloud } from 'lucide-react';
 import { Species } from '../../types';
+import { mediaApi } from '../../api/client';
 
 interface SpeciesModalProps {
   isOpen: boolean;
@@ -53,6 +54,7 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
   const [descriptionEs, setDescriptionEs] = useState('');
   const [descriptionEn, setDescriptionEn] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -94,6 +96,24 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
   const handleApplyPreset = () => {
     if (SPECIES_DEFAULT_PHOTOS[iconName]) {
       setImageUrl(SPECIES_DEFAULT_PHOTOS[iconName]);
+    }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    setError(null);
+    try {
+      const uploadedUrl = await mediaApi.uploadSpecies(file);
+      setImageUrl(uploadedUrl);
+    } catch (err: any) {
+      console.error(err);
+      setError(err?.response?.data?.message || 'Error al subir la imagen a Azure Blob Storage.');
+    } finally {
+      setIsUploading(false);
+      e.target.value = '';
     }
   };
 
@@ -231,19 +251,38 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
 
           {/* Configuración Fotográfica / Imagen Representativa */}
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
                 <ImageIcon className="w-4 h-4 text-emerald-600" />
-                <span>Fotografía Representativa de la Especie</span>
+                <span>Fotografía de la Especie (Azure Blob / Web)</span>
               </label>
-              <button
-                type="button"
-                onClick={handleApplyPreset}
-                className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-100/60 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition flex items-center gap-1 cursor-pointer"
-              >
-                <Sparkles className="w-3 h-3 text-emerald-600" />
-                <span>Usar Foto Sugerida ({iconName})</span>
-              </button>
+
+              <div className="flex items-center gap-2">
+                <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-lg text-[11px] font-bold border border-sky-200 transition">
+                  {isUploading ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-600" />
+                  ) : (
+                    <Upload className="w-3.5 h-3.5 text-sky-600" />
+                  )}
+                  <span>{isUploading ? 'Subiendo a Azure...' : 'Subir desde mi PC'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileUpload}
+                    className="hidden"
+                    disabled={isUploading}
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={handleApplyPreset}
+                  className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-100/60 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition flex items-center gap-1 cursor-pointer"
+                >
+                  <Sparkles className="w-3 h-3 text-emerald-600" />
+                  <span>Foto Sugerida</span>
+                </button>
+              </div>
             </div>
 
             <div className="flex items-start gap-4">
@@ -263,6 +302,12 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
                     <span className="text-[9px]">Sin foto</span>
                   </div>
                 )}
+                {imageUrl && imageUrl.includes('blob.core.windows.net') && (
+                  <span className="absolute bottom-1 right-1 px-1 py-0.5 rounded text-[8px] font-bold bg-sky-600 text-white flex items-center gap-0.5 shadow">
+                    <Cloud className="w-2.5 h-2.5" />
+                    Azure
+                  </span>
+                )}
               </div>
 
               <div className="flex-1 space-y-1.5">
@@ -270,11 +315,11 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
                   type="url"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="https://images.unsplash.com/..."
-                  className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+                  placeholder="https://frutidexstorage.blob.core.windows.net/fd-species/... o URL web"
+                  className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white font-mono"
                 />
                 <p className="text-[11px] text-slate-500 leading-tight">
-                  Ingresa cualquier enlace web HTTPS de alta resolución. Esta imagen se mostrará en las tarjetas principales de la app móvil y el simulador.
+                  Puedes subir un archivo directo a Azure Blob Storage (contenedor: <code className="text-slate-700 font-bold">fd-species</code>) o pegar una URL HTTPS externa.
                 </p>
               </div>
             </div>

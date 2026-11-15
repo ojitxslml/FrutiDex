@@ -26,6 +26,7 @@ public static class DependencyInjection
 
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+        services.AddScoped<IBlobStorageService, AzureBlobStorageService>();
 
         services.AddHttpClient<IFaoCropCalendarService, FaoCropCalendarService>(client =>
         {

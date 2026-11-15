@@ -217,6 +217,30 @@ export const varietiesApi = {
   },
 };
 
+export const mediaApi = {
+  async uploadSpecies(file: File): Promise<string> {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await apiClient.post<{ url: string }>('/media/upload/species', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return res.data.url;
+  },
+
+  async uploadVariety(file: File): Promise<string> {
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await apiClient.post<{ url: string }>('/media/upload/variety', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return res.data.url;
+  },
+};
+
 export const checkHealth = async (): Promise<boolean> => {
   try {
     const res = await apiClient.get('/species', { timeout: 3000 });

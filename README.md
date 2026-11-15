@@ -119,6 +119,7 @@ Every single cultivar in the catalog is paired with an authentic, verified high-
 | **Architecture** | Clean Architecture | Decoupled Domain, Application, Infrastructure, API |
 | **ORM** | Entity Framework Core 10 | Code-first migrations and relational modeling |
 | **Validation** | FluentValidation | Expressive, strongly typed business rule validation |
+| **Cloud Storage** | Azure Blob Storage | Scalable cloud asset hosting for species and cultivar photography |
 | **API Docs** | Swagger / OpenAPI | Interactive endpoint testing and contract generation |
 
 ---

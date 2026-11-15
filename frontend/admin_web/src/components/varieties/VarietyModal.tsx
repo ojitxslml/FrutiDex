@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, Save, AlertCircle, Plus, Trash2, Globe2 } from 'lucide-react';
+import { X, Save, AlertCircle, Plus, Trash2, Globe2, Upload, Loader2, Cloud } from 'lucide-react';
 import { Variety, Species, HarvestWindow } from '../../types';
+import { mediaApi } from '../../api/client';
 
 interface VarietyModalProps {
   isOpen: boolean;
@@ -45,6 +46,7 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
   const [imageUrl, setImageUrl] = useState('');
   const [harvestWindows, setHarvestWindows] = useState<HarvestWindow[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -108,6 +110,24 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
       updated[index] = { ...updated[index], [field]: value };
     }
     setHarvestWindows(updated);
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    setError(null);
+    try {
+      const uploadedUrl = await mediaApi.uploadVariety(file);
+      setImageUrl(uploadedUrl);
+    } catch (err: any) {
+      console.error(err);
+      setError(err?.response?.data?.message || 'Error al subir la imagen a Azure Blob Storage.');
+    } finally {
+      setIsUploading(false);
+      e.target.value = '';
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -290,23 +310,42 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
 
           {/* Configuración Fotográfica / Imagen Representativa */}
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
                 <Globe2 className="w-4 h-4 text-emerald-600" />
-                <span>Fotografía Representativa del Cultivar</span>
+                <span>Fotografía del Cultivar (Azure Blob / Web)</span>
               </label>
-              {speciesList.find(s => s.id === speciesId)?.imageUrl && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const spImg = speciesList.find(s => s.id === speciesId)?.imageUrl;
-                    if (spImg) setImageUrl(spImg);
-                  }}
-                  className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-100/60 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition cursor-pointer"
-                >
-                  Usar foto de la especie
-                </button>
-              )}
+
+              <div className="flex items-center gap-2">
+                <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-lg text-[11px] font-bold border border-sky-200 transition">
+                  {isUploading ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-600" />
+                  ) : (
+                    <Upload className="w-3.5 h-3.5 text-sky-600" />
+                  )}
+                  <span>{isUploading ? 'Subiendo a Azure...' : 'Subir desde mi PC'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileUpload}
+                    className="hidden"
+                    disabled={isUploading}
+                  />
+                </label>
+
+                {speciesList.find(s => s.id === speciesId)?.imageUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const spImg = speciesList.find(s => s.id === speciesId)?.imageUrl;
+                      if (spImg) setImageUrl(spImg);
+                    }}
+                    className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-100/60 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                  >
+                    Usar foto especie
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="flex items-start gap-4">
@@ -331,6 +370,12 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
                     style={{ backgroundColor: hexColorSample }}
                   />
                 )}
+                {imageUrl && imageUrl.includes('blob.core.windows.net') && (
+                  <span className="absolute top-1 left-1 px-1 py-0.5 rounded text-[8px] font-bold bg-sky-600 text-white flex items-center gap-0.5 shadow">
+                    <Cloud className="w-2.5 h-2.5" />
+                    Azure
+                  </span>
+                )}
               </div>
 
               <div className="flex-1 space-y-1.5">
@@ -338,11 +383,11 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
                   type="url"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="https://images.unsplash.com/..."
-                  className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+                  placeholder="https://frutidexstorage.blob.core.windows.net/fd-varieties/... o URL web"
+                  className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white font-mono"
                 />
                 <p className="text-[11px] text-slate-500 leading-tight">
-                  Pega cualquier URL HTTPS de imagen representativa de la fruta. Se sincronizará inmediatamente en las fichas varietales móviles.
+                  Sube una foto directamente a Azure Blob Storage (contenedor: <code className="text-slate-700 font-bold">fd-varieties</code>) o ingresa un enlace HTTPS.
                 </p>
               </div>
             </div>

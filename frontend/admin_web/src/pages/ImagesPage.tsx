@@ -12,10 +12,13 @@ import {
   AlertCircle,
   X,
   Layers,
-  Sprout
+  Sprout,
+  Upload,
+  Loader2,
+  Cloud
 } from 'lucide-react';
 import { Species, Variety } from '../types';
-import { speciesApi, varietiesApi } from '../api/client';
+import { speciesApi, varietiesApi, mediaApi } from '../api/client';
 import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
 
 // Curated verified preset bank for easy 1-click swapping
@@ -58,6 +61,29 @@ export const ImagesPage: React.FC = () => {
   const [newUrl, setNewUrl] = useState('');
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !editingItem) return;
+
+    setIsUploading(true);
+    try {
+      const url = editingItem.type === 'species'
+        ? await mediaApi.uploadSpecies(file)
+        : await mediaApi.uploadVariety(file);
+      setNewUrl(url);
+    } catch (err: any) {
+      console.error(err);
+      setNotification({
+        type: 'error',
+        message: 'Error al subir la imagen a Azure Blob Storage.'
+      });
+    } finally {
+      setIsUploading(false);
+      e.target.value = '';
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -386,18 +412,34 @@ export const ImagesPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    URL de la Fotografía (HTTPS)
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-semibold text-slate-700">
+                    URL de la Fotografía (Azure Blob / HTTPS)
                   </label>
-                  <input
-                    type="url"
-                    value={newUrl}
-                    onChange={(e) => setNewUrl(e.target.value)}
-                    placeholder="https://images.unsplash.com/..."
-                    className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none font-mono"
-                  />
+
+                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-lg text-xs font-bold border border-sky-200 transition">
+                    {isUploading ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-600" />
+                    ) : (
+                      <Upload className="w-3.5 h-3.5 text-sky-600" />
+                    )}
+                    <span>{isUploading ? 'Subiendo a Azure...' : 'Subir desde mi PC'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFileUpload}
+                      className="hidden"
+                      disabled={isUploading}
+                    />
+                  </label>
                 </div>
+                <input
+                  type="url"
+                  value={newUrl}
+                  onChange={(e) => setNewUrl(e.target.value)}
+                  placeholder="https://frutidexstorage.blob.core.windows.net/... o URL web"
+                  className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none font-mono"
+                />
               </div>
 
               {/* Suggestions Presets */}
