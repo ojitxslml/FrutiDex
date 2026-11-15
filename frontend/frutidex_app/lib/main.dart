@@ -24,8 +24,9 @@ void main() async {
   final seeder = DataSeeder(database);
   await seeder.seedIfEmpty();
 
-  // 3. Crear repositorio de catálogo
+  // 3. Crear repositorio de catálogo e iniciar sincronización de imágenes en segundo plano
   final catalogRepository = CatalogRepositoryImpl(database);
+  catalogRepository.syncWithBackend();
 
   runApp(FrutiDexApp(catalogRepository: catalogRepository));
 }

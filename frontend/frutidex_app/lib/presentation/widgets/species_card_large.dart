@@ -19,7 +19,9 @@ class SpeciesCardLarge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = _getSpeciesColor(species.iconName);
-    final imageUrl = _getSpeciesImageUrl(species.iconName);
+    final imageUrl = (species.imageUrl != null && species.imageUrl!.isNotEmpty)
+        ? species.imageUrl!
+        : _getSpeciesImageUrl(species.iconName);
 
     return Card(
       elevation: 3,

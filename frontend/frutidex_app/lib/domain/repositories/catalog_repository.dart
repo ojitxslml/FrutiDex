@@ -10,5 +10,6 @@ abstract class CatalogRepository {
   Future<List<VarietyModel>> getFavorites({String lang = 'es'});
   Future<bool> isFavorite(int varietyId);
   Future<bool> toggleFavorite(int varietyId);
+  Future<void> syncWithBackend();
 }
 

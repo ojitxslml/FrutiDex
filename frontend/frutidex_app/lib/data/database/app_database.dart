@@ -18,6 +18,7 @@ class SpeciesTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get scientificName => text().nullable()();
   TextColumn get iconName => text().nullable()();
+  TextColumn get imageUrl => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
 
@@ -126,7 +127,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration {
@@ -137,6 +138,9 @@ class AppDatabase extends _$AppDatabase {
       onUpgrade: (Migrator m, int from, int to) async {
         if (from < 2) {
           await m.addColumn(harvestWindowsTable, harvestWindowsTable.country);
+        }
+        if (from < 3) {
+          await m.addColumn(speciesTable, speciesTable.imageUrl);
         }
       },
     );

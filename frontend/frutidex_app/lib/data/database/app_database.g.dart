@@ -44,6 +44,17 @@ class $SpeciesTableTable extends SpeciesTable
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _imageUrlMeta = const VerificationMeta(
+    'imageUrl',
+  );
+  @override
+  late final GeneratedColumn<String> imageUrl = GeneratedColumn<String>(
+    'image_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -71,6 +82,7 @@ class $SpeciesTableTable extends SpeciesTable
     id,
     scientificName,
     iconName,
+    imageUrl,
     createdAt,
     updatedAt,
   ];
@@ -102,6 +114,12 @@ class $SpeciesTableTable extends SpeciesTable
       context.handle(
         _iconNameMeta,
         iconName.isAcceptableOrUnknown(data['icon_name']!, _iconNameMeta),
+      );
+    }
+    if (data.containsKey('image_url')) {
+      context.handle(
+        _imageUrlMeta,
+        imageUrl.isAcceptableOrUnknown(data['image_url']!, _imageUrlMeta),
       );
     }
     if (data.containsKey('created_at')) {
@@ -141,6 +159,10 @@ class $SpeciesTableTable extends SpeciesTable
         DriftSqlType.string,
         data['${effectivePrefix}icon_name'],
       ),
+      imageUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}image_url'],
+      ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -163,12 +185,14 @@ class SpeciesTableData extends DataClass
   final int id;
   final String? scientificName;
   final String? iconName;
+  final String? imageUrl;
   final DateTime createdAt;
   final DateTime updatedAt;
   const SpeciesTableData({
     required this.id,
     this.scientificName,
     this.iconName,
+    this.imageUrl,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -181,6 +205,9 @@ class SpeciesTableData extends DataClass
     }
     if (!nullToAbsent || iconName != null) {
       map['icon_name'] = Variable<String>(iconName);
+    }
+    if (!nullToAbsent || imageUrl != null) {
+      map['image_url'] = Variable<String>(imageUrl);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -196,6 +223,9 @@ class SpeciesTableData extends DataClass
       iconName: iconName == null && nullToAbsent
           ? const Value.absent()
           : Value(iconName),
+      imageUrl: imageUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(imageUrl),
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
     );
@@ -210,6 +240,7 @@ class SpeciesTableData extends DataClass
       id: serializer.fromJson<int>(json['id']),
       scientificName: serializer.fromJson<String?>(json['scientificName']),
       iconName: serializer.fromJson<String?>(json['iconName']),
+      imageUrl: serializer.fromJson<String?>(json['imageUrl']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -221,6 +252,7 @@ class SpeciesTableData extends DataClass
       'id': serializer.toJson<int>(id),
       'scientificName': serializer.toJson<String?>(scientificName),
       'iconName': serializer.toJson<String?>(iconName),
+      'imageUrl': serializer.toJson<String?>(imageUrl),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -230,6 +262,7 @@ class SpeciesTableData extends DataClass
     int? id,
     Value<String?> scientificName = const Value.absent(),
     Value<String?> iconName = const Value.absent(),
+    Value<String?> imageUrl = const Value.absent(),
     DateTime? createdAt,
     DateTime? updatedAt,
   }) => SpeciesTableData(
@@ -238,6 +271,7 @@ class SpeciesTableData extends DataClass
         ? scientificName.value
         : this.scientificName,
     iconName: iconName.present ? iconName.value : this.iconName,
+    imageUrl: imageUrl.present ? imageUrl.value : this.imageUrl,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -248,6 +282,7 @@ class SpeciesTableData extends DataClass
           ? data.scientificName.value
           : this.scientificName,
       iconName: data.iconName.present ? data.iconName.value : this.iconName,
+      imageUrl: data.imageUrl.present ? data.imageUrl.value : this.imageUrl,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -259,6 +294,7 @@ class SpeciesTableData extends DataClass
           ..write('id: $id, ')
           ..write('scientificName: $scientificName, ')
           ..write('iconName: $iconName, ')
+          ..write('imageUrl: $imageUrl, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -267,7 +303,7 @@ class SpeciesTableData extends DataClass
 
   @override
   int get hashCode =>
-      Object.hash(id, scientificName, iconName, createdAt, updatedAt);
+      Object.hash(id, scientificName, iconName, imageUrl, createdAt, updatedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -275,6 +311,7 @@ class SpeciesTableData extends DataClass
           other.id == this.id &&
           other.scientificName == this.scientificName &&
           other.iconName == this.iconName &&
+          other.imageUrl == this.imageUrl &&
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -283,12 +320,14 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
   final Value<int> id;
   final Value<String?> scientificName;
   final Value<String?> iconName;
+  final Value<String?> imageUrl;
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   const SpeciesTableCompanion({
     this.id = const Value.absent(),
     this.scientificName = const Value.absent(),
     this.iconName = const Value.absent(),
+    this.imageUrl = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
   });
@@ -296,6 +335,7 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
     this.id = const Value.absent(),
     this.scientificName = const Value.absent(),
     this.iconName = const Value.absent(),
+    this.imageUrl = const Value.absent(),
     required DateTime createdAt,
     required DateTime updatedAt,
   }) : createdAt = Value(createdAt),
@@ -304,6 +344,7 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
     Expression<int>? id,
     Expression<String>? scientificName,
     Expression<String>? iconName,
+    Expression<String>? imageUrl,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
   }) {
@@ -311,6 +352,7 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
       if (id != null) 'id': id,
       if (scientificName != null) 'scientific_name': scientificName,
       if (iconName != null) 'icon_name': iconName,
+      if (imageUrl != null) 'image_url': imageUrl,
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
     });
@@ -320,6 +362,7 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
     Value<int>? id,
     Value<String?>? scientificName,
     Value<String?>? iconName,
+    Value<String?>? imageUrl,
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
   }) {
@@ -327,6 +370,7 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
       id: id ?? this.id,
       scientificName: scientificName ?? this.scientificName,
       iconName: iconName ?? this.iconName,
+      imageUrl: imageUrl ?? this.imageUrl,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -344,6 +388,9 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
     if (iconName.present) {
       map['icon_name'] = Variable<String>(iconName.value);
     }
+    if (imageUrl.present) {
+      map['image_url'] = Variable<String>(imageUrl.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -359,6 +406,7 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
           ..write('id: $id, ')
           ..write('scientificName: $scientificName, ')
           ..write('iconName: $iconName, ')
+          ..write('imageUrl: $imageUrl, ')
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -2655,6 +2703,7 @@ typedef $$SpeciesTableTableCreateCompanionBuilder =
       Value<int> id,
       Value<String?> scientificName,
       Value<String?> iconName,
+      Value<String?> imageUrl,
       required DateTime createdAt,
       required DateTime updatedAt,
     });
@@ -2663,6 +2712,7 @@ typedef $$SpeciesTableTableUpdateCompanionBuilder =
       Value<int> id,
       Value<String?> scientificName,
       Value<String?> iconName,
+      Value<String?> imageUrl,
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
     });
@@ -2743,6 +2793,11 @@ class $$SpeciesTableTableFilterComposer
 
   ColumnFilters<String> get iconName => $composableBuilder(
     column: $table.iconName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get imageUrl => $composableBuilder(
+    column: $table.imageUrl,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2833,6 +2888,11 @@ class $$SpeciesTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get imageUrl => $composableBuilder(
+    column: $table.imageUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -2863,6 +2923,9 @@ class $$SpeciesTableTableAnnotationComposer
 
   GeneratedColumn<String> get iconName =>
       $composableBuilder(column: $table.iconName, builder: (column) => column);
+
+  GeneratedColumn<String> get imageUrl =>
+      $composableBuilder(column: $table.imageUrl, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -2957,12 +3020,14 @@ class $$SpeciesTableTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<String?> scientificName = const Value.absent(),
                 Value<String?> iconName = const Value.absent(),
+                Value<String?> imageUrl = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
               }) => SpeciesTableCompanion(
                 id: id,
                 scientificName: scientificName,
                 iconName: iconName,
+                imageUrl: imageUrl,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),
@@ -2971,12 +3036,14 @@ class $$SpeciesTableTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<String?> scientificName = const Value.absent(),
                 Value<String?> iconName = const Value.absent(),
+                Value<String?> imageUrl = const Value.absent(),
                 required DateTime createdAt,
                 required DateTime updatedAt,
               }) => SpeciesTableCompanion.insert(
                 id: id,
                 scientificName: scientificName,
                 iconName: iconName,
+                imageUrl: imageUrl,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
               ),

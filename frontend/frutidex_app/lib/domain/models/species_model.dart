@@ -6,6 +6,7 @@ class SpeciesModel extends Equatable {
   final String? scientificName;
   final String? description;
   final String? iconName;
+  final String? imageUrl;
   final int varietiesCount;
 
   const SpeciesModel({
@@ -14,6 +15,7 @@ class SpeciesModel extends Equatable {
     this.scientificName,
     this.description,
     this.iconName,
+    this.imageUrl,
     this.varietiesCount = 0,
   });
 
@@ -24,6 +26,7 @@ class SpeciesModel extends Equatable {
         scientificName,
         description,
         iconName,
+        imageUrl,
         varietiesCount,
       ];
 }

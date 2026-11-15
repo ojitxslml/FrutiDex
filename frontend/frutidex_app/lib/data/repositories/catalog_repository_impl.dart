@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+import '../../core/constants/app_constants.dart';
 import '../../domain/models/harvest_window_model.dart';
 import '../../domain/models/species_model.dart';
 import '../../domain/models/variety_model.dart';
@@ -23,6 +25,7 @@ class CatalogRepositoryImpl implements CatalogRepository {
         scientificName: item.species.scientificName,
         description: item.description,
         iconName: item.species.iconName,
+        imageUrl: item.species.imageUrl,
         varietiesCount: count,
       ));
     }
@@ -116,5 +119,42 @@ class CatalogRepositoryImpl implements CatalogRepository {
           .toList(),
       isFavorite: isFav,
     );
+  }
+
+  @override
+  Future<void> syncWithBackend() async {
+    try {
+      final dio = Dio(BaseOptions(
+        baseUrl: AppConstants.apiBaseUrl,
+        connectTimeout: const Duration(seconds: 4),
+        receiveTimeout: const Duration(seconds: 4),
+      ));
+
+      // 1. Sincronizar fotografías de especies
+      final speciesRes = await dio.get('/species');
+      if (speciesRes.statusCode == 200 && speciesRes.data is List) {
+        for (final item in speciesRes.data) {
+          final img = item['imageUrl'] as String?;
+          final sciName = item['scientificName'] as String?;
+          if (img != null && img.isNotEmpty && sciName != null) {
+            await db.speciesDao.updateSpeciesImageUrlByScientificName(sciName, img);
+          }
+        }
+      }
+
+      // 2. Sincronizar fotografías de variedades
+      final varietiesRes = await dio.get('/varieties');
+      if (varietiesRes.statusCode == 200 && varietiesRes.data is List) {
+        for (final item in varietiesRes.data) {
+          final img = item['imageUrl'] as String?;
+          final name = item['name'] as String?;
+          if (img != null && img.isNotEmpty && name != null) {
+            await db.varietyDao.updateVarietyImageUrlByName(name, img);
+          }
+        }
+      }
+    } catch (_) {
+      // Modo offline transparente: continúa con el catálogo local SQLite sin interrupción
+    }
   }
 }
