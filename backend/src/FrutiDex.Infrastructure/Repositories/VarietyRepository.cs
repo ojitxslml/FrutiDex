@@ -24,6 +24,16 @@ public class VarietyRepository : IVarietyRepository
             .FirstOrDefaultAsync(v => v.Id == id, cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Variety>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Varieties
+            .Include(v => v.Translations)
+            .Include(v => v.HarvestWindows)
+            .Include(v => v.Species)
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<Variety>> GetBySpeciesIdAsync(int speciesId, CancellationToken cancellationToken = default)
     {
         return await _context.Varieties

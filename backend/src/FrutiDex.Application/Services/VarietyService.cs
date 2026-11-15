@@ -24,6 +24,12 @@ public class VarietyService : IVarietyService
         return variety?.ToDto(languageCode);
     }
 
+    public async Task<IReadOnlyList<VarietyResponseDto>> GetAllVarietiesAsync(string languageCode = "es", CancellationToken cancellationToken = default)
+    {
+        var varieties = await _varietyRepository.GetAllAsync(cancellationToken);
+        return varieties.Select(v => v.ToDto(languageCode)).ToList();
+    }
+
     public async Task<IReadOnlyList<VarietyResponseDto>> GetVarietiesBySpeciesAsync(int speciesId, string languageCode = "es", CancellationToken cancellationToken = default)
     {
         var varieties = await _varietyRepository.GetBySpeciesIdAsync(speciesId, cancellationToken);

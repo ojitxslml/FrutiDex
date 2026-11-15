@@ -3,7 +3,7 @@
 > **Harvard CS50's Introduction to Computer Science — Final Project**  
 > **Author:** ojitxslml  
 > **Video Demonstration:** [Watch on YouTube](https://youtu.be/)  
-> **Platform:** Flutter (Android / iOS / Web / Desktop) & .NET 10 Web API  
+> **Platform:** Flutter (Mobile Android / iOS / Desktop), React (Vite + TypeScript + Tailwind) Web Admin Portal & .NET 10 Web API  
 
 ---
 
@@ -102,6 +102,16 @@ Every single cultivar in the catalog is paired with an authentic, verified high-
 | **Networking** | `http` | Lightweight HTTP client for weather and API sync |
 | **Typography** | Native platform fonts | Eliminates network font blocking for immediate startup |
 
+### Web Administration Portal (`frontend/admin_web/`)
+| Component | Technology | Rationale |
+| :--- | :--- | :--- |
+| **Framework** | React 19 + TypeScript | High-performance, strictly typed component architecture |
+| **Build Tool** | Vite 8 | Lightning-fast HMR and optimized production bundles |
+| **Styling** | Tailwind CSS v4 | Utility-first, clean responsive design with custom UI tokens |
+| **Data Viz** | Recharts | Responsive Area and Bar charts for phenological curves |
+| **Routing & Auth** | React Router v7 & Context API | Protected admin routes with JWT Bearer auth & offline fallback |
+| **Icons** | Lucide React | Modern, consistent agronomic iconography |
+
 ### Backend Web API (`backend/`)
 | Component | Technology | Rationale |
 | :--- | :--- | :--- |
@@ -133,6 +143,15 @@ FrutiDex/
 │   ├── PROJECT_SPEC.md            # Functional requirements & user roles
 │   └── ROADMAP.md                 # Development phases and milestones
 ├── frontend/
+│   ├── admin_web/                 # React 19 + TypeScript Web Administration Portal
+│   │   ├── src/
+│   │   │   ├── api/               # Axios REST client with JWT Bearer interceptor & healthcheck
+│   │   │   ├── components/        # Layout, StatCards, Recharts charts, CRUD Modals
+│   │   │   ├── context/           # AuthContext (JWT Authentication & Demo Fallback)
+│   │   │   ├── pages/             # Dashboard, Species, Varieties, 52-Week Matrix, Mobile Preview
+│   │   │   └── types/             # TypeScript models aligned with .NET 10 DTOs
+│   │   ├── package.json
+│   │   └── vite.config.ts         # Reverse-proxy to http://localhost:5000/api
 │   └── frutidex_app/              # Flutter Mobile Application
 │       ├── lib/
 │       │   ├── core/              # Theme, AppColors, AppStrings (Bilingual translations)
@@ -199,7 +218,28 @@ Once running, access the interactive Swagger documentation at:
 
 ---
 
-### 3. Regenerating Agronomic Catalog Data
+### 3. Running the Web Administration Portal (React + Vite)
+
+```bash
+# Navigate to the admin web portal
+cd frontend/admin_web
+
+# Install npm dependencies
+npm install
+
+# Start the Vite development server
+npm run dev
+```
+
+Open your browser at `http://localhost:5173`.
+- **Default Seeded Admin Credentials**:
+  - Email: `admin@frutidex.com`
+  - Password: `Admin123!`
+- *Resilience Feature*: If the .NET backend is not yet started, the portal provides a one-click *"Modo Explorador / Offline"* with the complete canonical catalog loaded in-memory.
+
+---
+
+### 4. Regenerating Agronomic Catalog Data
 
 If you modify or expand varieties, harvest dates, or agronomic metrics:
 
@@ -215,8 +255,8 @@ This updates both `data/global_varieties_catalog.json` and `frontend/frutidex_ap
 
 The repository enforces strict continuous quality standards:
 - **.NET 10 Build**: Compiles cleanly with `0 Warnings, 0 Errors`.
-- **Flutter Analyze**: Passes with `0 issues found`.
-- **Automated Tests**: Unit tests covering bilingual dictionary coverage, harvest window date resolution, and hemisphere handling.
+- **Flutter Analyze & Tests**: All 11 unit & widget tests pass with `0 issues found`.
+- **React Admin Web**: TypeScript compiles strictly with `0 errors` and Vite production build succeeds cleanly.
 
 Execute the test suites via:
 ```bash
@@ -225,6 +265,9 @@ cd frontend/frutidex_app && flutter test
 
 # .NET compilation check
 dotnet build backend/FrutiDex.sln
+
+# React Admin Web build
+cd frontend/admin_web && npm run build
 ```
 
 ---
@@ -255,6 +298,7 @@ In accordance with Harvard CS50's academic integrity and AI collaboration policy
   - **Bilingual Localization System**: Co-designed the ubiquitous `LanguageCubit` and `AppStrings` localization engine for complete Spanish/English parity across all screens and datasets.
   - **Visual Asset Audit**: Assisted in conducting visual audits of Unsplash horticultural image URLs, replacing mismatched stock photos with authentic cultivar photography.
   - **Automated Testing Suite**: Implemented automated unit test suites (`frontend/frutidex_app/test/unit/`) validating calendar math, bilingual dictionaries, and value equality.
+  - **Web Administration Portal & Agronomic Dashboards**: Developed the React 19 + TypeScript admin portal in `frontend/admin_web` and extended .NET 10 endpoints to allow full CRUD management of species, cultivars, °Brix, calibers, and multinational harvest windows with interactive Recharts visualizations and live mobile mockup synchronization.
 
 ---
 

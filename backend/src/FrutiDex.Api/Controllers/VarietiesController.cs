@@ -18,6 +18,19 @@ public class VarietiesController : ControllerBase
     }
 
     /// <summary>
+    /// Obtiene todas las variedades comerciales registradas en el catálogo.
+    /// </summary>
+    [HttpGet]
+    [AllowAnonymous]
+    public async Task<ActionResult<IReadOnlyList<VarietyResponseDto>>> GetAll(
+        [FromQuery] string lang = "es", 
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _varietyService.GetAllVarietiesAsync(lang, cancellationToken);
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Obtiene la ficha técnica completa de una variedad específica por su ID.
     /// </summary>
     [HttpGet("{id:int}")]
