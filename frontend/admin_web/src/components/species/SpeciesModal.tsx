@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Save, AlertCircle } from 'lucide-react';
+import { X, Save, AlertCircle, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { Species } from '../../types';
 
 interface SpeciesModalProps {
@@ -16,11 +16,40 @@ const AVAILABLE_ICONS = [
   'almond', 'grapefruit', 'kiwi', 'raspberry', 'pomegranate', 'walnut'
 ];
 
+const SPECIES_DEFAULT_PHOTOS: Record<string, string> = {
+  cherry: 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80',
+  apple: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80',
+  grape: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80',
+  blueberry: 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80',
+  avocado: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80',
+  peach: 'https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80',
+  pear: 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=600&q=80',
+  plum: 'https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80',
+  apricot: 'https://images.unsplash.com/photo-1501746877-14782df58970?auto=format&fit=crop&w=600&q=80',
+  orange: 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80',
+  lemon: 'https://images.unsplash.com/photo-1534531173927-aeb928d54385?auto=format&fit=crop&w=600&q=80',
+  mandarin: 'https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80',
+  mango: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80',
+  strawberry: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80',
+  banana: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80',
+  pineapple: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80',
+  fig: 'https://images.unsplash.com/photo-1635341814161-d696d538542c?auto=format&fit=crop&w=600&q=80',
+  olive: 'https://images.unsplash.com/photo-1634657443172-efbae44fd04b?auto=format&fit=crop&w=600&q=80',
+  almond: 'https://images.unsplash.com/photo-1641430470762-13c3489762e7?auto=format&fit=crop&w=600&q=80',
+  grapefruit: 'https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=600&q=80',
+  kiwi: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80',
+  raspberry: 'https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80',
+  pomegranate: 'https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80',
+  walnut: 'https://images.unsplash.com/photo-1524593000379-d4729b2c4f99?auto=format&fit=crop&w=600&q=80',
+};
+
 export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onSave, species }) => {
   const [commonName, setCommonName] = useState('');
   const [commonNameEn, setCommonNameEn] = useState('');
   const [scientificName, setScientificName] = useState('');
   const [iconName, setIconName] = useState('cherry');
+  const [season, setSeason] = useState('Verano');
+  const [imageUrl, setImageUrl] = useState('');
   const [descriptionEs, setDescriptionEs] = useState('');
   const [descriptionEn, setDescriptionEn] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,10 +57,13 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
 
   useEffect(() => {
     if (species) {
-      setCommonName(species.commonName || '');
-      setCommonNameEn(species.translations?.en?.commonName || species.commonName || '');
+      setCommonName(species.commonName || species.name || '');
+      setCommonNameEn(species.nameEn || species.translations?.en?.commonName || '');
       setScientificName(species.scientificName || '');
-      setIconName(species.iconName || 'cherry');
+      const icon = species.iconName || 'cherry';
+      setIconName(icon);
+      setSeason(species.season || 'Verano');
+      setImageUrl(species.imageUrl || species.photoUrl || SPECIES_DEFAULT_PHOTOS[icon] || '');
       setDescriptionEs(species.description || '');
       setDescriptionEn(species.translations?.en?.description || '');
     } else {
@@ -39,6 +71,8 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
       setCommonNameEn('');
       setScientificName('');
       setIconName('cherry');
+      setSeason('Verano');
+      setImageUrl(SPECIES_DEFAULT_PHOTOS['cherry'] || '');
       setDescriptionEs('');
       setDescriptionEn('');
     }
@@ -46,6 +80,22 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
   }, [species, isOpen]);
 
   if (!isOpen) return null;
+
+  const handleIconChange = (newIcon: string) => {
+    setIconName(newIcon);
+    // Auto-fill suggested verified photo if image is empty or default
+    if (!imageUrl || Object.values(SPECIES_DEFAULT_PHOTOS).includes(imageUrl)) {
+      if (SPECIES_DEFAULT_PHOTOS[newIcon]) {
+        setImageUrl(SPECIES_DEFAULT_PHOTOS[newIcon]);
+      }
+    }
+  };
+
+  const handleApplyPreset = () => {
+    if (SPECIES_DEFAULT_PHOTOS[iconName]) {
+      setImageUrl(SPECIES_DEFAULT_PHOTOS[iconName]);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,8 +110,13 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
       await onSave({
         id: species?.id,
         commonName,
+        name: commonName,
+        nameEn: commonNameEn || commonName,
         scientificName,
         iconName,
+        season,
+        imageUrl,
+        photoUrl: imageUrl,
         description: descriptionEs,
         translations: {
           es: { commonName, description: descriptionEs },
@@ -78,25 +133,34 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-150 my-8">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-          <h3 className="font-bold text-slate-800 text-lg">
-            {species ? 'Editar Especie Frutal' : 'Nueva Especie Frutal'}
-          </h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-sm">
+              {commonName ? commonName.charAt(0) : 'E'}
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-800 text-base">
+                {species ? `Editar Especie: ${species.commonName || species.name}` : 'Registrar Nueva Especie Botánica'}
+              </h3>
+              <p className="text-xs text-slate-500">Configuración botánica, nombres bilingües y fotografía</p>
+            </div>
+          </div>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-lg flex items-center gap-2">
+            <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-4">
+          {/* Nombres Bilingües */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre Común (Español) *</label>
               <input
@@ -104,39 +168,40 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
                 required
                 value={commonName}
                 onChange={(e) => setCommonName(e.target.value)}
-                placeholder="ej. Cereza, Manzana..."
-                className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-hidden"
+                placeholder="ej. Cereza, Manzana, Kiwi..."
+                className="w-full text-sm px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Common Name (English)</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre en Inglés (English)</label>
               <input
                 type="text"
                 value={commonNameEn}
                 onChange={(e) => setCommonNameEn(e.target.value)}
                 placeholder="e.g. Sweet Cherry, Apple..."
-                className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-hidden"
+                className="w-full text-sm px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          {/* Taxonomía e Ícono */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre Científico</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre Científico (Latín)</label>
               <input
                 type="text"
                 value={scientificName}
                 onChange={(e) => setScientificName(e.target.value)}
                 placeholder="ej. Prunus avium"
-                className="w-full text-sm px-3 py-2 italic border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-hidden"
+                className="w-full text-sm px-3 py-2 italic border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Icono / Identificador</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Identificador / Ícono</label>
               <select
                 value={iconName}
-                onChange={(e) => setIconName(e.target.value)}
-                className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-hidden capitalize"
+                onChange={(e) => handleIconChange(e.target.value)}
+                className="w-full text-sm px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none capitalize bg-white"
               >
                 {AVAILABLE_ICONS.map((icon) => (
                   <option key={icon} value={icon}>
@@ -145,42 +210,112 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
                 ))}
               </select>
             </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Temporada de Cosecha</label>
+              <select
+                value={season}
+                onChange={(e) => setSeason(e.target.value)}
+                className="w-full text-sm px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+              >
+                <option value="Verano">Verano</option>
+                <option value="Otoño">Otoño</option>
+                <option value="Invierno">Invierno</option>
+                <option value="Primavera">Primavera</option>
+                <option value="Primavera / Verano">Primavera / Verano</option>
+                <option value="Verano / Otoño">Verano / Otoño</option>
+                <option value="Otoño / Invierno">Otoño / Invierno</option>
+                <option value="Todo el año">Todo el año</option>
+              </select>
+            </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Descripción Técnica (Español)</label>
-            <textarea
-              rows={2}
-              value={descriptionEs}
-              onChange={(e) => setDescriptionEs(e.target.value)}
-              placeholder="Descripción agronómica y comercial..."
-              className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-hidden"
-            />
+          {/* Configuración Fotográfica / Imagen Representativa */}
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                <ImageIcon className="w-4 h-4 text-emerald-600" />
+                <span>Fotografía Representativa de la Especie</span>
+              </label>
+              <button
+                type="button"
+                onClick={handleApplyPreset}
+                className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-100/60 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition flex items-center gap-1 cursor-pointer"
+              >
+                <Sparkles className="w-3 h-3 text-emerald-600" />
+                <span>Usar Foto Sugerida ({iconName})</span>
+              </button>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <div className="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-200 shrink-0 relative shadow-sm">
+                {imageUrl ? (
+                  <img
+                    src={imageUrl}
+                    alt={commonName || 'Previsualización'}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80';
+                    }}
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                    <ImageIcon className="w-6 h-6 mb-1" />
+                    <span className="text-[9px]">Sin foto</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex-1 space-y-1.5">
+                <input
+                  type="url"
+                  value={imageUrl}
+                  onChange={(e) => setImageUrl(e.target.value)}
+                  placeholder="https://images.unsplash.com/..."
+                  className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
+                />
+                <p className="text-[11px] text-slate-500 leading-tight">
+                  Ingresa cualquier enlace web HTTPS de alta resolución. Esta imagen se mostrará en las tarjetas principales de la app móvil y el simulador.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Technical Description (English)</label>
-            <textarea
-              rows={2}
-              value={descriptionEn}
-              onChange={(e) => setDescriptionEn(e.target.value)}
-              placeholder="Export characteristics and commercial features..."
-              className="w-full text-sm px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-hidden"
-            />
+          {/* Descripciones */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Descripción Técnica (Español)</label>
+              <textarea
+                rows={2}
+                value={descriptionEs}
+                onChange={(e) => setDescriptionEs(e.target.value)}
+                placeholder="Descripción agronómica y comercial..."
+                className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Technical Description (English)</label>
+              <textarea
+                rows={2}
+                value={descriptionEn}
+                onChange={(e) => setDescriptionEn(e.target.value)}
+                placeholder="Agronomic and commercial overview..."
+                className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"
+              />
+            </div>
           </div>
 
           <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+              className="px-4 py-2 border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 transition cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm flex items-center gap-1.5 transition-colors disabled:opacity-50"
+              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>{isSubmitting ? 'Guardando...' : 'Guardar Especie'}</span>
@@ -191,4 +326,3 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
     </div>
   );
 };
-

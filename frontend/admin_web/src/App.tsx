@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { SpeciesPage } from './pages/SpeciesPage';
 import { VarietiesPage } from './pages/VarietiesPage';
+import { ImagesPage } from './pages/ImagesPage';
 import { HarvestCalendarPage } from './pages/HarvestCalendarPage';
 import { MobilePreviewPage } from './pages/MobilePreviewPage';
 
@@ -45,6 +46,7 @@ export const App: React.FC = () => {
             <Route index element={<DashboardPage />} />
             <Route path="species" element={<SpeciesPage />} />
             <Route path="varieties" element={<VarietiesPage />} />
+            <Route path="images" element={<ImagesPage />} />
             <Route path="calendar" element={<HarvestCalendarPage />} />
             <Route path="preview" element={<MobilePreviewPage />} />
           </Route>

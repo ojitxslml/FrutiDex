@@ -7,7 +7,8 @@ import {
   CalendarDays, 
   Smartphone, 
   LogOut, 
-  Sprout 
+  Sprout,
+  Image as ImageIcon
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -16,8 +17,9 @@ export const Sidebar: React.FC = () => {
 
   const navItems = [
     { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-    { to: '/species', label: 'Especies', icon: Apple },
-    { to: '/varieties', label: 'Variedades', icon: Layers },
+    { to: '/species', label: 'Especies Botánicas', icon: Apple },
+    { to: '/varieties', label: 'Cultivares y Variedades', icon: Layers },
+    { to: '/images', label: 'Gestor de Imágenes', icon: ImageIcon },
     { to: '/calendar', label: 'Matriz de Cosecha', icon: CalendarDays },
     { to: '/preview', label: 'Simulador App Móvil', icon: Smartphone },
   ];

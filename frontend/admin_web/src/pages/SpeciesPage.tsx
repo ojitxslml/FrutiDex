@@ -212,11 +212,24 @@ export const SpeciesPage: React.FC = () => {
                   <tr key={sp.id} className="hover:bg-slate-50/80 transition group">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 font-bold flex items-center justify-center text-sm shadow-sm ring-1 ring-emerald-200/50">
-                          {spName.charAt(0)}
+                        <div className="w-11 h-11 rounded-xl overflow-hidden bg-emerald-50 border border-slate-200 shadow-sm shrink-0 relative group-hover:border-emerald-500 transition">
+                          {sp.imageUrl || sp.photoUrl ? (
+                            <img
+                              src={sp.imageUrl || sp.photoUrl}
+                              alt={spName}
+                              className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80';
+                              }}
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-emerald-700 font-bold text-sm">
+                              {spName.charAt(0)}
+                            </div>
+                          )}
                         </div>
                         <div>
-                          <span className="font-semibold text-slate-900 group-hover:text-emerald-700 transition">
+                          <span className="font-semibold text-slate-900 group-hover:text-emerald-700 transition block">
                             {spName}
                           </span>
                           {sp.description && (

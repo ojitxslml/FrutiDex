@@ -20,6 +20,8 @@ export interface Species {
   nameEn?: string;
   season?: string;
   description?: string;
+  imageUrl?: string;
+  photoUrl?: string;
   varietiesCount?: number;
   translations?: Record<string, { commonName?: string; description?: string }>;
 }
