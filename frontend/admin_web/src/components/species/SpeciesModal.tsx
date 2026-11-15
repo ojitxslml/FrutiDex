@@ -138,10 +138,10 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
         imageUrl,
         photoUrl: imageUrl,
         description: descriptionEs,
-        translations: {
-          es: { commonName, description: descriptionEs },
-          en: { commonName: commonNameEn || commonName, description: descriptionEn }
-        }
+        translations: [
+          { languageCode: 'es', commonName, description: descriptionEs },
+          { languageCode: 'en', commonName: commonNameEn || commonName, description: descriptionEn || descriptionEs }
+        ] as any
       });
       onClose();
     } catch (err: any) {

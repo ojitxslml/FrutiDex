@@ -123,16 +123,41 @@ export const speciesApi = {
   },
 
   async create(data: Partial<Species>): Promise<Species> {
+    const translations = Array.isArray((data as any).translations)
+      ? (data as any).translations
+      : [
+          {
+            languageCode: 'es',
+            commonName: data.commonName || data.name || '',
+            description: data.description || '',
+          },
+          {
+            languageCode: 'en',
+            commonName: data.nameEn || data.commonName || data.name || '',
+            description: (data as any).translations?.en?.description || data.description || '',
+          }
+        ];
+
+    const payload = {
+      scientificName: data.scientificName,
+      iconName: data.iconName || 'cherry',
+      imageUrl: data.imageUrl || data.photoUrl,
+      translations,
+    };
+
     try {
-      const res = await apiClient.post<Species>('/species', data);
+      const res = await apiClient.post<Species>('/species', payload);
       return normalizeSpecies(res.data);
-    } catch {
+    } catch (err) {
+      console.warn('API create error, using local fallback:', err);
       const newSpecies: Species = {
         id: Date.now(),
         commonName: data.commonName || data.name || 'Nueva Especie',
         name: data.name || data.commonName || 'Nueva Especie',
         scientificName: data.scientificName,
         iconName: data.iconName || 'cherry',
+        imageUrl: data.imageUrl || data.photoUrl,
+        photoUrl: data.imageUrl || data.photoUrl,
         description: data.description,
         varietiesCount: 0,
       };
@@ -141,16 +166,41 @@ export const speciesApi = {
   },
 
   async update(id: number | string, data: Partial<Species>): Promise<Species> {
+    const translations = Array.isArray((data as any).translations)
+      ? (data as any).translations
+      : [
+          {
+            languageCode: 'es',
+            commonName: data.commonName || data.name || '',
+            description: data.description || '',
+          },
+          {
+            languageCode: 'en',
+            commonName: data.nameEn || data.commonName || data.name || '',
+            description: (data as any).translations?.en?.description || data.description || '',
+          }
+        ];
+
+    const payload = {
+      scientificName: data.scientificName,
+      iconName: data.iconName || 'cherry',
+      imageUrl: data.imageUrl || data.photoUrl,
+      translations,
+    };
+
     try {
-      const res = await apiClient.put<Species>(`/species/${id}`, data);
+      const res = await apiClient.put<Species>(`/species/${id}`, payload);
       return normalizeSpecies(res.data);
-    } catch {
+    } catch (err) {
+      console.warn('API update error, using local fallback:', err);
       return {
         id: Number(id),
         commonName: data.commonName || data.name || 'Especie Actualizada',
         name: data.name || data.commonName || 'Especie Actualizada',
         scientificName: data.scientificName,
         iconName: data.iconName || 'cherry',
+        imageUrl: data.imageUrl || data.photoUrl,
+        photoUrl: data.imageUrl || data.photoUrl,
         description: data.description,
         varietiesCount: data.varietiesCount ?? 1,
       };
