@@ -41,6 +41,10 @@ public class SpeciesService : ISpeciesService
 
         existing.ScientificName = request.ScientificName;
         existing.IconName = request.IconName;
+        if (!string.IsNullOrWhiteSpace(request.ImageUrl))
+        {
+            existing.ImageUrl = request.ImageUrl;
+        }
         existing.UpdatedAt = DateTime.UtcNow;
 
         // Actualizar o insertar traducciones

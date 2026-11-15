@@ -18,7 +18,7 @@ import {
   Cloud
 } from 'lucide-react';
 import { Species, Variety } from '../types';
-import { speciesApi, varietiesApi, mediaApi } from '../api/client';
+import { speciesApi, varietiesApi, mediaApi, SPECIES_DEFAULT_PHOTOS } from '../api/client';
 import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
 
 // Curated verified preset bank for easy 1-click swapping
@@ -264,7 +264,7 @@ export const ImagesPage: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {filteredSpecies.map(sp => {
-                const img = sp.imageUrl || sp.photoUrl || 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80';
+                const img = sp.imageUrl || sp.photoUrl || SPECIES_DEFAULT_PHOTOS[(sp.iconName || '').toLowerCase()] || 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80';
                 const name = sp.name || sp.commonName;
 
                 return (

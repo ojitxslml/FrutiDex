@@ -10,6 +10,8 @@ public class Species
     
     // Identificador del ícono o recurso gráfico
     public string? IconName { get; set; }
+    // URL de la fotografía representativa (Azure Blob Storage o catálogo)
+    public string? ImageUrl { get; set; }
     // Fechas de auditoría
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;

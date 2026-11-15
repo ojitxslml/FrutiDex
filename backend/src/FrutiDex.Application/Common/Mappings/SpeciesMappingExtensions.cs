@@ -20,6 +20,7 @@ public static class SpeciesMappingExtensions
             ScientificName = species.ScientificName,
             Description = translation?.Description,
             IconName = species.IconName,
+            ImageUrl = species.ImageUrl,
             VarietiesCount = species.Varieties?.Count ?? 0,
             Translations = species.Translations.Select(t => new SpeciesTranslationDto
             {
@@ -36,6 +37,7 @@ public static class SpeciesMappingExtensions
         {
             ScientificName = request.ScientificName,
             IconName = request.IconName,
+            ImageUrl = request.ImageUrl,
             Translations = request.Translations.Select(t => new SpeciesTranslation
             {
                 LanguageCode = t.LanguageCode.ToLower(),

@@ -18,6 +18,9 @@ public class SpeciesConfiguration : IEntityTypeConfiguration<Species>
         builder.Property(s => s.IconName)
             .HasMaxLength(100);
 
+        builder.Property(s => s.ImageUrl)
+            .HasMaxLength(500);
+
         builder.Property(s => s.CreatedAt)
             .IsRequired();
 
