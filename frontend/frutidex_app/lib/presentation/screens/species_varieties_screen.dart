@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/country_data.dart';
 import '../../../core/localization/app_strings.dart';
@@ -25,6 +26,8 @@ class SpeciesVarietiesScreen extends StatefulWidget {
 
 class _SpeciesVarietiesScreenState extends State<SpeciesVarietiesScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
+  bool _isSearching = false;
 
   @override
   void initState() {
@@ -38,6 +41,7 @@ class _SpeciesVarietiesScreenState extends State<SpeciesVarietiesScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -48,10 +52,12 @@ class _SpeciesVarietiesScreenState extends State<SpeciesVarietiesScreen> {
         // Obtener el nombre traducido de la especie si SpeciesBloc ya lo tiene en el idioma activo
         final speciesState = context.watch<SpeciesBloc>().state;
         String currentSpeciesName = widget.species.commonName;
+        int currentVarietiesCount = widget.species.varietiesCount;
         if (speciesState is SpeciesLoaded) {
           final matched = speciesState.species.where((s) => s.id == widget.species.id);
           if (matched.isNotEmpty) {
             currentSpeciesName = matched.first.commonName;
+            currentVarietiesCount = matched.first.varietiesCount;
           }
         }
 
@@ -67,49 +73,100 @@ class _SpeciesVarietiesScreenState extends State<SpeciesVarietiesScreen> {
           ),
           body: Column(
             children: [
-              // 1. Encabezado de la especie
+              // 1. Modern Species Summary Header Card
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                color: AppColors.surface,
+                margin: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.04),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
                 child: Row(
                   children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(Icons.eco_rounded, color: AppColors.primary, size: 24),
+                    ),
+                    const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
                             children: [
-                              Text(
-                                currentSpeciesName,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.textPrimary,
+                              Flexible(
+                                child: Text(
+                                  currentSpeciesName,
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              if (widget.species.scientificName != null) ...[
-                                const SizedBox(width: 8),
-                                Text(
-                                  '(${widget.species.scientificName!})',
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primary.withValues(alpha: 0.09),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  AppStrings.varietiesCount(lang, currentVarietiesCount),
                                   style: const TextStyle(
-                                    fontSize: 13,
-                                    fontStyle: FontStyle.italic,
-                                    color: AppColors.textSecondary,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.primary,
                                   ),
                                 ),
-                              ],
+                              ),
                             ],
                           ),
-                          const SizedBox(height: 2),
+                          if (widget.species.scientificName != null) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              widget.species.scientificName!,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontStyle: FontStyle.italic,
+                                color: AppColors.textSecondary,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 4),
                           BlocBuilder<CountryCubit, CountryInfo>(
                             builder: (context, country) {
-                              return Text(
-                                AppStrings.calibratedForCountry(lang, country.flag, country.getName(lang)),
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.accent,
-                                ),
+                              return Row(
+                                children: [
+                                  const Icon(Icons.tune_rounded, size: 13, color: AppColors.accent),
+                                  const SizedBox(width: 4),
+                                  Expanded(
+                                    child: Text(
+                                      AppStrings.calibratedForCountry(lang, country.flag, country.getName(lang)),
+                                      style: const TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.accent,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
                               );
                             },
                           ),
@@ -119,32 +176,45 @@ class _SpeciesVarietiesScreenState extends State<SpeciesVarietiesScreen> {
                   ],
                 ),
               ),
-              const Divider(height: 1),
 
-              // 2. Buscador de variedades
+              // 2. Buscador animado de variedades
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
                 child: TextField(
                   controller: _searchController,
+                  focusNode: _searchFocusNode,
                   decoration: InputDecoration(
                     hintText: AppStrings.searchSpeciesVarietiesHint(lang, currentSpeciesName),
-                    prefixIcon: const Icon(Icons.search, size: 20, color: AppColors.primary),
+                    prefixIcon: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 200),
+                      child: Icon(
+                        _isSearching ? Icons.manage_search_rounded : Icons.search_rounded,
+                        key: ValueKey(_isSearching),
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
+                    ),
                     suffixIcon: _searchController.text.isNotEmpty
                         ? IconButton(
-                            icon: const Icon(Icons.clear, size: 18),
+                            icon: const Icon(Icons.clear_rounded, size: 18),
                             onPressed: () {
                               _searchController.clear();
-                              setState(() {});
+                              _searchFocusNode.unfocus();
+                              setState(() {
+                                _isSearching = false;
+                              });
                               context.read<VarietyBloc>().add(
                                     LoadVarietiesBySpeciesEvent(widget.species.id, lang: lang),
                                   );
                             },
                           )
                         : null,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   ),
                   onChanged: (query) {
-                    setState(() {});
+                    setState(() {
+                      _isSearching = query.trim().isNotEmpty;
+                    });
                     if (query.trim().isEmpty) {
                       context.read<VarietyBloc>().add(
                             LoadVarietiesBySpeciesEvent(widget.species.id, lang: lang),
@@ -161,24 +231,40 @@ class _SpeciesVarietiesScreenState extends State<SpeciesVarietiesScreen> {
                 child: BlocBuilder<VarietyBloc, VarietyState>(
                   builder: (context, state) {
                     if (state is VarietyLoading) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const Center(
+                        child: CircularProgressIndicator(color: AppColors.primary),
+                      );
                     }
 
                     if (state is VarietyError) {
                       return Center(
                         child: Padding(
                           padding: const EdgeInsets.all(24),
-                          child: Text(
-                            state.message,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: AppColors.error),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 64,
+                                height: 64,
+                                decoration: BoxDecoration(
+                                  color: AppColors.error.withValues(alpha: 0.08),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(Icons.error_outline_rounded, size: 32, color: AppColors.error),
+                              ),
+                              const SizedBox(height: 14),
+                              Text(
+                                state.message,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(color: AppColors.error, fontWeight: FontWeight.w600),
+                              ),
+                            ],
                           ),
                         ),
                       );
                     }
 
                     if (state is VarietyLoaded) {
-                      // Si estamos buscando, filtrar las que pertenezcan a esta especie
                       final varieties = state.isSearch
                           ? state.varieties
                               .where((v) => v.speciesId == widget.species.id)
@@ -187,29 +273,42 @@ class _SpeciesVarietiesScreenState extends State<SpeciesVarietiesScreen> {
 
                       if (varieties.isEmpty) {
                         return Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.eco,
-                                size: 56,
-                                color: AppColors.textSecondary.withValues(alpha: 0.4),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                AppStrings.noVarietiesMatchSearch(lang),
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  color: AppColors.textSecondary,
+                          child: Padding(
+                            padding: const EdgeInsets.all(32),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  width: 72,
+                                  height: 72,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.textSecondary.withValues(alpha: 0.08),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    Icons.eco_rounded,
+                                    size: 36,
+                                    color: AppColors.textSecondary.withValues(alpha: 0.4),
+                                  ),
                                 ),
-                              ),
-                            ],
+                                const SizedBox(height: 16),
+                                Text(
+                                  AppStrings.noVarietiesMatchSearch(lang),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         );
                       }
 
                       return ListView.builder(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        padding: const EdgeInsets.only(top: 2, bottom: 20),
                         itemCount: varieties.length,
                         itemBuilder: (context, index) {
                           final variety = varieties[index];
@@ -223,6 +322,7 @@ class _SpeciesVarietiesScreenState extends State<SpeciesVarietiesScreen> {
                               );
                             },
                             onToggleFavorite: () {
+                              HapticFeedback.lightImpact();
                               context.read<VarietyBloc>().add(
                                     ToggleVarietyFavoriteEvent(variety.id),
                                   );

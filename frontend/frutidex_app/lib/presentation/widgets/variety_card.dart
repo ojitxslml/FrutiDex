@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
@@ -22,155 +23,197 @@ class VarietyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final swatchColor = _parseHexColor(variety.hexColorSample);
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 1. Imagen o Avatar visual
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: SizedBox(
-                  width: 76,
-                  height: 76,
-                  child: variety.imageUrl != null && variety.imageUrl!.isNotEmpty
-                      ? CachedNetworkImage(
-                          imageUrl: variety.imageUrl!,
-                          fit: BoxFit.cover,
-                          placeholder: (context, url) => Container(
-                            color: swatchColor.withValues(alpha: 0.2),
-                            child: const Center(
-                              child: SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // 1. Image / color avatar
+                  Hero(
+                    tag: 'variety_img_${variety.id}',
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: SizedBox(
+                        width: 72,
+                        height: 72,
+                        child: variety.imageUrl != null && variety.imageUrl!.isNotEmpty
+                            ? CachedNetworkImage(
+                                imageUrl: variety.imageUrl!,
+                                fit: BoxFit.cover,
+                                placeholder: (context, url) => Container(
+                                  color: swatchColor.withValues(alpha: 0.15),
+                                  child: Center(
+                                    child: SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: swatchColor,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                errorWidget: (context, url, error) => Container(
+                                  color: swatchColor.withValues(alpha: 0.15),
+                                  child: Icon(Icons.eco_rounded, color: swatchColor, size: 28),
+                                ),
+                              )
+                            : Container(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [
+                                      swatchColor.withValues(alpha: 0.2),
+                                      swatchColor.withValues(alpha: 0.1),
+                                    ],
+                                  ),
+                                ),
+                                child: Icon(Icons.eco_rounded, color: swatchColor, size: 28),
+                              ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+
+                  // 2. Main info
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Species badge
+                        if (variety.speciesCommonName != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: AppColors.primary.withValues(alpha: 0.08),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                variety.speciesCommonName!.toUpperCase(),
+                                style: const TextStyle(
+                                  fontSize: 9.5,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 0.5,
+                                  color: AppColors.primaryDark,
+                                ),
                               ),
                             ),
                           ),
-                          errorWidget: (context, url, error) => Container(
-                            color: swatchColor.withValues(alpha: 0.2),
-                            child: Icon(Icons.eco, color: swatchColor, size: 32),
-                          ),
-                        )
-                      : Container(
-                          color: swatchColor.withValues(alpha: 0.2),
-                          child: Icon(Icons.eco, color: swatchColor, size: 32),
-                        ),
-                ),
-              ),
-              const SizedBox(width: 14),
 
-              // 2. Información técnica principal
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (variety.speciesCommonName != null) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        margin: const EdgeInsets.only(bottom: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(
-                            color: AppColors.primary.withValues(alpha: 0.25),
-                            width: 0.8,
-                          ),
+                        // Name row with color swatch
+                        Row(
+                          children: [
+                            Container(
+                              width: 12,
+                              height: 12,
+                              decoration: BoxDecoration(
+                                color: swatchColor,
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: swatchColor.withValues(alpha: 0.4),
+                                    blurRadius: 4,
+                                    offset: const Offset(0, 1),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 7),
+                            Expanded(
+                              child: Text(
+                                variety.name,
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 15,
+                                    ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
-                        child: Text(
-                          variety.speciesCommonName!.toUpperCase(),
-                          style: const TextStyle(
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.4,
-                            color: AppColors.primaryDark,
-                          ),
-                        ),
-                      ),
-                    ],
-                    Row(
-                      children: [
-                        // Círculo de color real de la piel
-                        Container(
-                          width: 14,
-                          height: 14,
-                          decoration: BoxDecoration(
-                            color: swatchColor,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.black12, width: 1),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            variety.name,
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w800,
-                                ),
+
+                        // Breeder
+                        if (variety.breederOrigin != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            variety.breederOrigin!,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary.withValues(alpha: 0.8),
+                            ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
+                        ],
+                        const SizedBox(height: 8),
+
+                        // Tech badges
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            if (variety.brixMin != null && variety.brixMax != null)
+                              _buildTechBadge(
+                                icon: Icons.water_drop_rounded,
+                                label: '${variety.brixMin!.toStringAsFixed(0)}-${variety.brixMax!.toStringAsFixed(0)}° Brix',
+                                color: AppColors.accent,
+                              ),
+                            if (variety.caliberStandard != null)
+                              _buildTechBadge(
+                                icon: Icons.straighten_rounded,
+                                label: variety.caliberStandard!,
+                                color: AppColors.primary,
+                              ),
+                          ],
                         ),
                       ],
                     ),
-                    if (variety.breederOrigin != null) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        variety.breederOrigin!,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                            ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                    const SizedBox(height: 8),
+                  ),
 
-                    // Badges técnicos (Brix y Calibre)
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      children: [
-                        if (variety.brixMin != null && variety.brixMax != null)
-                          _buildTechBadge(
-                            icon: Icons.water_drop,
-                            label: '${variety.brixMin!.toStringAsFixed(0)}-${variety.brixMax!.toStringAsFixed(0)}° Brix',
-                            color: AppColors.accent,
-                          ),
-                        if (variety.caliberStandard != null)
-                          _buildTechBadge(
-                            icon: Icons.straighten,
-                            label: variety.caliberStandard!,
-                            color: AppColors.primary,
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
+                  // 3. Favorite button
+                  BlocBuilder<LanguageCubit, String>(
+                    builder: (context, lang) {
+                      return _FavoriteButton(
+                        isFavorite: variety.isFavorite,
+                        onPressed: () {
+                          HapticFeedback.lightImpact();
+                          onToggleFavorite();
+                        },
+                        tooltip: variety.isFavorite
+                            ? AppStrings.removeFromFavorites(lang)
+                            : AppStrings.addToFavorites(lang),
+                      );
+                    },
+                  ),
+                ],
               ),
-
-              // 3. Botón de favorito
-              BlocBuilder<LanguageCubit, String>(
-                builder: (context, lang) {
-                  return IconButton(
-                    icon: Icon(
-                      variety.isFavorite ? Icons.favorite : Icons.favorite_border,
-                      color: variety.isFavorite ? Colors.red : AppColors.textSecondary,
-                    ),
-                    onPressed: onToggleFavorite,
-                    tooltip: variety.isFavorite
-                        ? AppStrings.removeFromFavorites(lang)
-                        : AppStrings.addToFavorites(lang),
-                  );
-                },
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -183,9 +226,9 @@ class VarietyCard extends StatelessWidget {
     required Color color,
   }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
+        color: color.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -213,5 +256,71 @@ class VarietyCard extends StatelessWidget {
       return Color(int.parse('FF$clean', radix: 16));
     }
     return AppColors.primary;
+  }
+}
+
+/// Animated favorite heart button with scale bounce
+class _FavoriteButton extends StatefulWidget {
+  final bool isFavorite;
+  final VoidCallback onPressed;
+  final String tooltip;
+
+  const _FavoriteButton({
+    required this.isFavorite,
+    required this.onPressed,
+    required this.tooltip,
+  });
+
+  @override
+  State<_FavoriteButton> createState() => _FavoriteButtonState();
+}
+
+class _FavoriteButtonState extends State<_FavoriteButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+    _scaleAnimation = TweenSequence<double>([
+      TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.3), weight: 50),
+      TweenSequenceItem(tween: Tween(begin: 1.3, end: 1.0), weight: 50),
+    ]).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+  }
+
+  @override
+  void didUpdateWidget(covariant _FavoriteButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isFavorite != oldWidget.isFavorite && widget.isFavorite) {
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(
+      scale: _scaleAnimation,
+      child: IconButton(
+        icon: Icon(
+          widget.isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+          color: widget.isFavorite ? Colors.red : AppColors.textSecondary.withValues(alpha: 0.5),
+          size: 22,
+        ),
+        onPressed: widget.onPressed,
+        tooltip: widget.tooltip,
+        splashRadius: 20,
+      ),
+    );
   }
 }

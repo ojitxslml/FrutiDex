@@ -23,131 +23,138 @@ class SpeciesCardLarge extends StatelessWidget {
         ? species.imageUrl!
         : _getSpeciesImageUrl(species.iconName);
 
-    return Card(
-      elevation: 3,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: SizedBox(
-          height: 170,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // 1. Imagen de fondo
-              CachedNetworkImage(
-                imageUrl: imageUrl,
-                fit: BoxFit.cover,
-                memCacheWidth: 600,
-                memCacheHeight: 340,
-                placeholder: (context, url) => Container(color: color),
-                errorWidget: (context, url, error) => Container(color: color),
-              ),
-
-              // 2. Degradado oscuro para legibilidad
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topRight,
-                    end: Alignment.bottomLeft,
-                    colors: [
-                      color.withValues(alpha: 0.3),
-                      Colors.black.withValues(alpha: 0.85),
-                    ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: Hero(
+        tag: 'species_${species.id}',
+        child: Material(
+          color: Colors.transparent,
+          child: GestureDetector(
+            onTap: onTap,
+            child: Container(
+              height: 180,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(22),
+                boxShadow: [
+                  BoxShadow(
+                    color: color.withValues(alpha: 0.25),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
                   ),
-                ),
+                ],
               ),
-
-              // 3. Contenido
-              Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(22),
+                child: Stack(
+                  fit: StackFit.expand,
                   children: [
-                    // Badge superior con conteo
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.22),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.white30),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
+                    // 1. Background image with shimmer placeholder
+                    CachedNetworkImage(
+                      imageUrl: imageUrl,
+                      fit: BoxFit.cover,
+                      memCacheWidth: 600,
+                      memCacheHeight: 360,
+                      placeholder: (context, url) => _ShimmerPlaceholder(color: color),
+                      errorWidget: (context, url, error) => Container(
+                        color: color,
+                        child: Center(
+                          child: Icon(Icons.eco, color: Colors.white.withValues(alpha: 0.3), size: 48),
+                        ),
+                      ),
+                    ),
+
+                    // 2. Gradient overlay for text legibility
+                    Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: const [0.0, 0.4, 1.0],
+                          colors: [
+                            Colors.black.withValues(alpha: 0.1),
+                            Colors.transparent,
+                            Colors.black.withValues(alpha: 0.82),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // 3. Content
+                    Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // Top row: variety count badge + arrow
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Icon(Icons.inventory_2_outlined, color: Colors.white, size: 14),
-                              const SizedBox(width: 5),
-                              BlocBuilder<LanguageCubit, String>(
-                                builder: (context, lang) {
-                                  return Text(
-                                    AppStrings.varietiesCount(lang, species.varietiesCount),
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 12,
-                                    ),
-                                  );
-                                },
+                              _VarietyCountBadge(species: species),
+                              Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.2),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Colors.white.withValues(alpha: 0.3),
+                                    width: 1.5,
+                                  ),
+                                ),
+                                child: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
                               ),
                             ],
                           ),
-                        ),
-                        CircleAvatar(
-                          radius: 16,
-                          backgroundColor: Colors.white.withValues(alpha: 0.2),
-                          child: const Icon(Icons.arrow_forward, color: Colors.white, size: 18),
-                        ),
-                      ],
-                    ),
 
-                    // Títulos y Nombres
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          species.commonName.toUpperCase(),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0.8,
-                          ),
-                        ),
-                        if (species.scientificName != null) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            species.scientificName!,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.85),
-                              fontSize: 14,
-                              fontStyle: FontStyle.italic,
-                              fontWeight: FontWeight.w500,
-                            ),
+                          // Bottom: titles
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                species.commonName.toUpperCase(),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 0.5,
+                                  height: 1.1,
+                                ),
+                              ),
+                              if (species.scientificName != null) ...[
+                                const SizedBox(height: 3),
+                                Text(
+                                  species.scientificName!,
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.80),
+                                    fontSize: 13,
+                                    fontStyle: FontStyle.italic,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                              if (species.description != null) ...[
+                                const SizedBox(height: 6),
+                                Text(
+                                  species.description!,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.70),
+                                    fontSize: 12,
+                                    height: 1.3,
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ],
-                        if (species.description != null) ...[
-                          const SizedBox(height: 6),
-                          Text(
-                            species.description!,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.75),
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ],
+                      ),
                     ),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -265,3 +272,94 @@ class SpeciesCardLarge extends StatelessWidget {
   }
 }
 
+class _VarietyCountBadge extends StatelessWidget {
+  final SpeciesModel species;
+  const _VarietyCountBadge({required this.species});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<LanguageCubit, String>(
+      builder: (context, lang) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.3),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.grid_view_rounded, color: Colors.white, size: 14),
+              const SizedBox(width: 6),
+              Text(
+                AppStrings.varietiesCount(lang, species.varietiesCount),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
+                  letterSpacing: 0.2,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Shimmer placeholder for image loading
+class _ShimmerPlaceholder extends StatefulWidget {
+  final Color color;
+  const _ShimmerPlaceholder({required this.color});
+
+  @override
+  State<_ShimmerPlaceholder> createState() => _ShimmerPlaceholderState();
+}
+
+class _ShimmerPlaceholderState extends State<_ShimmerPlaceholder>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 1500),
+      vsync: this,
+    )..repeat(reverse: true);
+    _animation = Tween<double>(begin: 0.3, end: 0.7).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _animation,
+      builder: (context, child) {
+        return Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                widget.color.withValues(alpha: _animation.value),
+                widget.color.withValues(alpha: _animation.value * 0.5),
+                widget.color.withValues(alpha: _animation.value),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 
-class MetricGauge extends StatelessWidget {
+class MetricGauge extends StatefulWidget {
   final String title;
   final String valueText;
   final double progress; // 0.0 a 1.0
@@ -20,24 +20,86 @@ class MetricGauge extends StatelessWidget {
   });
 
   @override
+  State<MetricGauge> createState() => _MetricGaugeState();
+}
+
+class _MetricGaugeState extends State<MetricGauge>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _progressAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 800),
+      vsync: this,
+    );
+    _progressAnimation = Tween<double>(
+      begin: 0.0,
+      end: widget.progress.clamp(0.0, 1.0),
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    ));
+    _controller.forward();
+  }
+
+  @override
+  void didUpdateWidget(covariant MetricGauge oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.progress != widget.progress) {
+      _progressAnimation = Tween<double>(
+        begin: _progressAnimation.value,
+        end: widget.progress.clamp(0.0, 1.0),
+      ).animate(CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOutCubic,
+      ));
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+        boxShadow: [
+          BoxShadow(
+            color: widget.color.withValues(alpha: 0.06),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 16, color: color),
-              const SizedBox(width: 6),
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: widget.color.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(widget.icon, size: 16, color: widget.color),
+              ),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  title,
+                  widget.title,
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -47,32 +109,39 @@ class MetricGauge extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 10),
           Text(
-            valueText,
-            style: const TextStyle(
-              fontSize: 18,
+            widget.valueText,
+            style: TextStyle(
+              fontSize: 20,
               fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
+              color: widget.color,
+              letterSpacing: -0.3,
             ),
           ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: progress.clamp(0.0, 1.0),
-              backgroundColor: color.withValues(alpha: 0.15),
-              valueColor: AlwaysStoppedAnimation<Color>(color),
-              minHeight: 6,
-            ),
+          const SizedBox(height: 8),
+          AnimatedBuilder(
+            animation: _progressAnimation,
+            builder: (context, child) {
+              return ClipRRect(
+                borderRadius: BorderRadius.circular(5),
+                child: LinearProgressIndicator(
+                  value: _progressAnimation.value,
+                  backgroundColor: widget.color.withValues(alpha: 0.1),
+                  valueColor: AlwaysStoppedAnimation<Color>(widget.color),
+                  minHeight: 7,
+                ),
+              );
+            },
           ),
-          if (subtitle != null) ...[
-            const SizedBox(height: 4),
+          if (widget.subtitle != null) ...[
+            const SizedBox(height: 6),
             Text(
-              subtitle!,
+              widget.subtitle!,
               style: const TextStyle(
                 fontSize: 10,
                 color: AppColors.textSecondary,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],

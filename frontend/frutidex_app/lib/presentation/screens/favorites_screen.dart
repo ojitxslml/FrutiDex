@@ -30,7 +30,9 @@ class FavoritesScreen extends StatelessWidget {
           body: BlocBuilder<FavoritesBloc, FavoritesState>(
             builder: (context, state) {
               if (state is FavoritesLoading) {
-                return const Center(child: CircularProgressIndicator());
+                return const Center(
+                  child: CircularProgressIndicator(color: AppColors.primary),
+                );
               }
 
               if (state is FavoritesError) {
@@ -50,32 +52,41 @@ class FavoritesScreen extends StatelessWidget {
                 if (state.favorites.isEmpty) {
                   return Center(
                     child: Padding(
-                      padding: const EdgeInsets.all(32),
+                      padding: const EdgeInsets.all(40),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.favorite_border,
-                            size: 64,
-                            color: AppColors.textSecondary.withValues(alpha: 0.4),
+                          // Animated heart icon in a circle
+                          Container(
+                            width: 88,
+                            height: 88,
+                            decoration: BoxDecoration(
+                              color: Colors.red.withValues(alpha: 0.06),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.favorite_outline_rounded,
+                              size: 44,
+                              color: Colors.red.withValues(alpha: 0.3),
+                            ),
                           ),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 24),
                           Text(
                             AppStrings.noFavoritesSaved(lang),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                            ),
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 18,
+                                ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 10),
                           Text(
                             AppStrings.noFavoritesDescription(lang),
                             textAlign: TextAlign.center,
                             style: const TextStyle(
-                              fontSize: 13,
+                              fontSize: 14,
                               color: AppColors.textSecondary,
+                              height: 1.4,
                             ),
                           ),
                         ],
@@ -84,30 +95,66 @@ class FavoritesScreen extends StatelessWidget {
                   );
                 }
 
-                return ListView.builder(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  itemCount: state.favorites.length,
-                  itemBuilder: (context, index) {
-                    final variety = state.favorites[index];
-                    return VarietyCard(
-                      variety: variety,
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => VarietyDetailScreen(initialVariety: variety),
+                return Column(
+                  children: [
+                    // Count header
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 28,
+                            height: 28,
+                            decoration: BoxDecoration(
+                              color: Colors.red.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Icon(Icons.favorite_rounded, size: 16, color: Colors.red.withValues(alpha: 0.7)),
                           ),
-                        );
-                      },
-                      onToggleFavorite: () {
-                        context.read<FavoritesBloc>().add(
-                              ToggleFavoriteStatusEvent(variety.id),
-                            );
-                        context.read<VarietyBloc>().add(
-                              ToggleVarietyFavoriteEvent(variety.id),
-                            );
-                      },
-                    );
-                  },
+                          const SizedBox(width: 10),
+                          Text(
+                            lang == 'es'
+                                ? '${state.favorites.length} variedad${state.favorites.length == 1 ? '' : 'es'} guardada${state.favorites.length == 1 ? '' : 's'}'
+                                : '${state.favorites.length} saved variet${state.favorites.length == 1 ? 'y' : 'ies'}',
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: AppColors.textSecondary,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // List
+                    Expanded(
+                      child: ListView.builder(
+                        padding: const EdgeInsets.only(top: 4, bottom: 24),
+                        itemCount: state.favorites.length,
+                        itemBuilder: (context, index) {
+                          final variety = state.favorites[index];
+                          return VarietyCard(
+                            variety: variety,
+                            onTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => VarietyDetailScreen(initialVariety: variety),
+                                ),
+                              );
+                            },
+                            onToggleFavorite: () {
+                              context.read<FavoritesBloc>().add(
+                                    ToggleFavoriteStatusEvent(variety.id),
+                                  );
+                              context.read<VarietyBloc>().add(
+                                    ToggleVarietyFavoriteEvent(variety.id),
+                                  );
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 );
               }
 

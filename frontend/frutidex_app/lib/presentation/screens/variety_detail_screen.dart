@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/country_data.dart';
 import '../../../core/localization/app_strings.dart';
@@ -48,20 +49,29 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
             return Scaffold(
               body: CustomScrollView(
                 slivers: [
-                  // 1. App Bar expandible con foto y muestra de color
+                  // 1. Expandable app bar with photo
                   SliverAppBar(
-                    expandedHeight: 250,
+                    expandedHeight: 280,
                     pinned: true,
                     backgroundColor: swatchColor,
                     foregroundColor: Colors.white,
+                    stretch: true,
                     actions: [
                       const LanguageSelectorButton(),
                       const SizedBox(width: 6),
                       const CountrySelectorButton(),
                       IconButton(
-                        icon: Icon(
-                          _isFavorite ? Icons.favorite : Icons.favorite_border,
-                          color: _isFavorite ? Colors.redAccent : Colors.white,
+                        icon: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 200),
+                          transitionBuilder: (child, animation) => ScaleTransition(
+                            scale: animation,
+                            child: child,
+                          ),
+                          child: Icon(
+                            _isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+                            key: ValueKey(_isFavorite),
+                            color: _isFavorite ? Colors.redAccent : Colors.white,
+                          ),
                         ),
                         onPressed: () => _handleToggleFavorite(variety, lang),
                       ),
@@ -73,8 +83,9 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                         style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           color: Colors.white,
+                          fontSize: 18,
                           shadows: [
-                            Shadow(color: Colors.black54, blurRadius: 6),
+                            Shadow(color: Colors.black54, blurRadius: 8),
                           ],
                         ),
                       ),
@@ -82,23 +93,37 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                         fit: StackFit.expand,
                         children: [
                           if (variety.imageUrl != null && variety.imageUrl!.isNotEmpty)
-                            CachedNetworkImage(
-                              imageUrl: variety.imageUrl!,
-                              fit: BoxFit.cover,
-                              memCacheWidth: 600,
-                              memCacheHeight: 400,
-                              errorWidget: (context, url, error) => Container(color: swatchColor),
+                            Hero(
+                              tag: 'variety_img_${variety.id}',
+                              child: CachedNetworkImage(
+                                imageUrl: variety.imageUrl!,
+                                fit: BoxFit.cover,
+                                memCacheWidth: 600,
+                                memCacheHeight: 400,
+                                errorWidget: (context, url, error) => Container(color: swatchColor),
+                              ),
                             )
                           else
-                            Container(color: swatchColor),
+                            Container(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [swatchColor, swatchColor.withValues(alpha: 0.7)],
+                                ),
+                              ),
+                            ),
+                          // Bottom gradient for title readability
                           Container(
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
+                                stops: const [0.0, 0.5, 1.0],
                                 colors: [
                                   Colors.transparent,
-                                  Colors.black.withValues(alpha: 0.7),
+                                  Colors.transparent,
+                                  Colors.black.withValues(alpha: 0.75),
                                 ],
                               ),
                             ),
@@ -108,128 +133,73 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                     ),
                   ),
 
-                  // 2. Contenido técnico
+                  // 2. Technical content
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Especie y Origen
-                          Row(
+                          // Species & Origin badges
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
-                              if (variety.speciesCommonName != null) ...[
+                              if (variety.speciesCommonName != null)
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                                   decoration: BoxDecoration(
-                                    color: AppColors.primary.withValues(alpha: 0.1),
-                                    borderRadius: BorderRadius.circular(6),
-                                    border: Border.all(
-                                      color: AppColors.primary.withValues(alpha: 0.25),
-                                    ),
+                                    color: AppColors.primary.withValues(alpha: 0.08),
+                                    borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
                                     variety.speciesCommonName!.toUpperCase(),
                                     style: const TextStyle(
                                       fontSize: 11,
-                                      fontWeight: FontWeight.w800,
+                                      fontWeight: FontWeight.w700,
                                       letterSpacing: 0.5,
                                       color: AppColors.primaryDark,
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 8),
-                              ],
-                              if (variety.breederOrigin != null) ...[
-                                const Icon(Icons.location_on, size: 16, color: AppColors.accent),
-                                const SizedBox(width: 4),
-                                Expanded(
-                                  child: Text(
-                                    variety.breederOrigin!,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.textSecondary,
-                                    ),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-
-                          // Color de piel
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: AppColors.surface,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.divider),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 32,
-                                  height: 32,
-                                  decoration: BoxDecoration(
-                                    color: swatchColor,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(color: Colors.black26, width: 2),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        AppStrings.skinColoration(lang),
+                              if (variety.breederOrigin != null)
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(Icons.location_on_rounded, size: 16, color: AppColors.accent),
+                                    const SizedBox(width: 4),
+                                    Flexible(
+                                      child: Text(
+                                        variety.breederOrigin!,
                                         style: const TextStyle(
-                                          fontSize: 11,
+                                          fontSize: 13,
                                           fontWeight: FontWeight.w600,
                                           color: AppColors.textSecondary,
                                         ),
+                                        overflow: TextOverflow.ellipsis,
                                       ),
-                                      Text(
-                                        variety.skinColorDescription ?? AppStrings.typicalOfVariety(lang),
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w700,
-                                          color: AppColors.textPrimary,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                if (variety.hexColorSample != null)
-                                  Chip(
-                                    label: Text(
-                                      variety.hexColorSample!,
-                                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
                                     ),
-                                    backgroundColor: AppColors.surfaceVariant,
-                                    padding: EdgeInsets.zero,
-                                  ),
-                              ],
-                            ),
+                                  ],
+                                ),
+                            ],
                           ),
                           const SizedBox(height: 16),
 
-                          // Parámetros Técnicos Agronómicos
-                          Text(
-                            AppStrings.agronomicParameters(lang),
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
+                          // Skin color card
+                          _SkinColorCard(variety: variety, swatchColor: swatchColor, lang: lang),
+                          const SizedBox(height: 20),
 
+                          // Agronomic Parameters section
+                          _SectionTitle(
+                            icon: Icons.science_rounded,
+                            title: AppStrings.agronomicParameters(lang),
+                          ),
+                          const SizedBox(height: 12),
+
+                          // Metric gauges
                           Row(
                             children: [
-                              // Brix
                               Expanded(
                                 child: MetricGauge(
                                   title: AppStrings.solubleSolids(lang),
@@ -237,20 +207,18 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                                       ? '${variety.brixMin!.toStringAsFixed(0)} - ${variety.brixMax!.toStringAsFixed(0)}°'
                                       : 'N/A',
                                   progress: variety.brixMax != null ? (variety.brixMax! / 25.0) : 0.5,
-                                  icon: Icons.water_drop,
+                                  icon: Icons.water_drop_rounded,
                                   color: AppColors.accent,
                                   subtitle: AppStrings.commercialBrixScale(lang),
                                 ),
                               ),
                               const SizedBox(width: 10),
-
-                              // Calibre
                               Expanded(
                                 child: MetricGauge(
                                   title: AppStrings.standardCaliber(lang),
                                   valueText: variety.caliberStandard ?? 'N/A',
                                   progress: 0.8,
-                                  icon: Icons.straighten,
+                                  icon: Icons.straighten_rounded,
                                   color: AppColors.primary,
                                   subtitle: AppStrings.equatorialDiameter(lang),
                                 ),
@@ -264,197 +232,41 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                               title: AppStrings.titratableAcidity(lang),
                               valueText: '${variety.acidityLevel!.toStringAsFixed(1)} g/L',
                               progress: (variety.acidityLevel! / 16.0).clamp(0.0, 1.0),
-                              icon: Icons.science,
+                              icon: Icons.science_rounded,
                               color: Colors.deepOrange,
                               subtitle: AppStrings.sugarAcidBalance(lang),
                             ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 24),
 
-                          // Descripción Comercial
+                          // Description
                           if (variety.description != null && variety.description!.isNotEmpty) ...[
-                            Text(
-                              AppStrings.descriptionAndAgronomy(lang),
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.textPrimary,
-                              ),
+                            _SectionTitle(
+                              icon: Icons.description_rounded,
+                              title: AppStrings.descriptionAndAgronomy(lang),
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 10),
                             Container(
                               width: double.infinity,
-                              padding: const EdgeInsets.all(14),
+                              padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
                                 color: AppColors.surface,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: AppColors.divider),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
                               ),
                               child: Text(
                                 variety.description!,
                                 style: const TextStyle(
                                   fontSize: 14,
-                                  height: 1.5,
+                                  height: 1.6,
                                   color: AppColors.textPrimary,
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 20),
+                            const SizedBox(height: 24),
                           ],
 
-                          // Ventana de Cosecha adaptada al País
-                          BlocBuilder<CountryCubit, CountryInfo>(
-                            builder: (context, currentCountry) {
-                              final countryWindows = variety.harvestWindows.where((hw) {
-                                return hw.country.toLowerCase() == currentCountry.nameEs.toLowerCase() ||
-                                    hw.country.toLowerCase() == currentCountry.nameEn.toLowerCase() ||
-                                    hw.country.toLowerCase() == currentCountry.code.toLowerCase();
-                              }).toList();
-
-                              final otherWindows = variety.harvestWindows.where((hw) {
-                                return hw.country.toLowerCase() != currentCountry.nameEs.toLowerCase() &&
-                                    hw.country.toLowerCase() != currentCountry.nameEn.toLowerCase() &&
-                                    hw.country.toLowerCase() != currentCountry.code.toLowerCase();
-                              }).toList();
-
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        AppStrings.harvestIn(lang, currentCountry.flag, currentCountry.getName(lang)),
-                                        style: const TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w800,
-                                          color: AppColors.textPrimary,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 10),
-
-                                  if (countryWindows.isNotEmpty) ...[
-                                    ...countryWindows.map((hw) {
-                                      return Container(
-                                        margin: const EdgeInsets.only(bottom: 10),
-                                        padding: const EdgeInsets.all(14),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.surface,
-                                          borderRadius: BorderRadius.circular(14),
-                                          border: Border.all(color: AppColors.primary, width: 1.5),
-                                        ),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                const Icon(Icons.date_range, color: AppColors.primary, size: 20),
-                                                const SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Text(
-                                                    hw.getFormattedMonths(lang),
-                                                    style: const TextStyle(
-                                                      fontSize: 16,
-                                                      fontWeight: FontWeight.w800,
-                                                      color: AppColors.primary,
-                                                    ),
-                                                  ),
-                                                ),
-                                                Container(
-                                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                                  decoration: BoxDecoration(
-                                                    color: AppColors.primary.withValues(alpha: 0.12),
-                                                    borderRadius: BorderRadius.circular(8),
-                                                  ),
-                                                  child: Text(
-                                                    AppStrings.weekTag(lang, hw.startWeek, hw.endWeek),
-                                                    style: const TextStyle(
-                                                      fontSize: 11,
-                                                      fontWeight: FontWeight.bold,
-                                                      color: AppColors.primary,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            const SizedBox(height: 8),
-                                            if (hw.regionName != null) ...[
-                                              Row(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: [
-                                                  const Icon(Icons.location_on, size: 16, color: AppColors.accent),
-                                                  const SizedBox(width: 6),
-                                                  Expanded(
-                                                    child: Text(
-                                                      AppStrings.regionsLabel(lang, hw.regionName!),
-                                                      style: const TextStyle(
-                                                        fontSize: 13,
-                                                        fontWeight: FontWeight.w600,
-                                                        color: AppColors.textPrimary,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          ],
-                                        ),
-                                      );
-                                    }),
-                                  ] else ...[
-                                    Container(
-                                      padding: const EdgeInsets.all(14),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.surfaceVariant.withValues(alpha: 0.5),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          const Icon(Icons.info_outline, color: AppColors.textSecondary),
-                                          const SizedBox(width: 10),
-                                          Expanded(
-                                            child: Text(
-                                              AppStrings.noHarvestRecordForCountry(lang, currentCountry.getName(lang)),
-                                              style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-
-                                  if (otherWindows.isNotEmpty) ...[
-                                    const SizedBox(height: 12),
-                                    Text(
-                                      AppStrings.productionOtherCountries(lang),
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.textSecondary,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    ...otherWindows.map((hw) {
-                                      return Card(
-                                        margin: const EdgeInsets.only(bottom: 6),
-                                        child: ListTile(
-                                          dense: true,
-                                          leading: Text(hw.countryFlag, style: const TextStyle(fontSize: 20)),
-                                          title: Text(
-                                            '${hw.country}: ${hw.getFormattedMonths(lang)} (${AppStrings.weekTag(lang, hw.startWeek, hw.endWeek)})',
-                                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                                          ),
-                                          subtitle: hw.regionName != null
-                                              ? Text(hw.regionName!, style: const TextStyle(fontSize: 11))
-                                              : null,
-                                        ),
-                                      );
-                                    }),
-                                  ],
-                                ],
-                              );
-                            },
-                          ),
+                          // Harvest windows by country
+                          _HarvestSection(variety: variety, lang: lang),
                           const SizedBox(height: 40),
                         ],
                       ),
@@ -464,9 +276,17 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
               ),
               floatingActionButton: FloatingActionButton.extended(
                 backgroundColor: _isFavorite ? Colors.red : AppColors.primary,
-                icon: Icon(_isFavorite ? Icons.favorite : Icons.favorite_border),
+                elevation: 3,
+                icon: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: Icon(
+                    _isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+                    key: ValueKey(_isFavorite),
+                  ),
+                ),
                 label: Text(
                   _isFavorite ? AppStrings.inFavorites(lang) : AppStrings.addToFavoritesAction(lang),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 onPressed: () => _handleToggleFavorite(variety, lang),
               ),
@@ -478,25 +298,35 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
   }
 
   void _handleToggleFavorite(VarietyModel variety, String lang) {
+    HapticFeedback.mediumImpact();
     setState(() {
       _isFavorite = !_isFavorite;
     });
 
-    context.read<VarietyBloc>().add(
-          ToggleVarietyFavoriteEvent(variety.id),
-        );
-    context.read<FavoritesBloc>().add(
-          ToggleFavoriteStatusEvent(variety.id),
-        );
+    context.read<VarietyBloc>().add(ToggleVarietyFavoriteEvent(variety.id));
+    context.read<FavoritesBloc>().add(ToggleFavoriteStatusEvent(variety.id));
 
+    ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          _isFavorite
-              ? AppStrings.addedToFavorites(lang, variety.name)
-              : AppStrings.removedFromFavorites(lang, variety.name),
+        content: Row(
+          children: [
+            Icon(
+              _isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+              color: Colors.white,
+              size: 18,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                _isFavorite
+                    ? AppStrings.addedToFavorites(lang, variety.name)
+                    : AppStrings.removedFromFavorites(lang, variety.name),
+              ),
+            ),
+          ],
         ),
-        duration: const Duration(seconds: 1),
+        duration: const Duration(milliseconds: 1500),
       ),
     );
   }
@@ -508,5 +338,347 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
       return Color(int.parse('FF$clean', radix: 16));
     }
     return AppColors.primary;
+  }
+}
+
+/// Section title widget with icon
+class _SectionTitle extends StatelessWidget {
+  final IconData icon;
+  final String title;
+
+  const _SectionTitle({required this.icon, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(icon, size: 18, color: AppColors.primary),
+        ),
+        const SizedBox(width: 10),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+            color: AppColors.textPrimary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Skin color info card
+class _SkinColorCard extends StatelessWidget {
+  final VarietyModel variety;
+  final Color swatchColor;
+  final String lang;
+
+  const _SkinColorCard({
+    required this.variety,
+    required this.swatchColor,
+    required this.lang,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: swatchColor,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.black12, width: 2),
+              boxShadow: [
+                BoxShadow(
+                  color: swatchColor.withValues(alpha: 0.4),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  AppStrings.skinColoration(lang),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  variety.skinColorDescription ?? AppStrings.typicalOfVariety(lang),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (variety.hexColorSample != null)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceVariant,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                variety.hexColorSample!,
+                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Harvest windows section
+class _HarvestSection extends StatelessWidget {
+  final VarietyModel variety;
+  final String lang;
+
+  const _HarvestSection({required this.variety, required this.lang});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<CountryCubit, CountryInfo>(
+      builder: (context, currentCountry) {
+        final countryWindows = variety.harvestWindows.where((hw) {
+          return hw.country.toLowerCase() == currentCountry.nameEs.toLowerCase() ||
+              hw.country.toLowerCase() == currentCountry.nameEn.toLowerCase() ||
+              hw.country.toLowerCase() == currentCountry.code.toLowerCase();
+        }).toList();
+
+        final otherWindows = variety.harvestWindows.where((hw) {
+          return hw.country.toLowerCase() != currentCountry.nameEs.toLowerCase() &&
+              hw.country.toLowerCase() != currentCountry.nameEn.toLowerCase() &&
+              hw.country.toLowerCase() != currentCountry.code.toLowerCase();
+        }).toList();
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _SectionTitle(
+              icon: Icons.calendar_month_rounded,
+              title: AppStrings.harvestIn(lang, currentCountry.flag, currentCountry.getName(lang)),
+            ),
+            const SizedBox(height: 12),
+
+            if (countryWindows.isNotEmpty)
+              ...countryWindows.map((hw) => _HarvestWindowCard(hw: hw, lang: lang, isPrimary: true))
+            else
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceVariant.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: AppColors.textSecondary.withValues(alpha: 0.08),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.info_outline_rounded, color: AppColors.textSecondary, size: 20),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        AppStrings.noHarvestRecordForCountry(lang, currentCountry.getName(lang)),
+                        style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+            if (otherWindows.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              Text(
+                AppStrings.productionOtherCountries(lang),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              ...otherWindows.map((hw) => _HarvestWindowCard(hw: hw, lang: lang, isPrimary: false)),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Individual harvest window card
+class _HarvestWindowCard extends StatelessWidget {
+  final dynamic hw;
+  final String lang;
+  final bool isPrimary;
+
+  const _HarvestWindowCard({
+    required this.hw,
+    required this.lang,
+    required this.isPrimary,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (isPrimary) {
+      return Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.primary.withValues(alpha: 0.3), width: 1.5),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.primary.withValues(alpha: 0.06),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(Icons.date_range_rounded, color: AppColors.primary, size: 18),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    hw.getFormattedMonths(lang),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    AppStrings.weekTag(lang, hw.startWeek, hw.endWeek),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (hw.regionName != null) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  const SizedBox(width: 42), // Align with text above
+                  const Icon(Icons.location_on_rounded, size: 14, color: AppColors.accent),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      AppStrings.regionsLabel(lang, hw.regionName!),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      );
+    } else {
+      // Secondary harvest cards for other countries
+      return Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+        ),
+        child: Row(
+          children: [
+            Text(hw.countryFlag, style: const TextStyle(fontSize: 20)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${hw.country}: ${hw.getFormattedMonths(lang)}',
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
+                  if (hw.regionName != null)
+                    Text(
+                      hw.regionName!,
+                      style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                    ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+              decoration: BoxDecoration(
+                color: AppColors.textSecondary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                AppStrings.weekTag(lang, hw.startWeek, hw.endWeek),
+                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
   }
 }

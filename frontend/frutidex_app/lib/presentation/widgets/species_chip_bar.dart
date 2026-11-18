@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/species_model.dart';
 
@@ -35,7 +36,7 @@ class SpeciesChipBar extends StatelessWidget {
             showCheckmark: false,
             avatar: CircleAvatar(
               radius: 12,
-              backgroundColor: isSelected ? Colors.white : color.withValues(alpha: 0.2),
+              backgroundColor: isSelected ? Colors.white : color.withValues(alpha: 0.18),
               child: Icon(
                 _getSpeciesIcon(item.iconName),
                 size: 14,
@@ -45,19 +46,23 @@ class SpeciesChipBar extends StatelessWidget {
             label: Text(
               '${item.commonName} (${item.varietiesCount})',
               style: TextStyle(
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                 color: isSelected ? Colors.white : AppColors.textPrimary,
-                fontSize: 13,
+                fontSize: 12.5,
               ),
             ),
             selectedColor: color,
             backgroundColor: AppColors.surface,
             side: BorderSide(
-              color: isSelected ? color : AppColors.divider,
+              color: isSelected ? color : AppColors.divider.withValues(alpha: 0.6),
               width: 1,
             ),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            onSelected: (_) => onSelect(item),
+            onSelected: (_) {
+              HapticFeedback.selectionClick();
+              onSelect(item);
+            },
           );
         },
       ),
@@ -124,53 +129,53 @@ class SpeciesChipBar extends StatelessWidget {
       case 'cherry':
         return Icons.circle;
       case 'apple':
-        return Icons.energy_savings_leaf;
+        return Icons.energy_savings_leaf_rounded;
       case 'grape':
-        return Icons.grain;
+        return Icons.grain_rounded;
       case 'blueberry':
-        return Icons.brightness_1;
+        return Icons.brightness_1_rounded;
       case 'avocado':
-        return Icons.eco;
+        return Icons.eco_rounded;
       case 'peach':
-        return Icons.favorite;
+        return Icons.favorite_rounded;
       case 'pear':
         return Icons.eco_outlined;
       case 'plum':
-        return Icons.lens;
+        return Icons.lens_rounded;
       case 'apricot':
-        return Icons.wb_sunny;
+        return Icons.wb_sunny_rounded;
       case 'orange':
         return Icons.circle_outlined;
       case 'lemon':
-        return Icons.local_florist;
+        return Icons.local_florist_rounded;
       case 'mandarin':
-        return Icons.album;
+        return Icons.album_rounded;
       case 'mango':
-        return Icons.terrain;
+        return Icons.terrain_rounded;
       case 'strawberry':
-        return Icons.change_history;
+        return Icons.change_history_rounded;
       case 'banana':
         return Icons.nightlight_round;
       case 'pineapple':
-        return Icons.nature;
+        return Icons.nature_rounded;
       case 'fig':
-        return Icons.flare;
+        return Icons.flare_rounded;
       case 'olive':
-        return Icons.opacity;
+        return Icons.opacity_rounded;
       case 'almond':
-        return Icons.scatter_plot;
+        return Icons.scatter_plot_rounded;
       case 'grapefruit':
-        return Icons.donut_large;
+        return Icons.donut_large_rounded;
       case 'kiwi':
-        return Icons.filter_vintage;
+        return Icons.filter_vintage_rounded;
       case 'raspberry':
-        return Icons.bubble_chart;
+        return Icons.bubble_chart_rounded;
       case 'pomegranate':
-        return Icons.donut_small;
+        return Icons.donut_small_rounded;
       case 'walnut':
         return Icons.hexagon_outlined;
       default:
-        return Icons.spa;
+        return Icons.spa_rounded;
     }
   }
 }
