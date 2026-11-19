@@ -7,13 +7,10 @@ import '../dao/species_dao.dart';
 import '../dao/variety_dao.dart';
 import '../dao/favorite_dao.dart';
 
+import 'species_plates.dart';
+
 part 'app_database.g.dart';
 
-// ──────────────────────────────────────────────
-//  Tablas Drift (equivalente a las entidades del backend)
-// ──────────────────────────────────────────────
-
-/// Tabla de Especies frutales
 class SpeciesTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get scientificName => text().nullable()();
@@ -26,7 +23,6 @@ class SpeciesTable extends Table {
   String get tableName => 'species';
 }
 
-/// Traducciones de especie
 class SpeciesTranslationsTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get speciesId => integer().references(SpeciesTable, #id)();
@@ -43,7 +39,6 @@ class SpeciesTranslationsTable extends Table {
       ];
 }
 
-/// Tabla de Variedades comerciales
 class VarietiesTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get speciesId => integer().references(SpeciesTable, #id)();
@@ -62,7 +57,6 @@ class VarietiesTable extends Table {
   String get tableName => 'varieties';
 }
 
-/// Traducciones de variedad
 class VarietyTranslationsTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get varietyId => integer().references(VarietiesTable, #id)();
@@ -79,13 +73,12 @@ class VarietyTranslationsTable extends Table {
       ];
 }
 
-/// Tabla de Ventanas de Cosecha
 class HarvestWindowsTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get varietyId => integer().references(VarietiesTable, #id)();
   IntColumn get startWeek => integer()();
   IntColumn get endWeek => integer()();
-  IntColumn get hemisphere => integer()(); // 1 = South, 2 = North
+  IntColumn get hemisphere => integer()();
   TextColumn get country => text().withDefault(const Constant('Chile'))();
   TextColumn get regionName => text().nullable()();
 
@@ -93,7 +86,6 @@ class HarvestWindowsTable extends Table {
   String get tableName => 'harvest_windows';
 }
 
-/// Tabla de Favoritos (local, sin necesidad de usuario)
 class LocalFavoritesTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get varietyId => integer().references(VarietiesTable, #id)();
@@ -107,10 +99,6 @@ class LocalFavoritesTable extends Table {
         {varietyId},
       ];
 }
-
-// ──────────────────────────────────────────────
-//  Base de datos principal
-// ──────────────────────────────────────────────
 
 @DriftDatabase(
   tables: [
@@ -127,7 +115,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase({QueryExecutor? executor}) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration {
@@ -145,8 +133,46 @@ class AppDatabase extends _$AppDatabase {
         if (from < 4) {
           await transaction(_removeRetiredPhotoUrls);
         }
+        if (from < 5) await transaction(_installSpeciesPlates);
       },
     );
+  }
+
+  // Retira solo fotos antiguas y conserva las elegidas después.
+  // Cambia solo las imágenes de la edición anterior al actualizar sin red.
+  Future<void> _installSpeciesPlates() async {
+    const previous = <String, String?>{
+      'cherry': null,
+      'apple': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_46b461ac_frutidex-apple-apple.jpg',
+      'grape': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_2e71a9da_frutidex-grape-grape.jpg',
+      'blueberry': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_93380e25_frutidex-blueberry-blueberry.jpg',
+      'avocado': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_03f0b379_frutidex-avocado-avocado.jpg',
+      'peach': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_a5455782_frutidex-peach-peach.jpg',
+      'pear': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_958be9fb_frutidex-pear-pear.jpg',
+      'plum': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_341e4bfb_frutidex-plum-plum.jpg',
+      'apricot': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_ecd209fc_frutidex-apricot-apricot.jpg',
+      'orange': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_e75c5dfd_frutidex-orange-orange.jpg',
+      'lemon': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_e88a9e0d_frutidex-lemon-lemon.jpg',
+      'mandarin': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_c6c355e7_frutidex-mandarin-mandarin.jpg',
+      'mango': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_b01e455e_frutidex-mango-mango.jpg',
+      'strawberry': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_2b8a76fc_frutidex-strawberry-strawberry.jpg',
+      'banana': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_bfdc6d6a_frutidex-banana-banana.jpg',
+      'pineapple': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_0f0d2706_frutidex-pineapple-pineapple.jpg',
+      'fig': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_e12a4278_frutidex-fig-fig.jpg',
+      'olive': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_993a8e5b_frutidex-olive-olive.jpg',
+      'almond': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_ff133f28_frutidex-almond-almond.jpg',
+      'grapefruit': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_5fe5c363_frutidex-grapefruit-grapefruit.jpg',
+      'kiwi': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_7b0ec2c5_frutidex-kiwi-kiwi.jpg',
+      'raspberry': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_36414786_frutidex-raspberry-raspberry.jpg',
+      'pomegranate': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_0191db52_frutidex-pomegranate-pomegranate.jpg',
+      'walnut': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_b2e2d84b_frutidex-walnut-walnut.jpg',
+    };
+    for (final entry in previous.entries) {
+      await customStatement(
+        'UPDATE species SET image_url = ? WHERE icon_name = ? AND image_url IS ?',
+        [speciesPlateUrls[entry.key], entry.key, entry.value],
+      );
+    }
   }
 
   Future<void> _removeRetiredPhotoUrls() async {

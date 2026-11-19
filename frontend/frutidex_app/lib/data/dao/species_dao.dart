@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart';
 import '../database/app_database.dart';
 
-/// Data Access Object para Especies y Traducciones
 part 'species_dao.g.dart';
 
 @DriftAccessor(tables: [SpeciesTable, SpeciesTranslationsTable, VarietiesTable])
@@ -9,7 +8,6 @@ class SpeciesDao extends DatabaseAccessor<AppDatabase>
     with _$SpeciesDaoMixin {
   SpeciesDao(super.db);
 
-  /// Obtiene todas las especies con su traducción en el idioma solicitado
   Future<List<SpeciesWithTranslation>> getAllSpecies(String lang) async {
     final query = select(speciesTable).join([
       leftOuterJoin(
@@ -28,7 +26,6 @@ class SpeciesDao extends DatabaseAccessor<AppDatabase>
     }).toList();
   }
 
-  /// Obtiene una especie por ID con su traducción
   Future<SpeciesWithTranslation?> getSpeciesById(int id, String lang) async {
     final query = select(speciesTable).join([
       leftOuterJoin(
@@ -48,7 +45,6 @@ class SpeciesDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  /// Cuenta cuántas variedades tiene una especie
   Future<int> getVarietiesCount(int speciesId) async {
     final count = countAll();
     final query = selectOnly(varietiesTable)
@@ -65,7 +61,6 @@ class SpeciesDao extends DatabaseAccessor<AppDatabase>
     return query.watchSingleOrNull().map((row) => row?.read(speciesTable.imageUrl)).distinct();
   }
 
-  /// Verifica si la tabla de especies tiene datos
   Future<bool> hasData() async {
     final count = countAll();
     final query = selectOnly(speciesTable)..addColumns([count]);
@@ -74,7 +69,6 @@ class SpeciesDao extends DatabaseAccessor<AppDatabase>
   }
 }
 
-/// Modelo que agrupa una especie con su traducción resuelta
 class SpeciesWithTranslation {
   final SpeciesTableData species;
   final SpeciesTranslationsTableData? translation;
@@ -85,4 +79,3 @@ class SpeciesWithTranslation {
       translation?.commonName ?? species.scientificName ?? 'Sin nombre';
   String? get description => translation?.description;
 }
-

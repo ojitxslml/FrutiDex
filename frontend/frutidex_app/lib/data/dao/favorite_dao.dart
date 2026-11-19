@@ -16,7 +16,6 @@ class FavoriteDao extends DatabaseAccessor<AppDatabase>
     with _$FavoriteDaoMixin {
   FavoriteDao(super.db);
 
-  /// Obtiene la lista de favoritos con detalles de la variedad
   Future<List<VarietyWithDetails>> getFavorites(String lang) async {
     final query = select(localFavoritesTable).join([
       innerJoin(
@@ -49,7 +48,6 @@ class FavoriteDao extends DatabaseAccessor<AppDatabase>
     return results;
   }
 
-  /// Verifica si una variedad está en favoritos
   Future<bool> isFavorite(int varietyId) async {
     final count = countAll();
     final query = selectOnly(localFavoritesTable)
@@ -59,7 +57,6 @@ class FavoriteDao extends DatabaseAccessor<AppDatabase>
     return (result.read(count) ?? 0) > 0;
   }
 
-  /// Agrega una variedad a favoritos
   Future<void> addFavorite(int varietyId) async {
     await into(localFavoritesTable).insert(
       LocalFavoritesTableCompanion.insert(
@@ -70,14 +67,12 @@ class FavoriteDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  /// Elimina una variedad de favoritos
   Future<void> removeFavorite(int varietyId) async {
     await (delete(localFavoritesTable)
           ..where((f) => f.varietyId.equals(varietyId)))
         .go();
   }
 
-  /// Alterna el estado de favorito (toggle)
   Future<bool> toggleFavorite(int varietyId) async {
     final fav = await isFavorite(varietyId);
     if (fav) {
@@ -95,4 +90,3 @@ class FavoriteDao extends DatabaseAccessor<AppDatabase>
     return query.get();
   }
 }
-

@@ -34,7 +34,7 @@ public class HarvestWindowRepository : IHarvestWindowRepository
     {
         return await _context.HarvestWindows
             .Include(hw => hw.Variety)
-            .Where(hw => hw.Hemisphere == hemisphere && hw.StartWeek <= weekNumber && hw.EndWeek >= weekNumber)
+            .InWeek(weekNumber, hemisphere)
             .AsNoTracking()
             .ToListAsync(cancellationToken);
     }
@@ -59,3 +59,15 @@ public class HarvestWindowRepository : IHarvestWindowRepository
     }
 }
 
+
+internal static class HarvestWindowQuery
+{
+    // Una cosecha puede empezar en diciembre y seguir en enero.
+    internal static IQueryable<HarvestWindow> InWeek(this IQueryable<HarvestWindow> windows, int week, Hemisphere hemisphere)
+    {
+        return windows.Where(w => w.Hemisphere == hemisphere &&
+            (w.StartWeek <= w.EndWeek
+                ? w.StartWeek <= week && week <= w.EndWeek
+                : week >= w.StartWeek || week <= w.EndWeek));
+    }
+}

@@ -80,16 +80,16 @@ class AgroWeatherData {
   Color get weatherColor {
     switch (weatherCode) {
       case 0:
-        return const Color(0xFFF57C00); // Naranja cálido
+        return const Color(0xFFF57C00);
       case 1:
       case 2:
-        return const Color(0xFF1976D2); // Azul cielo
+        return const Color(0xFF1976D2);
       case 3:
       case 45:
       case 48:
-        return const Color(0xFF607D8B); // Gris azulado
+        return const Color(0xFF607D8B);
       default:
-        return const Color(0xFF0288D1); // Celeste lluvia
+        return const Color(0xFF0288D1);
     }
   }
 
@@ -131,7 +131,6 @@ class AgroWeatherService {
     final cacheKey = '${lat.toStringAsFixed(2)}_${lon.toStringAsFixed(2)}';
     final now = DateTime.now();
 
-    // Cache durante 20 minutos
     if (_cache.containsKey(cacheKey)) {
       final (cachedData, cachedTime) = _cache[cacheKey]!;
       if (now.difference(cachedTime).inMinutes < 20) {
@@ -165,7 +164,6 @@ class AgroWeatherService {
         }
       }
     } catch (_) {
-      // Si falla o no hay conexión, retornar dato en caché si existe o null
       if (_cache.containsKey(cacheKey)) {
         return _cache[cacheKey]!.$1;
       }
@@ -173,4 +171,3 @@ class AgroWeatherService {
     return null;
   }
 }
-

@@ -1,5 +1,8 @@
+import '../widgets/theme_selector_button.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../bloc/favorites/favorites_bloc.dart';
@@ -21,6 +24,7 @@ class FavoritesScreen extends StatelessWidget {
           appBar: AppBar(
             title: Text(AppStrings.myFavoritesTitle(lang)),
             actions: const [
+              ThemeSelectorButton(),
               LanguageSelectorButton(),
               SizedBox(width: 8),
               CountrySelectorButton(),
@@ -30,8 +34,10 @@ class FavoritesScreen extends StatelessWidget {
           body: BlocBuilder<FavoritesBloc, FavoritesState>(
             builder: (context, state) {
               if (state is FavoritesLoading) {
-                return const Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: context.colors.primary,
+                  ),
                 );
               }
 
@@ -42,7 +48,7 @@ class FavoritesScreen extends StatelessWidget {
                     child: Text(
                       state.message,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.error),
+                      style: TextStyle(color: context.colors.error),
                     ),
                   ),
                 );
@@ -56,7 +62,6 @@ class FavoritesScreen extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Animated heart icon in a circle
                           Container(
                             width: 88,
                             height: 88,
@@ -74,7 +79,8 @@ class FavoritesScreen extends StatelessWidget {
                           Text(
                             AppStrings.noFavoritesSaved(lang),
                             textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 18,
                                 ),
@@ -83,9 +89,9 @@ class FavoritesScreen extends StatelessWidget {
                           Text(
                             AppStrings.noFavoritesDescription(lang),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
-                              color: AppColors.textSecondary,
+                              color: context.colors.onSurfaceVariant,
                               height: 1.4,
                             ),
                           ),
@@ -97,7 +103,6 @@ class FavoritesScreen extends StatelessWidget {
 
                 return Column(
                   children: [
-                    // Count header
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                       child: Row(
@@ -109,24 +114,28 @@ class FavoritesScreen extends StatelessWidget {
                               color: Colors.red.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: Icon(Icons.favorite_rounded, size: 16, color: Colors.red.withValues(alpha: 0.7)),
+                            child: Icon(
+                              Icons.favorite_rounded,
+                              size: 16,
+                              color: Colors.red.withValues(alpha: 0.7),
+                            ),
                           ),
                           const SizedBox(width: 10),
                           Text(
                             lang == 'es'
                                 ? '${state.favorites.length} variedad${state.favorites.length == 1 ? '' : 'es'} guardada${state.favorites.length == 1 ? '' : 's'}'
                                 : '${state.favorites.length} saved variet${state.favorites.length == 1 ? 'y' : 'ies'}',
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
-                                  color: AppColors.textSecondary,
+                                  color: context.colors.onSurfaceVariant,
                                 ),
                           ),
                         ],
                       ),
                     ),
 
-                    // List
                     Expanded(
                       child: ListView.builder(
                         padding: const EdgeInsets.only(top: 4, bottom: 24),
@@ -138,17 +147,19 @@ class FavoritesScreen extends StatelessWidget {
                             onTap: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (_) => VarietyDetailScreen(initialVariety: variety),
+                                  builder: (_) => VarietyDetailScreen(
+                                    initialVariety: variety,
+                                  ),
                                 ),
                               );
                             },
                             onToggleFavorite: () {
                               context.read<FavoritesBloc>().add(
-                                    ToggleFavoriteStatusEvent(variety.id),
-                                  );
+                                ToggleFavoriteStatusEvent(variety.id),
+                              );
                               context.read<VarietyBloc>().add(
-                                    ToggleVarietyFavoriteEvent(variety.id),
-                                  );
+                                ToggleVarietyFavoriteEvent(variety.id),
+                              );
                             },
                           );
                         },

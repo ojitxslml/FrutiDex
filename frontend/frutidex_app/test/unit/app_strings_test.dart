@@ -49,8 +49,8 @@ void main() {
       expect(AppStrings.weekTag('es', 44, 48), 'Sem 44-48');
       expect(AppStrings.weekTag('en', 44, 48), 'Wk 44-48');
 
-      expect(AppStrings.calibratedForCountry('es', '🇨🇱', 'Chile'), contains('Mostrando variedades'));
-      expect(AppStrings.calibratedForCountry('en', '🇨🇱', 'Chile'), contains('Showing varieties'));
+      expect(AppStrings.calibratedForCountry('es', 'Chile'), contains('Mostrando variedades'));
+      expect(AppStrings.calibratedForCountry('en', 'Chile'), contains('Showing varieties'));
     });
 
     test('Case-insensitive language codes are handled gracefully', () {
@@ -61,4 +61,3 @@ void main() {
     });
   });
 }
-

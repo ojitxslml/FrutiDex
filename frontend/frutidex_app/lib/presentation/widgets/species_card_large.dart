@@ -1,318 +1,270 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../data/database/species_plates.dart';
 import '../../../domain/models/species_model.dart';
 import '../bloc/language/language_cubit.dart';
 import 'catalog_image.dart';
 
+// La ayuda empleada en el diseño se detalla en el README.
 class SpeciesCardLarge extends StatelessWidget {
   final SpeciesModel species;
+  final bool featured;
   final VoidCallback onTap;
 
   const SpeciesCardLarge({
     super.key,
     required this.species,
     required this.onTap,
+    this.featured = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final color = _getSpeciesColor(species.iconName);
-    final noPhoto = ColoredBox(
-      color: color,
-      child: Center(
-        child: Icon(
-          Icons.eco,
-          color: Colors.white.withValues(alpha: 0.3),
-          size: 48,
-        ),
-      ),
-    );
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Hero(
-        tag: 'species_${species.id}',
+    final lang = context.watch<LanguageCubit>().state;
+    final count = AppStrings.varietiesCount(lang, species.varietiesCount);
+    final tone = switch (species.iconName) {
+      'apple' ||
+      'strawberry' ||
+      'raspberry' ||
+      'pomegranate' => const Color(0xFFFFE4E0),
+      'grape' || 'plum' || 'blueberry' || 'fig' => const Color(0xFFE8E3FF),
+      'avocado' || 'pear' || 'kiwi' || 'olive' => const Color(0xFFDCF2CD),
+      _ => const Color(0xFFFFEBCB),
+    };
+    final label = [
+      species.commonName,
+      ?species.scientificName,
+      count,
+    ].join(', ');
+    return Semantics(
+      button: true,
+      label: label,
+      onTap: onTap,
+      child: ExcludeSemantics(
         child: Material(
-          color: Colors.transparent,
-          child: GestureDetector(
+          color: featured ? const Color(0xFF48203E) : context.colors.surface,
+          clipBehavior: Clip.antiAlias,
+          borderRadius: BorderRadius.circular(featured ? 28 : 21),
+          child: InkWell(
             onTap: onTap,
-            child: Container(
-              height: 180,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(22),
-                boxShadow: [
-                  BoxShadow(
-                    color: color.withValues(alpha: 0.25),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(22),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    // 1. Background image with shimmer placeholder
-                    CatalogImage(
-                      id: species.id,
-                      isSpecies: true,
-                      initialUrl: species.imageUrl,
-                      builder: (url) => url == null || url.isEmpty
-                          ? noPhoto
-                          : CachedNetworkImage(
-                              imageUrl: url,
-                              fit: BoxFit.cover,
-                              memCacheWidth: 600,
-                              memCacheHeight: 360,
-                              placeholder: (context, url) =>
-                                  _ShimmerPlaceholder(color: color),
-                              errorWidget: (context, url, error) => noPhoto,
+            child: featured
+                ? Row(
+                    children: [
+                      Expanded(
+                        flex: 11,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(22, 24, 3, 24),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                lang == 'en'
+                                    ? 'FEATURED SPECIES'
+                                    : 'ESPECIE DESTACADA',
+                                style: const TextStyle(
+                                  color: Color(0xFFF4CDCA),
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 1.5,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                species.commonName,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 37,
+                                  fontWeight: FontWeight.w900,
+                                  height: 1,
+                                  letterSpacing: -1.7,
+                                ),
+                              ),
+                              if (species.scientificName case final name?)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 5),
+                                  child: Text(
+                                    name,
+                                    style: const TextStyle(
+                                      color: Color(0xFFF5DCED),
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ),
+                              const SizedBox(height: 16),
+                              DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: AppColors.lime,
+                                  borderRadius: BorderRadius.circular(24),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 7,
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          count,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.w800,
+                                            color: AppColors.ink,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      const Icon(
+                                        Icons.arrow_forward_rounded,
+                                        size: 15,
+                                        color: AppColors.ink,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 10,
+                        child: AspectRatio(
+                          aspectRatio: .88,
+                          child: ClipRect(
+                            child: OverflowBox(
+                              maxWidth: double.infinity,
+                              child: FractionalTranslation(
+                                translation: const Offset(.07, 0),
+                                child: ClipOval(
+                                  child: SizedBox.square(
+                                    dimension: 170,
+                                    child: _Specimen(
+                                      species: species,
+                                      tint: const Color(0xFFFFD4DC),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
-                    ),
-
-                    // 2. Gradient overlay for text legibility
-                    Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: const [0.0, 0.4, 1.0],
-                          colors: [
-                            Colors.black.withValues(alpha: 0.1),
-                            Colors.transparent,
-                            Colors.black.withValues(alpha: 0.82),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: ColoredBox(
+                          color: tone,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Center(
+                                child: FractionallySizedBox(
+                                  heightFactor: .94,
+                                  child: AspectRatio(
+                                    aspectRatio: 1,
+                                    child: ClipOval(
+                                      child: _Specimen(
+                                        species: species,
+                                        tint: tone,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const Positioned(
+                                right: 9,
+                                top: 9,
+                                child: Icon(
+                                  Icons.north_east_rounded,
+                                  size: 15,
+                                  color: AppColors.ink,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(13, 10, 12, 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              species.commonName,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 18,
+                                height: 1.04,
+                                letterSpacing: -.65,
+                                fontWeight: FontWeight.w800,
+                                color: context.colors.onSurface,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              count,
+                              style: TextStyle(
+                                fontSize: 12,
+                                height: 1.15,
+                                color: context.colors.onSurfaceVariant,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                    ),
-
-                    // 3. Content
-                    Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          // Top row: variety count badge + arrow
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              _VarietyCountBadge(species: species),
-                              Container(
-                                width: 34,
-                                height: 34,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.2),
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.3),
-                                    width: 1.5,
-                                  ),
-                                ),
-                                child: const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
-                              ),
-                            ],
-                          ),
-
-                          // Bottom: titles
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                species.commonName.toUpperCase(),
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 0.5,
-                                  height: 1.1,
-                                ),
-                              ),
-                              if (species.scientificName != null) ...[
-                                const SizedBox(height: 3),
-                                Text(
-                                  species.scientificName!,
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.80),
-                                    fontSize: 13,
-                                    fontStyle: FontStyle.italic,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                              if (species.description != null) ...[
-                                const SizedBox(height: 6),
-                                Text(
-                                  species.description!,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.70),
-                                    fontSize: 12,
-                                    height: 1.3,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+                    ],
+                  ),
           ),
         ),
       ),
     );
   }
-
-  static Color _getSpeciesColor(String? iconName) {
-    switch (iconName) {
-      case 'cherry':
-        return AppColors.cherry;
-      case 'apple':
-        return AppColors.apple;
-      case 'grape':
-        return AppColors.grape;
-      case 'blueberry':
-        return AppColors.blueberry;
-      case 'avocado':
-        return AppColors.avocado;
-      case 'peach':
-        return AppColors.peach;
-      case 'pear':
-        return AppColors.pear;
-      case 'plum':
-        return AppColors.plum;
-      case 'apricot':
-        return AppColors.apricot;
-      case 'orange':
-        return AppColors.orange;
-      case 'lemon':
-        return AppColors.lemon;
-      case 'mandarin':
-        return AppColors.mandarin;
-      case 'mango':
-        return AppColors.mango;
-      case 'strawberry':
-        return AppColors.strawberry;
-      case 'banana':
-        return AppColors.banana;
-      case 'pineapple':
-        return AppColors.pineapple;
-      case 'fig':
-        return AppColors.fig;
-      case 'olive':
-        return AppColors.olive;
-      case 'almond':
-        return AppColors.almond;
-      case 'grapefruit':
-        return AppColors.grapefruit;
-      case 'kiwi':
-        return AppColors.kiwi;
-      case 'raspberry':
-        return AppColors.raspberry;
-      case 'pomegranate':
-        return AppColors.pomegranate;
-      case 'walnut':
-        return AppColors.walnut;
-      default:
-        return AppColors.primary;
-    }
-  }
 }
 
-class _VarietyCountBadge extends StatelessWidget {
+class _Specimen extends StatelessWidget {
   final SpeciesModel species;
-  const _VarietyCountBadge({required this.species});
-
+  final Color tint;
+  const _Specimen({required this.species, required this.tint});
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<LanguageCubit, String>(
-      builder: (context, lang) {
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.3),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.grid_view_rounded, color: Colors.white, size: 14),
-              const SizedBox(width: 6),
-              Text(
-                AppStrings.varietiesCount(lang, species.varietiesCount),
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                  letterSpacing: 0.2,
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// Shimmer placeholder for image loading
-class _ShimmerPlaceholder extends StatefulWidget {
-  final Color color;
-  const _ShimmerPlaceholder({required this.color});
-
-  @override
-  State<_ShimmerPlaceholder> createState() => _ShimmerPlaceholderState();
-}
-
-class _ShimmerPlaceholderState extends State<_ShimmerPlaceholder>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _animation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 1500),
-      vsync: this,
-    )..repeat(reverse: true);
-    _animation = Tween<double>(begin: 0.3, end: 0.7).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, child) {
-        return Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                widget.color.withValues(alpha: _animation.value),
-                widget.color.withValues(alpha: _animation.value * 0.5),
-                widget.color.withValues(alpha: _animation.value),
-              ],
-            ),
-          ),
+    final icon = species.iconName;
+    final asset = speciesPlateAsset(icon, species.scientificName);
+    final illustration = asset == null
+        ? Center(child: Icon(Icons.eco_outlined, color: context.colors.primary))
+        : Image.asset(
+            asset,
+            fit: BoxFit.cover,
+            color: tint,
+            colorBlendMode: BlendMode.modulate,
+            excludeFromSemantics: true,
+          );
+    return CatalogImage(
+      id: species.id,
+      isSpecies: true,
+      initialUrl: species.imageUrl,
+      builder: (url) {
+        if (url == null ||
+            url.isEmpty ||
+            (asset != null && speciesPlateUrls[icon] == url)) {
+          return illustration;
+        }
+        return CachedNetworkImage(
+          imageUrl: url,
+          fit: BoxFit.cover,
+          placeholder: (context, url) => illustration,
+          errorWidget: (context, url, error) => illustration,
         );
       },
     );

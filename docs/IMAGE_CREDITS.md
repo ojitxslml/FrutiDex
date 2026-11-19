@@ -2,91 +2,72 @@
 
 FrutiDex sirve estas fotografías desde Azure Blob Storage. Wikimedia Commons contiene el archivo de origen, la autoría y las condiciones completas de reutilización. El catálogo usa el archivo original o una miniatura de Wikimedia.
 
-## Fichas del catálogo
+## Láminas de especies
+
+Las 24 especies de la edición 3.2 tienen ilustraciones originales generadas para FrutiDex. La lámina representa la especie y permite reconocer su fruto. Los archivos WebP se incluyen en Flutter y se publican en el contenedor de especies de Azure. Las referencias históricas de fotografías se mantienen abajo para documentar ediciones anteriores.
+
+## Fotografías de variedades
 
 | Especie | Cultivar | Identificación | Foto |
 | --- | --- | --- | ---: |
-| Manzana | — | Especie | 1 |
 | Manzana | Royal Gala | Cultivar identificado en la fuente | 2 |
 | Manzana | Cripps Pink (Pink Lady) | Cultivar identificado en la fuente | 3 |
 | Manzana | Fuji | Cultivar identificado en la fuente | 4 |
 | Manzana | Granny Smith | Cultivar identificado en la fuente | 5 |
-| Uva de Mesa | — | Especie | 6 |
 | Uva de Mesa | Flame Seedless | Cultivar identificado en la fuente | 6 |
 | Uva de Mesa | Crimson Seedless | Cultivar identificado en la fuente | 7 |
 | Uva de Mesa | Sweet Globe | Imagen referencial | 8 |
 | Uva de Mesa | Thompson Seedless | Cultivar identificado en la fuente | 9 |
 | Uva de Mesa | Red Globe | Cultivar identificado en la fuente | 10 |
-| Arándano | — | Especie | 11 |
 | Arándano | Duke | Imagen referencial | 11 |
 | Arándano | Legacy | Imagen referencial | 11 |
 | Arándano | Biloxi | Imagen referencial | 11 |
 | Arándano | Ventura | Imagen referencial | 11 |
-| Palta / Aguacate | — | Especie | 12 |
 | Palta / Aguacate | Hass | Cultivar identificado en la fuente | 13 |
 | Palta / Aguacate | Fuerte | Cultivar identificado en la fuente | 14 |
-| Durazno / Melocotón | — | Especie | 16 |
 | Durazno / Melocotón | Rich Lady | Imagen referencial | 17 |
 | Durazno / Melocotón | Elegant Lady | Imagen referencial | 16 |
 | Durazno / Melocotón | O'Henry | Imagen referencial | 16 |
-| Pera | — | Especie | 18 |
 | Pera | Packham's Triumph | Cultivar identificado en la fuente | 19 |
 | Pera | Abate Fetel | Cultivar identificado en la fuente | 20 |
 | Pera | D'Anjou | Cultivar identificado en la fuente | 21 |
-| Ciruela | — | Especie | 22 |
 | Ciruela | Angeleno | Imagen referencial | 22 |
 | Ciruela | Black Amber | Cultivar identificado en la fuente | 22 |
 | Ciruela | D'Agen | Imagen referencial | 23 |
-| Damasco / Albaricoque | — | Especie | 24 |
 | Damasco / Albaricoque | Castlebrite | Imagen referencial | 24 |
 | Damasco / Albaricoque | Colorado | Imagen referencial | 24 |
-| Naranja | — | Especie | 25 |
 | Naranja | Valencia Late | Imagen referencial | 26 |
 | Naranja | Navel Late | Imagen referencial | 27 |
-| Limón | — | Especie | 28 |
 | Limón | Eureka | Imagen referencial | 29 |
 | Limón | Fino (Primofiori) | Imagen referencial | 28 |
-| Mandarina / Clementina | — | Especie | 30 |
 | Mandarina / Clementina | W. Murcott (Nadorcott) | Imagen referencial | 31 |
 | Mandarina / Clementina | Tango | Imagen referencial | 30 |
 | Mandarina / Clementina | Clemenules | Imagen referencial | 32 |
-| Mango | — | Especie | 33 |
 | Mango | Kent | Cultivar identificado en la fuente | 34 |
 | Mango | Tommy Atkins | Cultivar identificado en la fuente | 35 |
-| Frutilla / Fresa | — | Especie | 36 |
 | Frutilla / Fresa | San Andreas | Imagen referencial | 36 |
 | Frutilla / Fresa | Monterey | Imagen referencial | 37 |
-| Plátano / Banana | — | Especie | 38 |
 | Plátano / Banana | Cavendish | Cultivar identificado en la fuente | 39 |
 | Plátano / Banana | Williams | Imagen referencial | 38 |
-| Piña / Ananá | — | Especie | 40 |
 | Piña / Ananá | MD-2 (Golden Sweet) | Imagen referencial | 40 |
 | Piña / Ananá | Queen Victoria | Cultivar identificado en la fuente | 41 |
-| Higo | — | Especie | 42 |
 | Higo | Cuello de Dama (Black Mission) | Cultivar identificado en la fuente | 43 |
 | Higo | Brown Turkey | Imagen referencial | 44 |
-| Olivo / Aceituna | — | Especie | 45 |
 | Olivo / Aceituna | Arbequina | Cultivar identificado en la fuente | 45 |
 | Olivo / Aceituna | Picual | Cultivar identificado en la fuente | 46 |
-| Almendra | — | Especie | 47 |
 | Almendra | Nonpareil | Imagen referencial | 47 |
 | Almendra | Guara | Imagen referencial | 47 |
-| Pomelo / Toronja | — | Especie | 48 |
 | Pomelo / Toronja | Star Ruby | Imagen referencial | 49 |
 | Pomelo / Toronja | Rio Red | Imagen referencial | 48 |
-| Kiwi | — | Especie | 50 |
 | Kiwi | Hayward | Cultivar identificado en la fuente | 51 |
 | Kiwi | SunGold (Zespri G3) | Imagen referencial | 52 |
 | Kiwi | Dori | Imagen referencial | 53 |
-| Frambuesa | — | Especie | 54 |
 | Frambuesa | Heritage | Imagen referencial | 54 |
 | Frambuesa | Meeker | Imagen referencial | 54 |
 | Frambuesa | Adelita | Imagen referencial | 54 |
-| Granada | — | Especie | 55 |
 | Granada | Wonderful | Cultivar identificado en la fuente | 56 |
 | Granada | Acco | Imagen referencial | 55 |
 | Granada | Mollar de Elche | Cultivar identificado en la fuente | 57 |
-| Nuez de Nogal | — | Especie | 58 |
 | Nuez de Nogal | Chandler | Cultivar identificado en la fuente | 59 |
 | Nuez de Nogal | Serr | Imagen referencial | 60 |
 
@@ -153,3 +134,7 @@ FrutiDex sirve estas fotografías desde Azure Blob Storage. Wikimedia Commons co
 | 58 | [Juglans regia Echte Walnussfrucht 3.jpg](https://commons.wikimedia.org/wiki/File:Juglans_regia_Echte_Walnussfrucht_3.jpg) | Böhringer Friedrich | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
 | 59 | [Nuez chandler.jpg](https://commons.wikimedia.org/wiki/File:Nuez_chandler.jpg) | Cris1201 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | 60 | [Juglans regia 2009 G2.jpg](https://commons.wikimedia.org/wiki/File:Juglans_regia_2009_G2.jpg) | George Chernilevsky | Public domain |
+
+## Banderas de países
+
+Banderas de [flag-icons 7.3.2](https://github.com/lipis/flag-icons/tree/v7.3.2), distribuidas bajo la [licencia MIT](../frontend/frutidex_app/assets/flags/LICENSE.txt). Las versiones PNG se incluyen en la aplicación y se pueden consultar sin conexión.

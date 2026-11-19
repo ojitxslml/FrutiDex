@@ -8,7 +8,6 @@ public class Favorite
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-    // Propiedades de navegación
     public User User { get; set; } = null!;
     public Variety Variety { get; set; } = null!;
 }

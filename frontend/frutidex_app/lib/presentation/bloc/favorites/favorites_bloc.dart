@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/models/variety_model.dart';
 import '../../../domain/repositories/catalog_repository.dart';
 
-// ── Eventos ──
 abstract class FavoritesEvent extends Equatable {
   const FavoritesEvent();
   @override
@@ -25,7 +24,6 @@ class ToggleFavoriteStatusEvent extends FavoritesEvent {
   List<Object?> get props => [varietyId, lang];
 }
 
-// ── Estados ──
 abstract class FavoritesState extends Equatable {
   const FavoritesState();
   @override
@@ -52,7 +50,6 @@ class FavoritesError extends FavoritesState {
   List<Object?> get props => [message];
 }
 
-// ── BLoC ──
 class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
   final CatalogRepository repository;
 
@@ -78,4 +75,3 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
     });
   }
 }
-

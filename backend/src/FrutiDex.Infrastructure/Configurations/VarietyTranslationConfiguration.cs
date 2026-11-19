@@ -22,9 +22,7 @@ public class VarietyTranslationConfiguration : IEntityTypeConfiguration<VarietyT
         builder.Property(t => t.Description)
             .HasMaxLength(2000);
 
-        // Índice único compuesto: una variedad solo puede tener una traducción por idioma
         builder.HasIndex(t => new { t.VarietyId, t.LanguageCode })
             .IsUnique();
     }
 }
-

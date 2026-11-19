@@ -45,13 +45,11 @@ public class VarietyRepository : IVarietyRepository
 
     public async Task<IReadOnlyList<Variety>> GetByHarvestWeekAsync(int weekNumber, Hemisphere hemisphere, CancellationToken cancellationToken = default)
     {
+        var activeIds = _context.HarvestWindows.InWeek(weekNumber, hemisphere).Select(w => w.VarietyId);
         return await _context.Varieties
             .Include(v => v.Translations)
             .Include(v => v.HarvestWindows)
-            .Where(v => v.HarvestWindows.Any(hw => 
-                hw.Hemisphere == hemisphere && 
-                hw.StartWeek <= weekNumber && 
-                hw.EndWeek >= weekNumber))
+            .Where(v => activeIds.Contains(v.Id))
             .AsNoTracking()
             .ToListAsync(cancellationToken);
     }

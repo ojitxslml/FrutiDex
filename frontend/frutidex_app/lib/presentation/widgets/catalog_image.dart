@@ -37,6 +37,7 @@ class _CatalogImageState extends State<CatalogImage> {
     }
   }
 
+  // Actualiza la imagen al cambiar la ficha.
   void _watchPhoto() {
     final repository = context.read<CatalogRepository>();
     _photos = widget.isSpecies

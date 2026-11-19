@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/constants/country_data.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
@@ -13,6 +14,7 @@ import '../bloc/language/language_cubit.dart';
 import '../bloc/variety/variety_bloc.dart';
 import '../widgets/catalog_image.dart';
 import '../widgets/country_selector_sheet.dart';
+import '../widgets/country_flag.dart';
 import '../widgets/language_selector_button.dart';
 import '../widgets/metric_gauge.dart';
 
@@ -39,10 +41,8 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
     return BlocBuilder<LanguageCubit, String>(
       builder: (context, lang) {
         return FutureBuilder<VarietyModel?>(
-          future: RepositoryProvider.of<CatalogRepository>(context).getVarietyById(
-            widget.initialVariety.id,
-            lang: lang,
-          ),
+          future: RepositoryProvider.of<CatalogRepository>(context)
+              .getVarietyById(widget.initialVariety.id, lang: lang),
           builder: (context, snapshot) {
             final variety = snapshot.data ?? widget.initialVariety;
             final swatchColor = _parseHexColor(variety.hexColorSample);
@@ -50,7 +50,6 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
             return Scaffold(
               body: CustomScrollView(
                 slivers: [
-                  // 1. Expandable app bar with photo
                   SliverAppBar(
                     expandedHeight: 280,
                     pinned: true,
@@ -62,16 +61,24 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                       const SizedBox(width: 6),
                       const CountrySelectorButton(),
                       IconButton(
+                        tooltip: _isFavorite
+                            ? AppStrings.removeFromFavorites(lang)
+                            : AppStrings.addToFavorites(lang),
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.black45,
+                        ),
                         icon: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 200),
-                          transitionBuilder: (child, animation) => ScaleTransition(
-                            scale: animation,
-                            child: child,
-                          ),
+                          transitionBuilder: (child, animation) =>
+                              ScaleTransition(scale: animation, child: child),
                           child: Icon(
-                            _isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+                            _isFavorite
+                                ? Icons.favorite_rounded
+                                : Icons.favorite_outline_rounded,
                             key: ValueKey(_isFavorite),
-                            color: _isFavorite ? Colors.redAccent : Colors.white,
+                            color: _isFavorite
+                                ? Colors.redAccent
+                                : Colors.white,
                           ),
                         ),
                         onPressed: () => _handleToggleFavorite(variety, lang),
@@ -104,20 +111,23 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                                       fit: BoxFit.cover,
                                       memCacheWidth: 600,
                                       memCacheHeight: 400,
-                                      errorWidget: (context, url, error) => Container(color: swatchColor),
+                                      errorWidget: (context, url, error) =>
+                                          Container(color: swatchColor),
                                     )
                                   : DecoratedBox(
                                       decoration: BoxDecoration(
                                         gradient: LinearGradient(
                                           begin: Alignment.topLeft,
                                           end: Alignment.bottomRight,
-                                          colors: [swatchColor, swatchColor.withValues(alpha: 0.7)],
+                                          colors: [
+                                            swatchColor,
+                                            swatchColor.withValues(alpha: 0.7),
+                                          ],
                                         ),
                                       ),
                                     ),
                             ),
                           ),
-                          // Bottom gradient for title readability
                           Container(
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
@@ -137,14 +147,12 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                     ),
                   ),
 
-                  // 2. Technical content
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Species & Origin badges
                           Wrap(
                             spacing: 8,
                             runSpacing: 6,
@@ -152,18 +160,23 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                             children: [
                               if (variety.speciesCommonName != null)
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 5,
+                                  ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.primary.withValues(alpha: 0.08),
+                                    color: context.colors.primary.withValues(
+                                      alpha: 0.08,
+                                    ),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
                                     variety.speciesCommonName!.toUpperCase(),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 0.5,
-                                      color: AppColors.primaryDark,
+                                      color: context.colors.primary,
                                     ),
                                   ),
                                 ),
@@ -171,15 +184,20 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(Icons.location_on_rounded, size: 16, color: AppColors.accent),
+                                    Icon(
+                                      Icons.location_on_rounded,
+                                      size: 16,
+                                      color: context.colors.secondary,
+                                    ),
                                     const SizedBox(width: 4),
                                     Flexible(
                                       child: Text(
                                         variety.breederOrigin!,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w600,
-                                          color: AppColors.textSecondary,
+                                          color:
+                                              context.colors.onSurfaceVariant,
                                         ),
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -190,30 +208,37 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                           ),
                           const SizedBox(height: 16),
 
-                          // Skin color card
-                          _SkinColorCard(variety: variety, swatchColor: swatchColor, lang: lang),
+                          _SkinColorCard(
+                            variety: variety,
+                            swatchColor: swatchColor,
+                            lang: lang,
+                          ),
                           const SizedBox(height: 20),
 
-                          // Agronomic Parameters section
                           _SectionTitle(
                             icon: Icons.science_rounded,
                             title: AppStrings.agronomicParameters(lang),
                           ),
                           const SizedBox(height: 12),
 
-                          // Metric gauges
                           Row(
                             children: [
                               Expanded(
                                 child: MetricGauge(
                                   title: AppStrings.solubleSolids(lang),
-                                  valueText: variety.brixMin != null && variety.brixMax != null
+                                  valueText:
+                                      variety.brixMin != null &&
+                                          variety.brixMax != null
                                       ? '${variety.brixMin!.toStringAsFixed(0)} - ${variety.brixMax!.toStringAsFixed(0)}°'
                                       : 'N/A',
-                                  progress: variety.brixMax != null ? (variety.brixMax! / 25.0) : 0.5,
+                                  progress: variety.brixMax != null
+                                      ? (variety.brixMax! / 25.0)
+                                      : 0.5,
                                   icon: Icons.water_drop_rounded,
-                                  color: AppColors.accent,
-                                  subtitle: AppStrings.commercialBrixScale(lang),
+                                  color: context.colors.secondary,
+                                  subtitle: AppStrings.commercialBrixScale(
+                                    lang,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 10),
@@ -223,7 +248,7 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                                   valueText: variety.caliberStandard ?? 'N/A',
                                   progress: 0.8,
                                   icon: Icons.straighten_rounded,
-                                  color: AppColors.primary,
+                                  color: context.colors.primary,
                                   subtitle: AppStrings.equatorialDiameter(lang),
                                 ),
                               ),
@@ -234,16 +259,20 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                           if (variety.acidityLevel != null)
                             MetricGauge(
                               title: AppStrings.titratableAcidity(lang),
-                              valueText: '${variety.acidityLevel!.toStringAsFixed(1)} g/L',
-                              progress: (variety.acidityLevel! / 16.0).clamp(0.0, 1.0),
+                              valueText:
+                                  '${variety.acidityLevel!.toStringAsFixed(1)} g/L',
+                              progress: (variety.acidityLevel! / 16.0).clamp(
+                                0.0,
+                                1.0,
+                              ),
                               icon: Icons.science_rounded,
                               color: Colors.deepOrange,
                               subtitle: AppStrings.sugarAcidBalance(lang),
                             ),
                           const SizedBox(height: 24),
 
-                          // Description
-                          if (variety.description != null && variety.description!.isNotEmpty) ...[
+                          if (variety.description != null &&
+                              variety.description!.isNotEmpty) ...[
                             _SectionTitle(
                               icon: Icons.description_rounded,
                               title: AppStrings.descriptionAndAgronomy(lang),
@@ -253,23 +282,25 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                               width: double.infinity,
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: context.colors.surface,
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+                                border: Border.all(
+                                  color: context.colors.outlineVariant
+                                      .withValues(alpha: 0.5),
+                                ),
                               ),
                               child: Text(
                                 variety.description!,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14,
                                   height: 1.6,
-                                  color: AppColors.textPrimary,
+                                  color: context.colors.onSurface,
                                 ),
                               ),
                             ),
                             const SizedBox(height: 24),
                           ],
 
-                          // Harvest windows by country
                           _HarvestSection(variety: variety, lang: lang),
                           const SizedBox(height: 40),
                         ],
@@ -277,22 +308,6 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                     ),
                   ),
                 ],
-              ),
-              floatingActionButton: FloatingActionButton.extended(
-                backgroundColor: _isFavorite ? Colors.red : AppColors.primary,
-                elevation: 3,
-                icon: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: Icon(
-                    _isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
-                    key: ValueKey(_isFavorite),
-                  ),
-                ),
-                label: Text(
-                  _isFavorite ? AppStrings.inFavorites(lang) : AppStrings.addToFavoritesAction(lang),
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                onPressed: () => _handleToggleFavorite(variety, lang),
               ),
             );
           },
@@ -316,7 +331,9 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
         content: Row(
           children: [
             Icon(
-              _isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+              _isFavorite
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_outline_rounded,
               color: Colors.white,
               size: 18,
             ),
@@ -345,12 +362,12 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
   }
 }
 
-/// Section title widget with icon
 class _SectionTitle extends StatelessWidget {
   final IconData icon;
   final String title;
+  final Widget? leading;
 
-  const _SectionTitle({required this.icon, required this.title});
+  const _SectionTitle({required this.icon, required this.title, this.leading});
 
   @override
   Widget build(BuildContext context) {
@@ -360,18 +377,21 @@ class _SectionTitle extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.1),
+            color: context.colors.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, size: 18, color: AppColors.primary),
+          alignment: Alignment.center,
+          child: leading ?? Icon(icon, size: 18, color: context.colors.primary),
         ),
         const SizedBox(width: 10),
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
+        Expanded(
+          child: Text(
+            title,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: context.colors.onSurface,
+            ),
           ),
         ),
       ],
@@ -379,7 +399,6 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-/// Skin color info card
 class _SkinColorCard extends StatelessWidget {
   final VarietyModel variety;
   final Color swatchColor;
@@ -396,9 +415,11 @@ class _SkinColorCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+        border: Border.all(
+          color: context.colors.outlineVariant.withValues(alpha: 0.5),
+        ),
       ),
       child: Row(
         children: [
@@ -425,19 +446,20 @@ class _SkinColorCard extends StatelessWidget {
               children: [
                 Text(
                   AppStrings.skinColoration(lang),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textSecondary,
+                    color: context.colors.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  variety.skinColorDescription ?? AppStrings.typicalOfVariety(lang),
-                  style: const TextStyle(
+                  variety.skinColorDescription ??
+                      AppStrings.typicalOfVariety(lang),
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.colors.onSurface,
                   ),
                 ),
               ],
@@ -447,12 +469,15 @@ class _SkinColorCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.surfaceVariant,
+                color: context.colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
                 variety.hexColorSample!,
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
         ],
@@ -461,7 +486,6 @@ class _SkinColorCard extends StatelessWidget {
   }
 }
 
-/// Harvest windows section
 class _HarvestSection extends StatelessWidget {
   final VarietyModel variety;
   final String lang;
@@ -473,13 +497,15 @@ class _HarvestSection extends StatelessWidget {
     return BlocBuilder<CountryCubit, CountryInfo>(
       builder: (context, currentCountry) {
         final countryWindows = variety.harvestWindows.where((hw) {
-          return hw.country.toLowerCase() == currentCountry.nameEs.toLowerCase() ||
+          return hw.country.toLowerCase() ==
+                  currentCountry.nameEs.toLowerCase() ||
               hw.country.toLowerCase() == currentCountry.nameEn.toLowerCase() ||
               hw.country.toLowerCase() == currentCountry.code.toLowerCase();
         }).toList();
 
         final otherWindows = variety.harvestWindows.where((hw) {
-          return hw.country.toLowerCase() != currentCountry.nameEs.toLowerCase() &&
+          return hw.country.toLowerCase() !=
+                  currentCountry.nameEs.toLowerCase() &&
               hw.country.toLowerCase() != currentCountry.nameEn.toLowerCase() &&
               hw.country.toLowerCase() != currentCountry.code.toLowerCase();
         }).toList();
@@ -489,17 +515,22 @@ class _HarvestSection extends StatelessWidget {
           children: [
             _SectionTitle(
               icon: Icons.calendar_month_rounded,
-              title: AppStrings.harvestIn(lang, currentCountry.flag, currentCountry.getName(lang)),
+              leading: CountryFlag(currentCountry.code, width: 23),
+              title: AppStrings.harvestIn(lang, currentCountry.getName(lang)),
             ),
             const SizedBox(height: 12),
 
             if (countryWindows.isNotEmpty)
-              ...countryWindows.map((hw) => _HarvestWindowCard(hw: hw, lang: lang, isPrimary: true))
+              ...countryWindows.map(
+                (hw) => _HarvestWindowCard(hw: hw, lang: lang, isPrimary: true),
+              )
             else
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceVariant.withValues(alpha: 0.5),
+                  color: context.colors.surfaceContainerHighest.withValues(
+                    alpha: 0.5,
+                  ),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Row(
@@ -508,16 +539,28 @@ class _HarvestSection extends StatelessWidget {
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: AppColors.textSecondary.withValues(alpha: 0.08),
+                        color: context.colors.onSurfaceVariant.withValues(
+                          alpha: 0.08,
+                        ),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.info_outline_rounded, color: AppColors.textSecondary, size: 20),
+                      child: Icon(
+                        Icons.info_outline_rounded,
+                        color: context.colors.onSurfaceVariant,
+                        size: 20,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        AppStrings.noHarvestRecordForCountry(lang, currentCountry.getName(lang)),
-                        style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                        AppStrings.noHarvestRecordForCountry(
+                          lang,
+                          currentCountry.getName(lang),
+                        ),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: context.colors.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],
@@ -528,14 +571,17 @@ class _HarvestSection extends StatelessWidget {
               const SizedBox(height: 20),
               Text(
                 AppStrings.productionOtherCountries(lang),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textSecondary,
+                  color: context.colors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 8),
-              ...otherWindows.map((hw) => _HarvestWindowCard(hw: hw, lang: lang, isPrimary: false)),
+              ...otherWindows.map(
+                (hw) =>
+                    _HarvestWindowCard(hw: hw, lang: lang, isPrimary: false),
+              ),
             ],
           ],
         );
@@ -544,7 +590,6 @@ class _HarvestSection extends StatelessWidget {
   }
 }
 
-/// Individual harvest window card
 class _HarvestWindowCard extends StatelessWidget {
   final dynamic hw;
   final String lang;
@@ -563,12 +608,15 @@ class _HarvestWindowCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.primary.withValues(alpha: 0.3), width: 1.5),
+          border: Border.all(
+            color: context.colors.primary.withValues(alpha: 0.3),
+            width: 1.5,
+          ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.06),
+              color: context.colors.primary.withValues(alpha: 0.06),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -583,34 +631,41 @@ class _HarvestWindowCard extends StatelessWidget {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.1),
+                    color: context.colors.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.date_range_rounded, color: AppColors.primary, size: 18),
+                  child: Icon(
+                    Icons.date_range_rounded,
+                    color: context.colors.primary,
+                    size: 18,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     hw.getFormattedMonths(lang),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                      color: context.colors.primary,
                     ),
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.1),
+                    color: context.colors.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     AppStrings.weekTag(lang, hw.startWeek, hw.endWeek),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.primary,
+                      color: context.colors.primary,
                     ),
                   ),
                 ),
@@ -620,16 +675,20 @@ class _HarvestWindowCard extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const SizedBox(width: 42), // Align with text above
-                  const Icon(Icons.location_on_rounded, size: 14, color: AppColors.accent),
+                  const SizedBox(width: 42),
+                  Icon(
+                    Icons.location_on_rounded,
+                    size: 14,
+                    color: context.colors.secondary,
+                  ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
                       AppStrings.regionsLabel(lang, hw.regionName!),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.textSecondary,
+                        color: context.colors.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -640,18 +699,19 @@ class _HarvestWindowCard extends StatelessWidget {
         ),
       );
     } else {
-      // Secondary harvest cards for other countries
       return Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+          border: Border.all(
+            color: context.colors.outlineVariant.withValues(alpha: 0.5),
+          ),
         ),
         child: Row(
           children: [
-            Text(hw.countryFlag, style: const TextStyle(fontSize: 20)),
+            CountryFlag(hw.countryCode),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -659,12 +719,18 @@ class _HarvestWindowCard extends StatelessWidget {
                 children: [
                   Text(
                     '${hw.country}: ${hw.getFormattedMonths(lang)}',
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   if (hw.regionName != null)
                     Text(
                       hw.regionName!,
-                      style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: context.colors.onSurfaceVariant,
+                      ),
                     ),
                 ],
               ),
@@ -672,12 +738,16 @@ class _HarvestWindowCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
               decoration: BoxDecoration(
-                color: AppColors.textSecondary.withValues(alpha: 0.08),
+                color: context.colors.onSurfaceVariant.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
                 AppStrings.weekTag(lang, hw.startWeek, hw.endWeek),
-                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.onSurfaceVariant,
+                ),
               ),
             ),
           ],

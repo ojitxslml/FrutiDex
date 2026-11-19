@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/models/variety_model.dart';
 import '../../../domain/repositories/catalog_repository.dart';
 
-// ── Eventos ──
 abstract class VarietyEvent extends Equatable {
   const VarietyEvent();
   @override
@@ -33,7 +32,6 @@ class ToggleVarietyFavoriteEvent extends VarietyEvent {
   List<Object?> get props => [varietyId];
 }
 
-// ── Estados ──
 abstract class VarietyState extends Equatable {
   const VarietyState();
   @override
@@ -68,7 +66,6 @@ class VarietyError extends VarietyState {
   List<Object?> get props => [message];
 }
 
-// ── BLoC ──
 class VarietyBloc extends Bloc<VarietyEvent, VarietyState> {
   final CatalogRepository repository;
 
@@ -116,4 +113,3 @@ class VarietyBloc extends Bloc<VarietyEvent, VarietyState> {
     });
   }
 }
-

@@ -3,7 +3,7 @@ export interface HarvestWindow {
   varietyId?: number;
   country: string;
   countryCode?: string;
-  hemisphere: number; // 1 = South, 2 = North
+  hemisphere: number;
   startWeek: number;
   endWeek: number;
   peakWeek?: number;
@@ -16,7 +16,7 @@ export interface Species {
   scientificName?: string;
   iconName?: string;
   commonName: string;
-  name?: string; // convenient alias for commonName
+  name?: string;
   nameEn?: string;
   season?: string;
   description?: string;
@@ -37,14 +37,14 @@ export interface Variety {
   skinColorDescription?: string;
   brixMin?: number;
   brixMax?: number;
-  brixDegrees?: number; // convenient average / primary Brix value
+  brixDegrees?: number;
   acidityLevel?: number;
   caliberStandard?: string;
-  caliber?: string; // convenient alias
+  caliber?: string;
   hexColorSample?: string;
-  colorHex?: string; // convenient alias
+  colorHex?: string;
   imageUrl?: string;
-  photoUrl?: string; // convenient alias
+  photoUrl?: string;
   harvestWindows: HarvestWindow[];
   translations?: Record<string, { description?: string; skinColorDescription?: string }>;
 }

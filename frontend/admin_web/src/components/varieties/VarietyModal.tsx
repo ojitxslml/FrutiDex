@@ -12,17 +12,17 @@ interface VarietyModalProps {
 }
 
 const COMMON_COUNTRIES = [
-  { name: 'Chile', hemisphere: 1, flag: '🇨🇱' },
-  { name: 'Perú', hemisphere: 1, flag: '🇵🇪' },
-  { name: 'España', hemisphere: 2, flag: '🇪🇸' },
-  { name: 'Estados Unidos', hemisphere: 2, flag: '🇺🇸' },
-  { name: 'Argentina', hemisphere: 1, flag: '🇦🇷' },
-  { name: 'México', hemisphere: 2, flag: '🇲🇽' },
-  { name: 'Italia', hemisphere: 2, flag: '🇮🇹' },
-  { name: 'Turquía', hemisphere: 2, flag: '🇹🇷' },
-  { name: 'Sudáfrica', hemisphere: 1, flag: '🇿🇦' },
-  { name: 'Australia', hemisphere: 1, flag: '🇦🇺' },
-  { name: 'Nueva Zelanda', hemisphere: 1, flag: '🇳🇿' },
+  { name: 'Chile', hemisphere: 1, code: 'CL' },
+  { name: 'Perú', hemisphere: 1, code: 'PE' },
+  { name: 'España', hemisphere: 2, code: 'ES' },
+  { name: 'Estados Unidos', hemisphere: 2, code: 'US' },
+  { name: 'Argentina', hemisphere: 1, code: 'AR' },
+  { name: 'México', hemisphere: 2, code: 'MX' },
+  { name: 'Italia', hemisphere: 2, code: 'IT' },
+  { name: 'Turquía', hemisphere: 2, code: 'TR' },
+  { name: 'Sudáfrica', hemisphere: 1, code: 'ZA' },
+  { name: 'Australia', hemisphere: 1, code: 'AU' },
+  { name: 'Nueva Zelanda', hemisphere: 1, code: 'NZ' },
 ];
 
 export const VarietyModal: React.FC<VarietyModalProps> = ({
@@ -168,7 +168,6 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
             </div>
           )}
 
-          {/* Especie y Nombre */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Especie Frutal *</label>
@@ -197,7 +196,6 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
             </div>
           </div>
 
-          {/* Obtentor y Calibre */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Programa Obtentor / Licencia</label>
@@ -221,7 +219,6 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
             </div>
           </div>
 
-          {/* Parámetros Agronómicos (Brix y Acidez) */}
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
             <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">Parámetros Agronómicos de Calidad</h4>
             <div className="grid grid-cols-3 gap-3">
@@ -258,7 +255,6 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
             </div>
           </div>
 
-          {/* Color y Foto */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Muestra de Color (Hex)</label>
@@ -292,7 +288,6 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
           <ImagePicker source={image.source} onChange={image.setSource}
             currentUrl={variety?.imageUrl || variety?.photoUrl} disabled={isSubmitting} />
 
-          {/* Descripciones Bilingües */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Descripción y Manejo (Español)</label>
@@ -316,7 +311,6 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
             </div>
           </div>
 
-          {/* Ventanas de Cosecha Multinacionales */}
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
             <div className="flex items-center justify-between">
               <div>
@@ -346,7 +340,7 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
                   >
                     {COMMON_COUNTRIES.map((c) => (
                       <option key={c.name} value={c.name}>
-                        {c.flag} {c.name}
+                        {c.code} {c.name}
                       </option>
                     ))}
                   </select>
@@ -415,4 +409,3 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
     </div>
   );
 };
-

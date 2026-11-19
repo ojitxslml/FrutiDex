@@ -23,9 +23,7 @@ public class SpeciesTranslationConfiguration : IEntityTypeConfiguration<SpeciesT
         builder.Property(t => t.Description)
             .HasMaxLength(1000);
 
-        // Índice único compuesto: una especie solo puede tener una traducción por idioma
         builder.HasIndex(t => new { t.SpeciesId, t.LanguageCode })
             .IsUnique();
     }
 }
-

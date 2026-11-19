@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/species_model.dart';
 
@@ -36,7 +37,9 @@ class SpeciesChipBar extends StatelessWidget {
             showCheckmark: false,
             avatar: CircleAvatar(
               radius: 12,
-              backgroundColor: isSelected ? Colors.white : color.withValues(alpha: 0.18),
+              backgroundColor: isSelected
+                  ? Colors.white
+                  : color.withValues(alpha: 0.18),
               child: Icon(
                 _getSpeciesIcon(item.iconName),
                 size: 14,
@@ -47,17 +50,21 @@ class SpeciesChipBar extends StatelessWidget {
               '${item.commonName} (${item.varietiesCount})',
               style: TextStyle(
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                color: isSelected ? Colors.white : AppColors.textPrimary,
+                color: isSelected ? Colors.white : context.colors.onSurface,
                 fontSize: 12.5,
               ),
             ),
             selectedColor: color,
-            backgroundColor: AppColors.surface,
+            backgroundColor: context.colors.surface,
             side: BorderSide(
-              color: isSelected ? color : AppColors.divider.withValues(alpha: 0.6),
+              color: isSelected
+                  ? color
+                  : context.colors.outlineVariant.withValues(alpha: 0.6),
               width: 1,
             ),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             onSelected: (_) {
               HapticFeedback.selectionClick();

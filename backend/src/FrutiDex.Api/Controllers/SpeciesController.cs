@@ -17,10 +17,6 @@ public class SpeciesController : ControllerBase
         _speciesService = speciesService;
     }
 
-    /// <summary>
-    /// Obtiene el catálogo completo de especies frutales.
-    /// </summary>
-    /// <param name="lang">Código de idioma (es, en, pt). Por defecto: es</param>
     [HttpGet]
     [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<SpeciesResponseDto>>> GetAll(
@@ -31,9 +27,6 @@ public class SpeciesController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Obtiene el detalle de una especie por su identificador.
-    /// </summary>
     [HttpGet("{id:int}")]
     [AllowAnonymous]
     public async Task<ActionResult<SpeciesResponseDto>> GetById(
@@ -48,9 +41,6 @@ public class SpeciesController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Crea una nueva especie con sus traducciones (Requiere rol Admin).
-    /// </summary>
     [HttpPost]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<SpeciesResponseDto>> Create(
@@ -61,9 +51,6 @@ public class SpeciesController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
-    /// <summary>
-    /// Actualiza los datos o traducciones de una especie (Requiere rol Admin).
-    /// </summary>
     [HttpPut("{id:int}")]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<SpeciesResponseDto>> Update(
@@ -87,9 +74,6 @@ public class SpeciesController : ControllerBase
         return updated ? NoContent() : NotFound();
     }
 
-    /// <summary>
-    /// Elimina una especie del catálogo (Requiere rol Admin).
-    /// </summary>
     [HttpDelete("{id:int}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
@@ -101,4 +85,3 @@ public class SpeciesController : ControllerBase
         return NoContent();
     }
 }
-

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
 import 'data/database/app_database.dart';
@@ -15,20 +17,25 @@ import 'presentation/bloc/language/language_cubit.dart';
 import 'presentation/bloc/species/species_bloc.dart';
 import 'presentation/bloc/variety/variety_bloc.dart';
 import 'presentation/screens/home_screen.dart';
+import 'presentation/bloc/theme/theme_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 1. Inicializar Base de Datos Drift (SQLite local offline-first)
   final database = AppDatabase();
 
-  // 2. Precargar datos semilla si la BD local está vacía
   final seeder = DataSeeder(database);
   await seeder.seedIfEmpty();
 
   final catalogRepository = CatalogRepositoryImpl(database);
 
-  runApp(FrutiDexApp(catalogRepository: catalogRepository));
+  final preferences = await SharedPreferences.getInstance();
+  runApp(
+    BlocProvider(
+      create: (_) => ThemeCubit(preferences),
+      child: FrutiDexApp(catalogRepository: catalogRepository),
+    ),
+  );
 }
 
 class FrutiDexApp extends StatefulWidget {
@@ -84,12 +91,8 @@ class _FrutiDexAppState extends State<FrutiDexApp> with WidgetsBindingObserver {
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<LanguageCubit>(
-            create: (_) => LanguageCubit(),
-          ),
-          BlocProvider<CountryCubit>(
-            create: (_) => CountryCubit(),
-          ),
+          BlocProvider<LanguageCubit>(create: (_) => LanguageCubit()),
+          BlocProvider<CountryCubit>(create: (_) => CountryCubit()),
           BlocProvider<SpeciesBloc>(
             create: (_) => SpeciesBloc(catalogRepository)
               ..add(const LoadSpeciesEvent(lang: AppConstants.defaultLanguage)),
@@ -99,16 +102,24 @@ class _FrutiDexAppState extends State<FrutiDexApp> with WidgetsBindingObserver {
           ),
           BlocProvider<HarvestCalendarBloc>(
             create: (_) => HarvestCalendarBloc(catalogRepository)
-              ..add(const LoadHarvestCalendarEvent(lang: AppConstants.defaultLanguage)),
+              ..add(
+                const LoadHarvestCalendarEvent(
+                  lang: AppConstants.defaultLanguage,
+                ),
+              ),
           ),
           BlocProvider<FavoritesBloc>(
             create: (_) => FavoritesBloc(catalogRepository)
-              ..add(const LoadFavoritesEvent(lang: AppConstants.defaultLanguage)),
+              ..add(
+                const LoadFavoritesEvent(lang: AppConstants.defaultLanguage),
+              ),
           ),
         ],
         child: MaterialApp(
           title: AppConstants.appName,
           theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          themeMode: context.watch<ThemeCubit>().state,
           debugShowCheckedModeBanner: false,
           home: const HomeScreen(),
         ),

@@ -18,9 +18,6 @@ public class VarietiesController : ControllerBase
         _varietyService = varietyService;
     }
 
-    /// <summary>
-    /// Obtiene todas las variedades comerciales registradas en el catálogo.
-    /// </summary>
     [HttpGet]
     [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<VarietyResponseDto>>> GetAll(
@@ -31,9 +28,6 @@ public class VarietiesController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Obtiene la ficha técnica completa de una variedad específica por su ID.
-    /// </summary>
     [HttpGet("{id:int}")]
     [AllowAnonymous]
     public async Task<ActionResult<VarietyResponseDto>> GetById(
@@ -48,9 +42,6 @@ public class VarietiesController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Obtiene todas las variedades asociadas a una especie frutal (ej. todas las cerezas).
-    /// </summary>
     [HttpGet("by-species/{speciesId:int}")]
     [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<VarietyResponseDto>>> GetBySpecies(
@@ -62,12 +53,6 @@ public class VarietiesController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Filtra qué variedades comerciales están en su semana óptima de cosecha.
-    /// </summary>
-    /// <param name="week">Número de semana del año (1 a 52)</param>
-    /// <param name="hemisphere">Hemisferio (South = 1, North = 2). Por defecto: South</param>
-    /// <param name="lang">Idioma para las descripciones</param>
     [HttpGet("harvest-calendar")]
     [AllowAnonymous]
     public async Task<ActionResult<IReadOnlyList<VarietyResponseDto>>> GetByHarvestCalendar(
@@ -83,9 +68,6 @@ public class VarietiesController : ControllerBase
         return Ok(result);
     }
 
-    /// <summary>
-    /// Registra una nueva variedad comercial con sus parámetros agronómicos y ventanas de cosecha (Requiere rol Admin).
-    /// </summary>
     [HttpPost]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<VarietyResponseDto>> Create(
@@ -103,9 +85,6 @@ public class VarietiesController : ControllerBase
         }
     }
 
-    /// <summary>
-    /// Actualiza la ficha técnica o ventanas de cosecha de una variedad (Requiere rol Admin).
-    /// </summary>
     [HttpPut("{id:int}")]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<VarietyResponseDto>> Update(
@@ -129,9 +108,6 @@ public class VarietiesController : ControllerBase
         return updated ? NoContent() : NotFound();
     }
 
-    /// <summary>
-    /// Elimina una variedad del catálogo (Requiere rol Admin).
-    /// </summary>
     [HttpDelete("{id:int}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
@@ -143,4 +119,3 @@ public class VarietiesController : ControllerBase
         return NoContent();
     }
 }
-

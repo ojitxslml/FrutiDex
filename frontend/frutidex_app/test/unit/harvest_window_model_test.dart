@@ -46,19 +46,19 @@ void main() {
 
     test('Country flags resolution for key agricultural nations', () {
       const cl = HarvestWindowModel(id: 1, varietyId: 1, startWeek: 1, endWeek: 4, hemisphere: 1, country: 'Chile');
-      expect(cl.countryFlag, '🇨🇱');
+      expect(cl.countryCode, 'CL');
 
       const es = HarvestWindowModel(id: 2, varietyId: 1, startWeek: 1, endWeek: 4, hemisphere: 2, country: 'España');
-      expect(es.countryFlag, '🇪🇸');
+      expect(es.countryCode, 'ES');
 
       const pe = HarvestWindowModel(id: 3, varietyId: 1, startWeek: 1, endWeek: 4, hemisphere: 1, country: 'Perú');
-      expect(pe.countryFlag, '🇵🇪');
+      expect(pe.countryCode, 'PE');
 
       const ar = HarvestWindowModel(id: 4, varietyId: 1, startWeek: 1, endWeek: 4, hemisphere: 1, country: 'Argentina');
-      expect(ar.countryFlag, '🇦🇷');
+      expect(ar.countryCode, 'AR');
 
       const us = HarvestWindowModel(id: 5, varietyId: 1, startWeek: 1, endWeek: 4, hemisphere: 2, country: 'Estados Unidos');
-      expect(us.countryFlag, '🇺🇸');
+      expect(us.countryCode, 'US');
     });
 
     test('Hemisphere naming resolution', () {
@@ -79,4 +79,3 @@ void main() {
     });
   });
 }
-

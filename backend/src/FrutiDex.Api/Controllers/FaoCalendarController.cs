@@ -15,9 +15,6 @@ public class FaoCalendarController : ControllerBase
         _faoService = faoService;
     }
 
-    /// <summary>
-    /// Obtiene la lista de países soportados por el calendario de cultivos de la FAO (ONU).
-    /// </summary>
     [HttpGet("countries")]
     [ProducesResponseType(typeof(List<FaoCountryDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCountries(CancellationToken cancellationToken)
@@ -26,9 +23,6 @@ public class FaoCalendarController : ControllerBase
         return Ok(countries);
     }
 
-    /// <summary>
-    /// Obtiene el calendario de siembra y cosecha de cultivos oficiales de la FAO para un país (código ISO, ej. CL, PE, ES).
-    /// </summary>
     [HttpGet("calendar/{countryCode}")]
     [ProducesResponseType(typeof(List<FaoCropCalendarItemDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCropCalendar(string countryCode, CancellationToken cancellationToken)
@@ -37,9 +31,6 @@ public class FaoCalendarController : ControllerBase
         return Ok(calendar);
     }
 
-    /// <summary>
-    /// Obtiene ventanas de cosecha normalizadas y formateadas en español a partir de los datos oficiales de la FAO.
-    /// </summary>
     [HttpGet("harvest-windows/{countryCode}")]
     [ProducesResponseType(typeof(List<NormalizedHarvestWindowDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetNormalizedHarvestWindows(string countryCode, CancellationToken cancellationToken)
@@ -48,4 +39,3 @@ public class FaoCalendarController : ControllerBase
         return Ok(windows);
     }
 }
-

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/localization/app_strings.dart';
-import '../../../core/theme/app_theme.dart';
 import '../bloc/language/language_cubit.dart';
 import 'catalog_screen.dart';
 import 'favorites_screen.dart';
@@ -15,10 +15,9 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
   late final PageController _pageController;
-  late final AnimationController _fabAnimationController;
 
   final List<Widget> _screens = const [
     CatalogScreen(),
@@ -30,16 +29,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     _pageController = PageController();
-    _fabAnimationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    );
   }
 
   @override
   void dispose() {
     _pageController.dispose();
-    _fabAnimationController.dispose();
     super.dispose();
   }
 
@@ -66,37 +60,40 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             physics: const NeverScrollableScrollPhysics(),
             children: _screens,
           ),
-          bottomNavigationBar: Container(
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 12,
-                  offset: const Offset(0, -2),
+          bottomNavigationBar: SafeArea(
+            top: false,
+            minimum: const EdgeInsets.fromLTRB(14, 4, 14, 7),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(25),
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                removeBottom: true,
+                child: NavigationBar(
+                  selectedIndex: _currentIndex,
+                  onDestinationSelected: _onDestinationSelected,
+                  destinations: [
+                    NavigationDestination(
+                      icon: const Icon(Icons.grid_view_outlined, size: 24),
+                      selectedIcon: const Icon(
+                        Icons.grid_view_rounded,
+                        size: 24,
+                      ),
+                      label: AppStrings.catalog(lang),
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.calendar_month_outlined, size: 24),
+                      selectedIcon: const Icon(Icons.calendar_month, size: 24),
+                      label: AppStrings.harvest(lang),
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.favorite_outline, size: 24),
+                      selectedIcon: const Icon(Icons.favorite, size: 24),
+                      label: AppStrings.favorites(lang),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            child: NavigationBar(
-              selectedIndex: _currentIndex,
-              onDestinationSelected: _onDestinationSelected,
-              destinations: [
-                NavigationDestination(
-                  icon: const Icon(Icons.eco_outlined, size: 24),
-                  selectedIcon: const Icon(Icons.eco, color: AppColors.primary, size: 24),
-                  label: AppStrings.catalog(lang),
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.calendar_month_outlined, size: 24),
-                  selectedIcon: const Icon(Icons.calendar_month, color: AppColors.primary, size: 24),
-                  label: AppStrings.harvest(lang),
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.favorite_outline, size: 24),
-                  selectedIcon: const Icon(Icons.favorite, color: Colors.red, size: 24),
-                  label: AppStrings.favorites(lang),
-                ),
-              ],
+              ),
             ),
           ),
         );

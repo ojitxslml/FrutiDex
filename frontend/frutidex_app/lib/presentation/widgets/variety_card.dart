@@ -1,8 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+
 import 'catalog_image.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/variety_model.dart';
@@ -28,12 +31,14 @@ class VarietyCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+          color: context.colors.surface,
+          borderRadius: BorderRadius.circular(21),
+          border: Border.all(
+            color: context.colors.outlineVariant.withValues(alpha: 0.5),
+          ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
+              color: context.colors.onSurface.withValues(alpha: 0.025),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -41,96 +46,108 @@ class VarietyCard extends StatelessWidget {
         ),
         child: Material(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(21),
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(21),
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // 1. Image / color avatar
                   Hero(
                     tag: 'variety_img_${variety.id}',
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(14),
                       child: SizedBox(
-                        width: 72,
-                        height: 72,
+                        width: 82,
+                        height: 88,
                         child: CatalogImage(
                           id: variety.id,
                           initialUrl: variety.imageUrl,
                           builder: (url) => url != null && url.isNotEmpty
-                            ? CachedNetworkImage(
-                                imageUrl: url,
-                                fit: BoxFit.cover,
-                                placeholder: (context, url) => Container(
-                                  color: swatchColor.withValues(alpha: 0.15),
-                                  child: Center(
-                                    child: SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: swatchColor,
+                              ? CachedNetworkImage(
+                                  imageUrl: url,
+                                  fit: BoxFit.cover,
+                                  placeholder: (context, url) => Container(
+                                    color: swatchColor.withValues(alpha: 0.15),
+                                    child: Center(
+                                      child: SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: swatchColor,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                errorWidget: (context, url, error) => Container(
-                                  color: swatchColor.withValues(alpha: 0.15),
-                                  child: Icon(Icons.eco_rounded, color: swatchColor, size: 28),
-                                ),
-                              )
-                            : Container(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topLeft,
-                                    end: Alignment.bottomRight,
-                                    colors: [
-                                      swatchColor.withValues(alpha: 0.2),
-                                      swatchColor.withValues(alpha: 0.1),
-                                    ],
+                                  errorWidget: (context, url, error) =>
+                                      Container(
+                                        color: swatchColor.withValues(
+                                          alpha: 0.15,
+                                        ),
+                                        child: Icon(
+                                          Icons.eco_rounded,
+                                          color: swatchColor,
+                                          size: 28,
+                                        ),
+                                      ),
+                                )
+                              : Container(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [
+                                        swatchColor.withValues(alpha: 0.2),
+                                        swatchColor.withValues(alpha: 0.1),
+                                      ],
+                                    ),
+                                  ),
+                                  child: Icon(
+                                    Icons.eco_rounded,
+                                    color: swatchColor,
+                                    size: 28,
                                   ),
                                 ),
-                                child: Icon(Icons.eco_rounded, color: swatchColor, size: 28),
-                              ),
                         ),
                       ),
                     ),
                   ),
                   const SizedBox(width: 14),
 
-                  // 2. Main info
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Species badge
                         if (variety.speciesCommonName != null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(alpha: 0.08),
+                                color: context.colors.primary.withValues(
+                                  alpha: 0.08,
+                                ),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
                                 variety.speciesCommonName!.toUpperCase(),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0.5,
-                                  color: AppColors.primaryDark,
+                                  color: context.colors.primary,
                                 ),
                               ),
                             ),
                           ),
 
-                        // Name row with color swatch
                         Row(
                           children: [
                             Container(
@@ -152,7 +169,8 @@ class VarietyCard extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 variety.name,
-                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 15,
                                     ),
@@ -163,14 +181,15 @@ class VarietyCard extends StatelessWidget {
                           ],
                         ),
 
-                        // Breeder
                         if (variety.breederOrigin != null) ...[
                           const SizedBox(height: 2),
                           Text(
                             variety.breederOrigin!,
                             style: TextStyle(
                               fontSize: 12,
-                              color: AppColors.textSecondary.withValues(alpha: 0.8),
+                              color: context.colors.onSurfaceVariant.withValues(
+                                alpha: 0.8,
+                              ),
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -178,22 +197,23 @@ class VarietyCard extends StatelessWidget {
                         ],
                         const SizedBox(height: 8),
 
-                        // Tech badges
                         Wrap(
                           spacing: 6,
                           runSpacing: 4,
                           children: [
-                            if (variety.brixMin != null && variety.brixMax != null)
+                            if (variety.brixMin != null &&
+                                variety.brixMax != null)
                               _buildTechBadge(
                                 icon: Icons.water_drop_rounded,
-                                label: '${variety.brixMin!.toStringAsFixed(0)}-${variety.brixMax!.toStringAsFixed(0)}° Brix',
-                                color: AppColors.accent,
+                                label:
+                                    '${variety.brixMin!.toStringAsFixed(0)}-${variety.brixMax!.toStringAsFixed(0)}° Brix',
+                                color: context.colors.secondary,
                               ),
                             if (variety.caliberStandard != null)
                               _buildTechBadge(
                                 icon: Icons.straighten_rounded,
                                 label: variety.caliberStandard!,
-                                color: AppColors.primary,
+                                color: context.colors.primary,
                               ),
                           ],
                         ),
@@ -201,7 +221,6 @@ class VarietyCard extends StatelessWidget {
                     ),
                   ),
 
-                  // 3. Favorite button
                   BlocBuilder<LanguageCubit, String>(
                     builder: (context, lang) {
                       return _FavoriteButton(
@@ -264,7 +283,6 @@ class VarietyCard extends StatelessWidget {
   }
 }
 
-/// Animated favorite heart button with scale bounce
 class _FavoriteButton extends StatefulWidget {
   final bool isFavorite;
   final VoidCallback onPressed;
@@ -318,8 +336,12 @@ class _FavoriteButtonState extends State<_FavoriteButton>
       scale: _scaleAnimation,
       child: IconButton(
         icon: Icon(
-          widget.isFavorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
-          color: widget.isFavorite ? Colors.red : AppColors.textSecondary.withValues(alpha: 0.5),
+          widget.isFavorite
+              ? Icons.favorite_rounded
+              : Icons.favorite_outline_rounded,
+          color: widget.isFavorite
+              ? Colors.red
+              : context.colors.onSurfaceVariant.withValues(alpha: 0.5),
           size: 22,
         ),
         onPressed: widget.onPressed,

@@ -47,7 +47,6 @@ public class SpeciesService : ISpeciesService
         }
         existing.UpdatedAt = DateTime.UtcNow;
 
-        // Actualizar o insertar traducciones
         foreach (var translationDto in request.Translations)
         {
             var existingTranslation = existing.Translations
@@ -87,4 +86,3 @@ public class SpeciesService : ISpeciesService
         return true;
     }
 }
-

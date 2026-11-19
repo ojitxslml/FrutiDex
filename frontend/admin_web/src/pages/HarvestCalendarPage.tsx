@@ -1,3 +1,4 @@
+import { catalogWeek, includesWeek } from '../data/harvest';
 import { CatalogPhoto } from '../components/images/CatalogPhoto';
 import React, { useState, useEffect } from 'react';
 import { 
@@ -18,37 +19,10 @@ export const HarvestCalendarPage: React.FC = () => {
   const [selectedSpeciesId, setSelectedSpeciesId] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
 
-  // Current calendar week (1-52)
-  const currentWeek = (() => {
-    const now = new Date();
-    const start = new Date(now.getFullYear(), 0, 1);
-    const diff = (now.getTime() - start.getTime()) + ((start.getTimezoneOffset() - now.getTimezoneOffset()) * 60000);
-    const oneDay = 1000 * 60 * 60 * 24;
-    const dayOfYear = Math.floor(diff / oneDay);
-    return Math.min(52, Math.max(1, Math.ceil((dayOfYear + start.getDay() + 1) / 7)));
-  })();
-
-  const countryLabels: Record<string, string> = {
-    CL: 'Chile 🇨🇱',
-    PE: 'Perú 🇵🇪',
-    MX: 'México 🇲🇽',
-    ES: 'España 🇪🇸',
-    US: 'Estados Unidos 🇺🇸',
-    AR: 'Argentina 🇦🇷',
-    BR: 'Brasil 🇧🇷',
-    IT: 'Italia 🇮🇹',
-    ZA: 'Sudáfrica 🇿🇦',
-    FR: 'Francia 🇫🇷',
-    TR: 'Turquía 🇹🇷',
-    GR: 'Grecia 🇬🇷',
-    MA: 'Marruecos 🇲🇦',
-    EG: 'Egipto 🇪🇬',
-    AU: 'Australia 🇦🇺',
-    NZ: 'Nueva Zelanda 🇳🇿',
-    CO: 'Colombia 🇨🇴',
-    EC: 'Ecuador 🇪🇨',
-    GT: 'Guatemala 🇬🇹',
-  };
+  const currentWeek = catalogWeek();
+  const countryLabels: Record<string, string> = Object.fromEntries(
+    varieties.flatMap(v => v.harvestWindows.map(w => [w.countryCode || w.country, w.country]))
+  );
 
   useEffect(() => {
     const fetchData = async () => {
@@ -67,7 +41,6 @@ export const HarvestCalendarPage: React.FC = () => {
     fetchData();
   }, []);
 
-  // Filter varieties that have a harvest window in the selected country
   const matrixItems = varieties
     .map(v => {
       const windowForCountry = (v.harvestWindows || []).find(
@@ -88,15 +61,10 @@ export const HarvestCalendarPage: React.FC = () => {
       return matchesSpecies && matchesSearch;
     });
 
-  // Calculate country stats
   const activeNowCount = matrixItems.filter(item => {
-    const { startWeek, endWeek } = item.window;
-    return startWeek <= endWeek
-      ? currentWeek >= startWeek && currentWeek <= endWeek
-      : currentWeek >= startWeek || currentWeek <= endWeek;
+    return includesWeek(item.window, currentWeek);
   }).length;
 
-  // Month labels for the 52 weeks (approx 4.33 weeks per month)
   const months = [
     { name: 'Ene' },
     { name: 'Feb' },
@@ -114,7 +82,6 @@ export const HarvestCalendarPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-fadeIn">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
@@ -131,7 +98,6 @@ export const HarvestCalendarPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Control Bar: Country Selector & Filters */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
           <div className="flex items-center gap-2">
@@ -178,9 +144,7 @@ export const HarvestCalendarPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 52-Week Matrix Timeline */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden p-4">
-        {/* Legend */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-100 text-xs text-slate-500">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
@@ -201,10 +165,8 @@ export const HarvestCalendarPage: React.FC = () => {
           </span>
         </div>
 
-        {/* Calendar Header with Months and Weeks */}
         <div className="overflow-x-auto">
           <div className="min-w-[900px]">
-            {/* Months row */}
             <div className="grid grid-cols-12 gap-1 mb-1 text-center text-[10px] font-bold text-slate-500 uppercase tracking-wider pl-64">
               {months.map((m, idx) => (
                 <div key={idx} className="bg-slate-100/80 py-1 rounded">
@@ -213,7 +175,6 @@ export const HarvestCalendarPage: React.FC = () => {
               ))}
             </div>
 
-            {/* Weeks Tick Marks (1 to 52) */}
             <div className="grid grid-cols-52 gap-0 mb-3 text-center text-[9px] text-slate-400 font-mono pl-64 relative">
               {Array.from({ length: 52 }, (_, i) => i + 1).map(w => (
                 <div
@@ -225,7 +186,6 @@ export const HarvestCalendarPage: React.FC = () => {
               ))}
             </div>
 
-            {/* Varieties Rows */}
             <div className="space-y-2">
               {matrixItems.map((item) => {
                 const { variety, window, species } = item;
@@ -245,7 +205,6 @@ export const HarvestCalendarPage: React.FC = () => {
                     key={variety.id}
                     className="flex items-center hover:bg-slate-50/80 rounded-xl p-1.5 transition border border-slate-100"
                   >
-                    {/* Cultivar Info */}
                     <div className="w-64 flex-shrink-0 flex items-center gap-2.5 pr-3">
                       <div className="w-8 h-8 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0 relative border border-slate-200">
                         <CatalogPhoto
@@ -274,9 +233,7 @@ export const HarvestCalendarPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* 52-Week Visual Bar */}
                     <div className="grid grid-cols-52 gap-0 flex-1 h-6 relative bg-slate-50 rounded-lg overflow-hidden border border-slate-200/60">
-                      {/* Current week marker line */}
                       <div
                         className="absolute top-0 bottom-0 w-0.5 bg-rose-500 z-10"
                         style={{ left: `${((currentWeek - 0.5) / 52) * 100}%` }}

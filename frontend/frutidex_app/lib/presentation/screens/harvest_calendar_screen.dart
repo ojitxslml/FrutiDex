@@ -1,6 +1,9 @@
+import '../widgets/theme_selector_button.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/constants/country_data.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
@@ -11,6 +14,7 @@ import '../bloc/harvest_calendar/harvest_calendar_bloc.dart';
 import '../bloc/language/language_cubit.dart';
 import '../bloc/variety/variety_bloc.dart';
 import '../widgets/country_selector_sheet.dart';
+import '../widgets/country_flag.dart';
 import '../widgets/language_selector_button.dart';
 import '../widgets/variety_card.dart';
 import 'variety_detail_screen.dart';
@@ -24,8 +28,9 @@ class HarvestCalendarScreen extends StatelessWidget {
       builder: (context, lang) {
         return Scaffold(
           appBar: AppBar(
-            title: Text(AppStrings.harvestCalendarTitle(lang)),
+            title: Text(AppStrings.harvest(lang)),
             actions: const [
+              ThemeSelectorButton(),
               LanguageSelectorButton(),
               SizedBox(width: 8),
               CountrySelectorButton(),
@@ -35,8 +40,10 @@ class HarvestCalendarScreen extends StatelessWidget {
           body: BlocBuilder<HarvestCalendarBloc, HarvestCalendarState>(
             builder: (context, state) {
               if (state is HarvestCalendarLoading) {
-                return const Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: context.colors.primary,
+                  ),
                 );
               }
 
@@ -47,7 +54,7 @@ class HarvestCalendarScreen extends StatelessWidget {
                     child: Text(
                       state.message,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.error),
+                      style: TextStyle(color: context.colors.error),
                     ),
                   ),
                 );
@@ -56,17 +63,13 @@ class HarvestCalendarScreen extends StatelessWidget {
               if (state is HarvestCalendarLoaded) {
                 return Column(
                   children: [
-                    // 1. Week & hemisphere control panel
                     _WeekControlPanel(state: state, lang: lang),
                     const Divider(height: 0.5),
 
-                    // 2. Agro-weather card
                     _AgroWeatherBanner(lang: lang),
 
-                    // 3. Results header
                     _ResultsHeader(state: state, lang: lang),
 
-                    // 4. Variety list
                     Expanded(
                       child: state.varieties.isEmpty
                           ? _EmptyHarvestState(state: state, lang: lang)
@@ -80,18 +83,19 @@ class HarvestCalendarScreen extends StatelessWidget {
                                   onTap: () {
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
-                                        builder: (_) =>
-                                            VarietyDetailScreen(initialVariety: variety),
+                                        builder: (_) => VarietyDetailScreen(
+                                          initialVariety: variety,
+                                        ),
                                       ),
                                     );
                                   },
                                   onToggleFavorite: () {
                                     context.read<VarietyBloc>().add(
-                                          ToggleVarietyFavoriteEvent(variety.id),
-                                        );
+                                      ToggleVarietyFavoriteEvent(variety.id),
+                                    );
                                     context.read<FavoritesBloc>().add(
-                                          ToggleFavoriteStatusEvent(variety.id),
-                                        );
+                                      ToggleFavoriteStatusEvent(variety.id),
+                                    );
                                   },
                                 );
                               },
@@ -110,7 +114,6 @@ class HarvestCalendarScreen extends StatelessWidget {
   }
 }
 
-/// Compact week selection panel with slider and hemisphere toggle
 class _WeekControlPanel extends StatelessWidget {
   final HarvestCalendarLoaded state;
   final String lang;
@@ -120,43 +123,58 @@ class _WeekControlPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.surface,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      margin: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      decoration: BoxDecoration(
+        color: context.colors.primaryContainer,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
       child: Column(
         children: [
-          // Country & hemisphere row
           Row(
             children: [
-              BlocBuilder<CountryCubit, CountryInfo>(
-                builder: (context, country) {
-                  return Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(country.flag, style: const TextStyle(fontSize: 20)),
-                      const SizedBox(width: 8),
-                      Text(
-                        country.getName(lang),
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
+              Expanded(
+                child: BlocBuilder<CountryCubit, CountryInfo>(
+                  builder: (context, country) {
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CountryFlag(country.code),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            country.getName(lang),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                              color: context.colors.onSurface,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
-                  );
-                },
+                      ],
+                    );
+                  },
+                ),
               ),
-              const Spacer(),
+              const SizedBox(width: 4),
               SegmentedButton<int>(
                 segments: [
                   ButtonSegment<int>(
                     value: 1,
-                    label: Text(AppStrings.southHemisphere(lang), style: const TextStyle(fontSize: 11)),
+                    label: Text(
+                      AppStrings.southHemisphere(lang),
+                      style: const TextStyle(fontSize: 11),
+                    ),
                     icon: const Icon(Icons.south, size: 12),
                   ),
                   ButtonSegment<int>(
                     value: 2,
-                    label: Text(AppStrings.northHemisphere(lang), style: const TextStyle(fontSize: 11)),
+                    label: Text(
+                      AppStrings.northHemisphere(lang),
+                      style: const TextStyle(fontSize: 11),
+                    ),
                     icon: const Icon(Icons.north, size: 12),
                   ),
                 ],
@@ -164,8 +182,8 @@ class _WeekControlPanel extends StatelessWidget {
                 onSelectionChanged: (selection) {
                   HapticFeedback.selectionClick();
                   context.read<HarvestCalendarBloc>().add(
-                        ChangeHarvestHemisphereEvent(selection.first),
-                      );
+                    ChangeHarvestHemisphereEvent(selection.first),
+                  );
                 },
                 style: ButtonStyle(
                   visualDensity: VisualDensity.compact,
@@ -176,7 +194,6 @@ class _WeekControlPanel extends StatelessWidget {
           ),
           const SizedBox(height: 14),
 
-          // Week display & controls
           Row(
             children: [
               _WeekButton(
@@ -185,8 +202,8 @@ class _WeekControlPanel extends StatelessWidget {
                 onTap: () {
                   HapticFeedback.selectionClick();
                   context.read<HarvestCalendarBloc>().add(
-                        ChangeHarvestWeekEvent(state.currentWeek - 1),
-                      );
+                    ChangeHarvestWeekEvent(state.currentWeek - 1),
+                  );
                 },
               ),
               Expanded(
@@ -194,26 +211,33 @@ class _WeekControlPanel extends StatelessWidget {
                   children: [
                     Text(
                       AppStrings.weekOf52(lang, state.currentWeek),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
+                        color: context.colors.onSurface,
                         letterSpacing: -0.3,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
-                        color: AppColors.accent.withValues(alpha: 0.1),
+                        color: context.colors.secondary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
-                        AppStrings.weekMonthSeasonalLabel(state.currentWeek, state.hemisphere, lang),
-                        style: const TextStyle(
+                        AppStrings.weekMonthSeasonalLabel(
+                          state.currentWeek,
+                          state.hemisphere,
+                          lang,
+                        ),
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.accent,
+                          color: context.colors.secondary,
                         ),
                       ),
                     ),
@@ -226,8 +250,8 @@ class _WeekControlPanel extends StatelessWidget {
                 onTap: () {
                   HapticFeedback.selectionClick();
                   context.read<HarvestCalendarBloc>().add(
-                        ChangeHarvestWeekEvent(state.currentWeek + 1),
-                      );
+                    ChangeHarvestWeekEvent(state.currentWeek + 1),
+                  );
                 },
               ),
             ],
@@ -238,21 +262,27 @@ class _WeekControlPanel extends StatelessWidget {
               trackHeight: 4,
               thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
               overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
-              activeTrackColor: AppColors.accent,
-              inactiveTrackColor: AppColors.accent.withValues(alpha: 0.15),
-              thumbColor: AppColors.accent,
-              overlayColor: AppColors.accent.withValues(alpha: 0.15),
+              activeTrackColor: context.colors.secondary,
+              inactiveTrackColor: context.colors.secondary.withValues(
+                alpha: 0.15,
+              ),
+              thumbColor: context.colors.secondary,
+              overlayColor: context.colors.secondary.withValues(alpha: 0.15),
             ),
             child: Slider(
               value: state.currentWeek.toDouble(),
               min: 1,
               max: 52,
               divisions: 51,
-              label: AppStrings.weekTag(lang, state.currentWeek, state.currentWeek),
+              label: AppStrings.weekTag(
+                lang,
+                state.currentWeek,
+                state.currentWeek,
+              ),
               onChanged: (val) {
                 context.read<HarvestCalendarBloc>().add(
-                      ChangeHarvestWeekEvent(val.round()),
-                    );
+                  ChangeHarvestWeekEvent(val.round()),
+                );
               },
             ),
           ),
@@ -262,7 +292,6 @@ class _WeekControlPanel extends StatelessWidget {
   }
 }
 
-/// Round increment/decrement button for week control
 class _WeekButton extends StatelessWidget {
   final IconData icon;
   final bool enabled;
@@ -286,13 +315,15 @@ class _WeekButton extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: enabled
-                ? AppColors.primary.withValues(alpha: 0.08)
-                : AppColors.divider.withValues(alpha: 0.3),
+                ? context.colors.primary.withValues(alpha: 0.08)
+                : context.colors.outlineVariant.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(
             icon,
-            color: enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.3),
+            color: enabled
+                ? context.colors.primary
+                : context.colors.onSurfaceVariant.withValues(alpha: 0.3),
             size: 20,
           ),
         ),
@@ -301,7 +332,6 @@ class _WeekButton extends StatelessWidget {
   }
 }
 
-/// Agro-weather mini banner
 class _AgroWeatherBanner extends StatelessWidget {
   final String lang;
   const _AgroWeatherBanner({required this.lang});
@@ -314,7 +344,10 @@ class _AgroWeatherBanner extends StatelessWidget {
           return const SizedBox.shrink();
         }
         return FutureBuilder<AgroWeatherData?>(
-          future: AgroWeatherService().getWeatherData(country.latitude!, country.longitude!),
+          future: AgroWeatherService().getWeatherData(
+            country.latitude!,
+            country.longitude!,
+          ),
           builder: (context, snapshot) {
             if (!snapshot.hasData || snapshot.data == null) {
               return const SizedBox.shrink();
@@ -326,7 +359,9 @@ class _AgroWeatherBanner extends StatelessWidget {
               decoration: BoxDecoration(
                 color: weather.weatherColor.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: weather.weatherColor.withValues(alpha: 0.15)),
+                border: Border.all(
+                  color: weather.weatherColor.withValues(alpha: 0.15),
+                ),
               ),
               child: Row(
                 children: [
@@ -337,7 +372,11 @@ class _AgroWeatherBanner extends StatelessWidget {
                       color: weather.weatherColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(weather.weatherIcon, color: weather.weatherColor, size: 20),
+                    child: Icon(
+                      weather.weatherIcon,
+                      color: weather.weatherColor,
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -348,13 +387,19 @@ class _AgroWeatherBanner extends StatelessWidget {
                           children: [
                             Text(
                               '${weather.temperature.toStringAsFixed(1)}°C • ${weather.humidity}% HR',
-                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
                             ),
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
                                 '(${country.mainRegion ?? country.getName(lang)})',
-                                style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: context.colors.onSurfaceVariant,
+                                ),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
@@ -363,7 +408,10 @@ class _AgroWeatherBanner extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           weather.getAgronomicAdvice(lang),
-                          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: context.colors.onSurfaceVariant,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -380,7 +428,6 @@ class _AgroWeatherBanner extends StatelessWidget {
   }
 }
 
-/// Results count header
 class _ResultsHeader extends StatelessWidget {
   final HarvestCalendarLoaded state;
   final String lang;
@@ -399,18 +446,26 @@ class _ResultsHeader extends StatelessWidget {
                 width: 28,
                 height: 28,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.1),
+                  color: context.colors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.eco_rounded, size: 16, color: AppColors.primary),
+                child: Icon(
+                  Icons.eco_rounded,
+                  size: 16,
+                  color: context.colors.primary,
+                ),
               ),
               const SizedBox(width: 10),
               Text(
-                AppStrings.inHarvestInCountry(lang, country.getName(lang), state.varieties.length),
-                style: const TextStyle(
+                AppStrings.inHarvestInCountry(
+                  lang,
+                  country.getName(lang),
+                  state.varieties.length,
+                ),
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.colors.onSurface,
                 ),
               ),
             ],
@@ -421,7 +476,6 @@ class _ResultsHeader extends StatelessWidget {
   }
 }
 
-/// Empty state for no harvest results
 class _EmptyHarvestState extends StatelessWidget {
   final HarvestCalendarLoaded state;
   final String lang;
@@ -442,32 +496,40 @@ class _EmptyHarvestState extends StatelessWidget {
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: AppColors.textSecondary.withValues(alpha: 0.06),
+                    color: context.colors.onSurfaceVariant.withValues(
+                      alpha: 0.06,
+                    ),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     Icons.calendar_today_rounded,
                     size: 40,
-                    color: AppColors.textSecondary.withValues(alpha: 0.3),
+                    color: context.colors.onSurfaceVariant.withValues(
+                      alpha: 0.3,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  AppStrings.noVarietiesInHarvest(lang, country.getName(lang), state.currentWeek),
+                  AppStrings.noVarietiesInHarvest(
+                    lang,
+                    country.getName(lang),
+                    state.currentWeek,
+                  ),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.colors.onSurface,
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   AppStrings.tryMovingSlider(lang),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
-                    color: AppColors.textSecondary,
+                    color: context.colors.onSurfaceVariant,
                     height: 1.4,
                   ),
                 ),

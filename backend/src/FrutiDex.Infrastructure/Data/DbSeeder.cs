@@ -12,7 +12,6 @@ public static class DbSeeder
 {
     public static async Task SeedAsync(AppDbContext context)
     {
-        // 1. Usuarios por defecto si no existen
         if (!await context.Users.AnyAsync())
         {
             var adminUser = new User
@@ -39,25 +38,12 @@ public static class DbSeeder
             await context.SaveChangesAsync();
         }
 
-        // 2. Catálogo Global de Especies y Variedades (24 especies, 66 variedades y 331 ventanas de cosecha)
-        var varietyCount = await context.Varieties.CountAsync();
-        var windowCount = await context.HarvestWindows.CountAsync();
-        if (varietyCount < 66 || windowCount < 325)
+        // Carga el catálogo solo al estrenar la base de datos.
+        if (!await context.Species.AnyAsync())
         {
             var jsonPath = FindCatalogJsonPath();
             if (File.Exists(jsonPath))
             {
-                // Limpiar catálogo anterior si existe
-                if (varietyCount > 0)
-                {
-                    context.HarvestWindows.RemoveRange(context.HarvestWindows);
-                    context.VarietyTranslations.RemoveRange(context.VarietyTranslations);
-                    context.Varieties.RemoveRange(context.Varieties);
-                    context.SpeciesTranslations.RemoveRange(context.SpeciesTranslations);
-                    context.Species.RemoveRange(context.Species);
-                    await context.SaveChangesAsync();
-                }
-
                 var jsonText = await File.ReadAllTextAsync(jsonPath);
                 var doc = JsonNode.Parse(jsonText);
                 var speciesArray = doc?["species"]?.AsArray();

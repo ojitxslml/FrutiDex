@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart';
 import '../database/app_database.dart';
 
-/// Data Access Object para Variedades, Traducciones y Ventanas de Cosecha
 part 'variety_dao.g.dart';
 
 @DriftAccessor(tables: [
@@ -15,7 +14,6 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
     with _$VarietyDaoMixin {
   VarietyDao(super.db);
 
-  /// Obtiene todas las variedades de una especie con traducción
   Future<List<VarietyWithDetails>> getVarietiesBySpecies(
       int speciesId, String lang) async {
     final query = select(varietiesTable).join([
@@ -57,7 +55,6 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
     return results;
   }
 
-  /// Obtiene una variedad por ID con todos los detalles
   Future<VarietyWithDetails?> getVarietyById(int id, String lang) async {
     final query = select(varietiesTable).join([
       leftOuterJoin(
@@ -95,10 +92,8 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  /// Filtra variedades que están en cosecha en la semana, hemisferio y país dados
   Future<List<VarietyWithDetails>> getVarietiesByHarvestWeek(
       int week, int hemisphere, String lang, {String? country}) async {
-    // Buscar ventanas que contengan la semana solicitada
     final windowQuery = select(harvestWindowsTable)
       ..where((hw) {
         final hemiMatch = hw.hemisphere.equals(hemisphere);
@@ -157,7 +152,6 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
     return results;
   }
 
-  /// Buscar variedades por texto (nombre comercial o descripción)
   Future<List<VarietyWithDetails>> searchVarieties(
       String query, String lang) async {
     final pattern = '%$query%';
@@ -219,7 +213,6 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
   }
 }
 
-/// Modelo que agrupa una variedad con su traducción y ventanas de cosecha
 class VarietyWithDetails {
   final VarietiesTableData variety;
   final VarietyTranslationsTableData? translation;
@@ -241,4 +234,3 @@ class VarietyWithDetails {
   String? get speciesCommonName => speciesTranslation?.commonName;
   String? get speciesIconName => species?.iconName;
 }
-

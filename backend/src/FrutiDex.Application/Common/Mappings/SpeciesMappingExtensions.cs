@@ -8,7 +8,6 @@ public static class SpeciesMappingExtensions
 {
     public static SpeciesResponseDto ToDto(this Species species, string languageCode = "es")
     {
-        // Buscar traducción en el idioma pedido, o tomar la primera disponible / español como fallback
         var translation = species.Translations
             .FirstOrDefault(t => t.LanguageCode.Equals(languageCode, StringComparison.OrdinalIgnoreCase))
             ?? species.Translations.FirstOrDefault();
@@ -47,4 +46,3 @@ public static class SpeciesMappingExtensions
         };
     }
 }
-

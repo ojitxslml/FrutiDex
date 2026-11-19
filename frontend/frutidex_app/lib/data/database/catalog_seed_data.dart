@@ -1,7 +1,6 @@
-// AUTO-GENERATED - DO NOT EDIT MANUALLY
-// Source: data/global_varieties_catalog.json
+// Copia inicial del catálogo para consultar sin conexión.
 const String globalCatalogJsonRaw = r'''{
-  "catalogVersion": "3.1.0",
+  "catalogVersion": "3.2.0",
   "totalSpecies": 24,
   "dataSources": [
     {
@@ -21,7 +20,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 1,
       "scientificName": "Prunus avium",
       "iconName": "cherry",
-      "imageUrl": null,
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032742_7e56835f_atlas-cherry.webp",
       "faoCropId": "0085",
       "translations": {
         "es": {
@@ -334,7 +333,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 2,
       "scientificName": "Malus domestica",
       "iconName": "apple",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_46b461ac_frutidex-apple-apple.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032742_029df543_atlas-apple.webp",
       "faoCropId": "0012",
       "translations": {
         "es": {
@@ -705,7 +704,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 3,
       "scientificName": "Vitis vinifera",
       "iconName": "grape",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_2e71a9da_frutidex-grape-grape.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032742_5eb54b3c_atlas-grape.webp",
       "faoCropId": "0151",
       "translations": {
         "es": {
@@ -1082,7 +1081,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 4,
       "scientificName": "Vaccinium corymbosum",
       "iconName": "blueberry",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_93380e25_frutidex-blueberry-blueberry.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032742_1b08d1f2_atlas-blueberry.webp",
       "faoCropId": "0095",
       "translations": {
         "es": {
@@ -1317,7 +1316,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 5,
       "scientificName": "Persea americana",
       "iconName": "avocado",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_03f0b379_frutidex-avocado-avocado.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032742_c2e2d47d_atlas-avocado.webp",
       "faoCropId": "0020",
       "translations": {
         "es": {
@@ -1546,7 +1545,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 6,
       "scientificName": "Prunus persica",
       "iconName": "peach",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_a5455782_frutidex-peach-peach.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_1c514d08_atlas-peach.webp",
       "faoCropId": "0261",
       "translations": {
         "es": {
@@ -1751,7 +1750,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 7,
       "scientificName": "Pyrus communis",
       "iconName": "pear",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_958be9fb_frutidex-pear-pear.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_bcc93a83_atlas-pear.webp",
       "faoCropId": "0264",
       "translations": {
         "es": {
@@ -1956,7 +1955,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 8,
       "scientificName": "Prunus domestica",
       "iconName": "plum",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_341e4bfb_frutidex-plum-plum.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_88307e24_atlas-plum.webp",
       "faoCropId": "0278",
       "translations": {
         "es": {
@@ -2137,7 +2136,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 9,
       "scientificName": "Prunus armeniaca",
       "iconName": "apricot",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_ecd209fc_frutidex-apricot-apricot.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_14575820_atlas-apricot.webp",
       "faoCropId": "0013",
       "translations": {
         "es": {
@@ -2264,7 +2263,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 10,
       "scientificName": "Citrus sinensis",
       "iconName": "orange",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_e75c5dfd_frutidex-orange-orange.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_88caa3e4_atlas-orange.webp",
       "faoCropId": "0249",
       "translations": {
         "es": {
@@ -2455,7 +2454,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 11,
       "scientificName": "Citrus limon",
       "iconName": "lemon",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_e88a9e0d_frutidex-lemon-lemon.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_f7ec8411_atlas-lemon.webp",
       "faoCropId": "0198",
       "translations": {
         "es": {
@@ -2630,7 +2629,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 12,
       "scientificName": "Citrus reticulata",
       "iconName": "mandarin",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_c6c355e7_frutidex-mandarin-mandarin.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_c15fb8f2_atlas-mandarin.webp",
       "faoCropId": "0214",
       "translations": {
         "es": {
@@ -2851,7 +2850,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 13,
       "scientificName": "Mangifera indica",
       "iconName": "mango",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_b01e455e_frutidex-mango-mango.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_7f6e21fa_atlas-mango.webp",
       "faoCropId": "0215",
       "translations": {
         "es": {
@@ -3002,7 +3001,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 14,
       "scientificName": "Fragaria x ananassa",
       "iconName": "strawberry",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_2b8a76fc_frutidex-strawberry-strawberry.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_a3f708f2_atlas-strawberry.webp",
       "faoCropId": "0333",
       "translations": {
         "es": {
@@ -3145,7 +3144,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 15,
       "scientificName": "Musa paradisiaca",
       "iconName": "banana",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_bfdc6d6a_frutidex-banana-banana.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_bbc01002_atlas-banana.webp",
       "faoCropId": "0023",
       "translations": {
         "es": {
@@ -3288,7 +3287,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 16,
       "scientificName": "Ananas comosus",
       "iconName": "pineapple",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_0f0d2706_frutidex-pineapple-pineapple.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_53151277_atlas-pineapple.webp",
       "faoCropId": "0274",
       "translations": {
         "es": {
@@ -3399,7 +3398,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 17,
       "scientificName": "Ficus carica",
       "iconName": "fig",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_e12a4278_frutidex-fig-fig.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_029f35f1_atlas-fig.webp",
       "faoCropId": "0139",
       "translations": {
         "es": {
@@ -3534,7 +3533,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 18,
       "scientificName": "Olea europaea",
       "iconName": "olive",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_993a8e5b_frutidex-olive-olive.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_2fde590a_atlas-olive.webp",
       "faoCropId": "0245",
       "translations": {
         "es": {
@@ -3669,7 +3668,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 19,
       "scientificName": "Prunus dulcis",
       "iconName": "almond",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_ff133f28_frutidex-almond-almond.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_421760cc_atlas-almond.webp",
       "faoCropId": "0006",
       "translations": {
         "es": {
@@ -3788,7 +3787,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 20,
       "scientificName": "Citrus paradisi",
       "iconName": "grapefruit",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_5fe5c363_frutidex-grapefruit-grapefruit.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_221bec69_atlas-grapefruit.webp",
       "faoCropId": "0152",
       "translations": {
         "es": {
@@ -3907,7 +3906,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 21,
       "scientificName": "Actinidia deliciosa",
       "iconName": "kiwi",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_7b0ec2c5_frutidex-kiwi-kiwi.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_c2aedd50_atlas-kiwi.webp",
       "faoCropId": "0178",
       "translations": {
         "es": {
@@ -4096,7 +4095,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 22,
       "scientificName": "Rubus idaeus",
       "iconName": "raspberry",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_36414786_frutidex-raspberry-raspberry.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_7ee13f4c_atlas-raspberry.webp",
       "faoCropId": "0182",
       "translations": {
         "es": {
@@ -4269,7 +4268,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 23,
       "scientificName": "Punica granatum",
       "iconName": "pomegranate",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_0191db52_frutidex-pomegranate-pomegranate.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_9da7f837_atlas-pomegranate.webp",
       "faoCropId": "0210",
       "translations": {
         "es": {
@@ -4442,7 +4441,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 24,
       "scientificName": "Juglans regia",
       "iconName": "walnut",
-      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_b2e2d84b_frutidex-walnut-walnut.jpg",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119032743_aff75d81_atlas-walnut.webp",
       "faoCropId": "0016",
       "translations": {
         "es": {

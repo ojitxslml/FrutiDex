@@ -1,8 +1,12 @@
+import '../widgets/theme_selector_button.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/variety_model.dart';
+import '../../../domain/models/species_model.dart';
 import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/language/language_cubit.dart';
 import '../bloc/species/species_bloc.dart';
@@ -21,8 +25,7 @@ class CatalogScreen extends StatefulWidget {
   State<CatalogScreen> createState() => _CatalogScreenState();
 }
 
-class _CatalogScreenState extends State<CatalogScreen>
-    with SingleTickerProviderStateMixin {
+class _CatalogScreenState extends State<CatalogScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
   bool _isSearching = false;
@@ -40,8 +43,39 @@ class _CatalogScreenState extends State<CatalogScreen>
       builder: (context, lang) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('FrutiDex'),
+            title: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 29,
+                  height: 29,
+                  decoration: BoxDecoration(
+                    color: AppColors.lime,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(
+                    Icons.eco_rounded,
+                    size: 19,
+                    color: AppColors.ink,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Flexible(
+                  child: Text(
+                    'FrutiDex',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 23,
+                      letterSpacing: -1.25,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             actions: const [
+              ThemeSelectorButton(),
               LanguageSelectorButton(),
               SizedBox(width: 8),
               CountrySelectorButton(),
@@ -50,7 +84,6 @@ class _CatalogScreenState extends State<CatalogScreen>
           ),
           body: Column(
             children: [
-              // 1. Search Bar
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                 child: TextField(
@@ -61,9 +94,11 @@ class _CatalogScreenState extends State<CatalogScreen>
                     prefixIcon: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 200),
                       child: Icon(
-                        _isSearching ? Icons.manage_search_rounded : Icons.search_rounded,
+                        _isSearching
+                            ? Icons.manage_search_rounded
+                            : Icons.search_rounded,
                         key: ValueKey(_isSearching),
-                        color: AppColors.primary,
+                        color: context.colors.primary,
                       ),
                     ),
                     suffixIcon: _searchController.text.isNotEmpty
@@ -84,20 +119,23 @@ class _CatalogScreenState extends State<CatalogScreen>
                       _isSearching = query.trim().isNotEmpty;
                     });
                     if (_isSearching) {
-                      context.read<VarietyBloc>().add(SearchVarietiesEvent(query.trim(), lang: lang));
+                      context.read<VarietyBloc>().add(
+                        SearchVarietiesEvent(query.trim(), lang: lang),
+                      );
                     }
                   },
                 ),
               ),
 
-              // 2. Search results or species catalog
               if (_isSearching)
                 Expanded(
                   child: BlocBuilder<VarietyBloc, VarietyState>(
                     builder: (context, state) {
                       if (state is VarietyLoading) {
-                        return const Center(
-                          child: CircularProgressIndicator(color: AppColors.primary),
+                        return Center(
+                          child: CircularProgressIndicator(
+                            color: context.colors.primary,
+                          ),
                         );
                       }
 
@@ -113,7 +151,10 @@ class _CatalogScreenState extends State<CatalogScreen>
                         if (state.varieties.isEmpty) {
                           return _EmptyState(
                             icon: Icons.search_off_rounded,
-                            message: AppStrings.noVarietiesFound(lang, state.searchQuery ?? ''),
+                            message: AppStrings.noVarietiesFound(
+                              lang,
+                              state.searchQuery ?? '',
+                            ),
                           );
                         }
 
@@ -135,14 +176,15 @@ class _CatalogScreenState extends State<CatalogScreen>
                     },
                   ),
                 )
-              // 3. Main species catalog
               else
                 Expanded(
                   child: BlocBuilder<SpeciesBloc, SpeciesState>(
                     builder: (context, state) {
                       if (state is SpeciesLoading) {
-                        return const Center(
-                          child: CircularProgressIndicator(color: AppColors.primary),
+                        return Center(
+                          child: CircularProgressIndicator(
+                            color: context.colors.primary,
+                          ),
                         );
                       }
 
@@ -157,66 +199,117 @@ class _CatalogScreenState extends State<CatalogScreen>
                       if (state is SpeciesLoaded) {
                         return RefreshIndicator(
                           onRefresh: () async {
-                            context.read<SpeciesBloc>().add(LoadSpeciesEvent(lang: lang));
+                            context.read<SpeciesBloc>().add(
+                              LoadSpeciesEvent(lang: lang),
+                            );
                           },
-                          color: AppColors.primary,
-                          child: ListView.builder(
-                            padding: const EdgeInsets.only(bottom: 24, top: 4),
-                            itemCount: state.species.length + 1, // +1 for header
-                            itemBuilder: (context, index) {
-                              if (index == 0) {
-                                // Header
-                                return Padding(
-                                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 28,
-                                        height: 28,
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary.withValues(alpha: 0.1),
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
-                                        child: const Icon(Icons.category_rounded, size: 16, color: AppColors.primary),
+                          color: context.colors.primary,
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              final items = state.species;
+                              final scale =
+                                  MediaQuery.textScalerOf(context).scale(16) /
+                                  16;
+                              final columns =
+                                  scale > 1.5 || constraints.maxWidth < 315
+                                  ? 1
+                                  : (constraints.maxWidth / 174).floor().clamp(
+                                      2,
+                                      5,
+                                    );
+                              return CustomScrollView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                slivers: [
+                                  if (items.isNotEmpty)
+                                    SliverPadding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        16,
+                                        6,
+                                        16,
+                                        0,
                                       ),
-                                      const SizedBox(width: 10),
-                                      Text(
-                                        AppStrings.commercialFruitSpecies(lang),
-                                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                      ),
-                                      const Spacer(),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary.withValues(alpha: 0.08),
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
-                                        child: Text(
-                                          AppStrings.speciesCount(lang, state.species.length),
-                                          style: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.primary,
-                                          ),
+                                      sliver: SliverToBoxAdapter(
+                                        child: SpeciesCardLarge(
+                                          species: items.first,
+                                          featured: true,
+                                          onTap: () =>
+                                              _openSpecies(items.first),
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                );
-                              }
-
-                              final specie = state.species[index - 1];
-                              return SpeciesCardLarge(
-                                species: specie,
-                                onTap: () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (_) => SpeciesVarietiesScreen(species: specie),
                                     ),
-                                  );
-                                },
+                                  SliverToBoxAdapter(
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        18,
+                                        22,
+                                        18,
+                                        12,
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              lang == 'en'
+                                                  ? 'Explore species'
+                                                  : 'Explorar especies',
+                                              style: TextStyle(
+                                                fontSize: 25,
+                                                fontWeight: FontWeight.w900,
+                                                letterSpacing: -1.15,
+                                                color: context.colors.onSurface,
+                                              ),
+                                            ),
+                                          ),
+                                          Text(
+                                            AppStrings.speciesCount(
+                                              lang,
+                                              items.length,
+                                            ),
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
+                                              color: context
+                                                  .colors
+                                                  .onSurfaceVariant,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  SliverPadding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      16,
+                                      0,
+                                      16,
+                                      22,
+                                    ),
+                                    sliver: SliverGrid(
+                                      gridDelegate:
+                                          SliverGridDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: columns,
+                                            crossAxisSpacing: 12,
+                                            mainAxisSpacing: 12,
+                                            mainAxisExtent:
+                                                192 +
+                                                (scale - 1).clamp(0.0, 3.0) *
+                                                    74,
+                                          ),
+                                      delegate: SliverChildBuilderDelegate(
+                                        (context, index) {
+                                          final species = items[index + 1];
+                                          return SpeciesCardLarge(
+                                            species: species,
+                                            onTap: () => _openSpecies(species),
+                                          );
+                                        },
+                                        childCount: items.isEmpty
+                                            ? 0
+                                            : items.length - 1,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               );
                             },
                           ),
@@ -231,6 +324,14 @@ class _CatalogScreenState extends State<CatalogScreen>
           ),
         );
       },
+    );
+  }
+
+  void _openSpecies(SpeciesModel species) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => SpeciesVarietiesScreen(species: species),
+      ),
     );
   }
 
@@ -271,13 +372,21 @@ class _EmptyState extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: (isError ? AppColors.error : AppColors.textSecondary).withValues(alpha: 0.08),
+                color:
+                    (isError
+                            ? context.colors.error
+                            : context.colors.onSurfaceVariant)
+                        .withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
                 size: 36,
-                color: (isError ? AppColors.error : AppColors.textSecondary).withValues(alpha: 0.5),
+                color:
+                    (isError
+                            ? context.colors.error
+                            : context.colors.onSurfaceVariant)
+                        .withValues(alpha: 0.5),
               ),
             ),
             const SizedBox(height: 16),
@@ -287,7 +396,9 @@ class _EmptyState extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: isError ? AppColors.error : AppColors.textSecondary,
+                color: isError
+                    ? context.colors.error
+                    : context.colors.onSurfaceVariant,
               ),
             ),
           ],

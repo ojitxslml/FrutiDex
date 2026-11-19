@@ -71,10 +71,9 @@ export const VarietiesPage: React.FC = () => {
       setTimeout(() => setNotification(null), 4000);
     } catch (err) {
       console.error(err);
-      setVarieties(prev => prev.filter(v => v.id !== id));
       setNotification({
-        type: 'success',
-        message: `Variedad "${name}" removida localmente.`
+        type: 'error',
+        message: 'No se pudo eliminar la variedad.'
       });
       setTimeout(() => setNotification(null), 4000);
     }
@@ -100,14 +99,12 @@ export const VarietiesPage: React.FC = () => {
     setTimeout(() => setNotification(null), 4000);
   };
 
-  // Extract all unique country codes present in varieties
   const allCountries = Array.from(
     new Set(
       varieties.flatMap(v => (v.harvestWindows || []).map(w => w.countryCode || w.country))
     )
   ).sort();
 
-  // Filter logic
   const filteredVarieties = varieties.filter(v => {
     const matchesSearch = 
       v.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -127,7 +124,6 @@ export const VarietiesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-fadeIn">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
@@ -156,7 +152,6 @@ export const VarietiesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Notifications */}
       {notification && (
         <div className={`p-4 rounded-xl flex items-center gap-3 text-sm ${
           notification.type === 'success' 
@@ -172,7 +167,6 @@ export const VarietiesPage: React.FC = () => {
         </div>
       )}
 
-      {/* Filter and Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="relative w-full md:w-80">
           <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -219,7 +213,6 @@ export const VarietiesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Varieties Table */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -344,7 +337,6 @@ export const VarietiesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Modal */}
       <VarietyModal
         isOpen={isModalOpen}
         variety={editingVariety}

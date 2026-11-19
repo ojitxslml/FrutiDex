@@ -15,6 +15,3 @@ public interface IVarietyRepository
     Task DeleteAsync(Variety variety, CancellationToken cancellationToken = default);
     Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default);
 }
-
-
-

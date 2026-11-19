@@ -12,32 +12,30 @@ dependencies:
 
   cupertino_icons: ^1.0.8
 
-  # State Management
   flutter_bloc: ^9.1.1
+  shared_preferences: ^2.5.5
   equatable: ^3.0.0
 
-  # Base de datos local offline (Drift = SQLite tipado)
   drift: ^2.22.1
   sqlite3_flutter_libs: ^0.5.28
   path_provider: ^2.1.6
   path: ^1.9.1
 
-  # HTTP client (para futura sincronización con backend)
   dio: ^5.7.0
 
-  # Utilidades
   intl: ^0.20.2
   cached_network_image: ^3.4.1
-  google_fonts: ^6.2.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
 
-  # Generador de código Drift
   drift_dev: ^2.22.1
   build_runner: ^2.4.13
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/species/
+    - assets/flags/

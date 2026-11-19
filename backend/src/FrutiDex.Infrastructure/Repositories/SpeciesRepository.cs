@@ -26,7 +26,7 @@ public class SpeciesRepository : ISpeciesRepository
     {
         return await _context.Species
             .Include(s => s.Translations)
-            .AsNoTracking() // Optimización: Solo lectura, más rápido y consume menos memoria
+            .AsNoTracking()
             .ToListAsync(cancellationToken);
     }
 

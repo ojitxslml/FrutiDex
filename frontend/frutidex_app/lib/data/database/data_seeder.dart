@@ -19,7 +19,6 @@ class DataSeeder {
         .getSingle();
     final windowCount = windowCountQuery.read(db.harvestWindowsTable.id.count()) ?? 0;
 
-    // Si ya tiene las 66 variedades y al menos 325 ventanas de cosecha globales, salir
     if (count >= 66 && windowCount >= 325 && !force) return;
 
     final now = DateTime.now();
@@ -27,7 +26,6 @@ class DataSeeder {
     final List<dynamic> speciesList = catalog['species'] as List<dynamic>;
 
     await db.transaction(() async {
-      // Limpiar datos antiguos para actualizar al catálogo de 24 especies
       if (count > 0) {
         await db.delete(db.harvestWindowsTable).go();
         await db.delete(db.varietyTranslationsTable).go();

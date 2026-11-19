@@ -10,9 +10,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 
+// Reúne los servicios que necesita el catálogo.
 var builder = WebApplication.CreateBuilder(args);
 
-// Configuración opcional de Azure Key Vault (en nube o si VaultUri está configurado)
 var keyVaultUri = builder.Configuration["KeyVault:VaultUri"];
 if (!string.IsNullOrWhiteSpace(keyVaultUri))
 {
@@ -28,11 +28,9 @@ if (!string.IsNullOrWhiteSpace(keyVaultUri))
     }
 }
 
-// 1. Inyección de dependencias de Application e Infrastructure
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 
-// 2. Configuración de Autenticación con JWT Bearer
 var jwtKey = builder.Configuration["Jwt:Key"] ?? "FrutiDexSuperSecretSecurityKeyThatIsAtLeast32BytesLong2026!";
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "FrutiDexApi";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "FrutiDexApp";
@@ -61,7 +59,6 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
-// 3. CORS para permitir peticiones desde app móvil Flutter y clientes web
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -74,15 +71,12 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers();
 
-// 4. OpenAPI / Swagger / Scalar
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// 5. Middleware global de manejo de excepciones
 app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
 
-// 6. Pipeline HTTP y documentación interactiva
 app.MapOpenApi();
 app.MapScalarApiReference(options =>
 {
@@ -91,7 +85,6 @@ app.MapScalarApiReference(options =>
            .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
 });
 
-// Redirigir la raíz directamente a la documentación de Scalar
 app.MapGet("/", () => Results.Redirect("/scalar/v1"));
 
 app.UseCors("AllowAll");
@@ -101,7 +94,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// 7. Migración automática y Seeder de datos iniciales
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();

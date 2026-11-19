@@ -35,5 +35,3 @@ for c in countries:
     print(f"  Min week: Week {min_w[0]} ({min_w[1]} varieties)")
     print(f"  Max week: Week {max_w[0]} ({max_w[1]} varieties)")
     print(f"  Average active varieties per week: {avg_count:.1f}")
-
-

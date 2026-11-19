@@ -23,7 +23,7 @@ public class JwtTokenGenerator : IJwtTokenGenerator
             ?? "FrutiDexSuperSecretSecurityKeyThatIsAtLeast32BytesLong2026!";
         var issuer = _configuration["Jwt:Issuer"] ?? "FrutiDexApi";
         var audience = _configuration["Jwt:Audience"] ?? "FrutiDexApp";
-        var expiryHours = int.TryParse(_configuration["Jwt:ExpiryHours"], out var hours) ? hours : 720; // 30 días por defecto
+        var expiryHours = int.TryParse(_configuration["Jwt:ExpiryHours"], out var hours) ? hours : 720;
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -52,4 +52,3 @@ public class JwtTokenGenerator : IJwtTokenGenerator
         return tokenHandler.WriteToken(token);
     }
 }
-

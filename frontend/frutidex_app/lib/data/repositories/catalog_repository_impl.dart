@@ -22,7 +22,6 @@ class CatalogRepositoryImpl implements CatalogRepository {
               receiveTimeout: const Duration(seconds: 4),
             ));
 
-
   @override
   Future<List<SpeciesModel>> getSpecies({String lang = 'es'}) async {
     final list = await db.speciesDao.getAllSpecies(lang);
@@ -148,7 +147,7 @@ class CatalogRepositoryImpl implements CatalogRepository {
       final response = await _api.get<List<dynamic>>(path);
       return response.data?.whereType<Map<String, dynamic>>().toList();
     } on DioException {
-      return null; // El catálogo local sigue disponible sin conexión.
+      return null;
     }
   }
 

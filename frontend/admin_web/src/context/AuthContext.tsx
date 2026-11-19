@@ -25,7 +25,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     const initAuth = async () => {
-      // Check live API availability
       const live = await checkHealth();
       setIsLiveApiAvailable(live);
 

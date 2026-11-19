@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/models/species_model.dart';
 import '../../../domain/repositories/catalog_repository.dart';
 
-// ── Eventos ──
 abstract class SpeciesEvent extends Equatable {
   const SpeciesEvent();
   @override
@@ -24,7 +23,6 @@ class SelectSpeciesEvent extends SpeciesEvent {
   List<Object?> get props => [species];
 }
 
-// ── Estados ──
 abstract class SpeciesState extends Equatable {
   const SpeciesState();
   @override
@@ -62,7 +60,6 @@ class SpeciesError extends SpeciesState {
   List<Object?> get props => [message];
 }
 
-// ── BLoC ──
 class SpeciesBloc extends Bloc<SpeciesEvent, SpeciesState> {
   final CatalogRepository repository;
 
@@ -85,4 +82,3 @@ class SpeciesBloc extends Bloc<SpeciesEvent, SpeciesState> {
     });
   }
 }
-

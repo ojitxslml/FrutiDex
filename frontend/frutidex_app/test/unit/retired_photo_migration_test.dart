@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
+import 'package:frutidex_app/data/database/species_plates.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frutidex_app/data/database/app_database.dart';
 
@@ -33,6 +34,9 @@ void main() {
               updatedAt: now,
             ),
           );
+      await previous.into(previous.speciesTable).insert(SpeciesTableCompanion.insert(
+        iconName: const Value('apple'), imageUrl: const Value(userPhoto), createdAt: now, updatedAt: now,
+      ));
       for (final (name, url) in [('Brooks', retired), ('Santina', userPhoto)]) {
         await previous.into(previous.varietiesTable).insert(
               VarietiesTableCompanion.insert(
@@ -50,8 +54,9 @@ void main() {
 
     final upgraded = AppDatabase(executor: NativeDatabase(file));
     addTearDown(upgraded.close);
-    expect((await upgraded.select(upgraded.speciesTable).getSingle()).imageUrl,
-        isNull);
+    final species = await upgraded.select(upgraded.speciesTable).get();
+    expect(species.singleWhere((s) => s.iconName == 'cherry').imageUrl, speciesPlateUrls['cherry']);
+    expect(species.singleWhere((s) => s.iconName == 'apple').imageUrl, userPhoto);
     final varieties = await upgraded.select(upgraded.varietiesTable).get();
     expect(varieties.singleWhere((item) => item.name == 'Brooks').imageUrl,
         isNull);

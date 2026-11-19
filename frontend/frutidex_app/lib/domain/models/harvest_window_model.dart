@@ -1,3 +1,4 @@
+import '../../core/constants/country_data.dart';
 import 'package:equatable/equatable.dart';
 
 class HarvestWindowModel extends Equatable {
@@ -5,7 +6,7 @@ class HarvestWindowModel extends Equatable {
   final int varietyId;
   final int startWeek;
   final int endWeek;
-  final int hemisphere; // 1 = South, 2 = North
+  final int hemisphere;
   final String country;
   final String? regionName;
 
@@ -62,25 +63,15 @@ class HarvestWindowModel extends Equatable {
     return isEn ? 'From $startName to $endName' : 'De $startName a $endName';
   }
 
-  String get countryFlag {
-    switch (country.toLowerCase()) {
-      case 'chile':
-        return '🇨🇱';
-      case 'españa':
-      case 'spain':
-        return '🇪🇸';
-      case 'perú':
-      case 'peru':
-        return '🇵🇪';
-      case 'argentina':
-        return '🇦🇷';
-      case 'estados unidos':
-      case 'ee.uu.':
-      case 'usa':
-        return '🇺🇸';
-      default:
-        return '🌍';
+  String get countryCode {
+    final normalized = country.trim().toLowerCase();
+    const aliases = {'ee.uu.': 'US', 'usa': 'US', 'peru': 'PE'};
+    for (final entry in CountryInfo.supportedCountries) {
+      if ([entry.nameEs, entry.nameEn, entry.code].any((name) => name.toLowerCase() == normalized)) {
+        return entry.code;
+      }
     }
+    return aliases[normalized] ?? '';
   }
 
   static String weekToMonth(int week) {

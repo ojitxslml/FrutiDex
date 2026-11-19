@@ -1,126 +1,60 @@
-# 🍎 FrutiDex — Technical Fruit Variety Catalog & Harvest Calendar
+# FrutiDex
 
-> **Harvard CS50's Introduction to Computer Science — Final Project**  
-> **Author:** Juan Pablo Urra (`ojitxslml`) | [Watch Video Demonstration](https://youtu.be/)  
-> **Stack:** Flutter (Mobile) • React 19 + TypeScript (Admin Web) • .NET 10 Web API (Backend)
+Catálogo agronómico bilingüe de Juan Pablo Urra (`ojitxslml`), desarrollado como proyecto final de CS50x. FrutiDex reúne especies frutales, variedades comerciales y ventanas de cosecha para consultar en terreno o desde un escritorio.
 
----
+## Qué se puede consultar
 
-## 📌 Overview
+Una especie abre su lista de variedades. Cada ficha reúne origen, descripción, sólidos solubles en grados Brix, calibre y acidez cuando esos datos están disponibles. El calendario permite elegir país y semana para identificar variedades con una ventana de cosecha abierta. Las ventanas que cruzan diciembre continúan en enero. Los rangos son referencias del catálogo y pueden variar con la región y la campaña.
 
-**FrutiDex** is an offline-first agronomic catalog and export harvest calendar engineered for fruit growers, agricultural engineers, and packing inspectors. Unlike consumer-facing apps, it tracks precise **cultivar-level metrics**: Soluble Solids (°Brix), equatorial caliber (mm), titratable acidity, breeder patents, and active 52-week commercial harvest windows across 19 agricultural countries.
+La edición inicial del atlas ilustrado reúne 24 especies, 66 variedades y 331 ventanas de cosecha en 19 países. Cada especie cuenta con una lámina de estilo botánico. Las fotografías de variedades conservan su procedencia y se distinguen las imágenes de referencia de aquellas cuya fuente identifica el cultivar. Una ficha puede quedar sin foto hasta disponer de material apropiado.
 
-It solves three critical field challenges:
-1. **Rural Connectivity Gaps**: Operates 100% offline via an embedded SQLite database (Drift).
-2. **Fragmented Technical Sheets**: Unifies scattered nursery catalogs and PDFs into a single, standardized interface.
-3. **Hemispheric Seasons**: Maps counter-seasonal export supply between Northern and Southern hemisphere crop cycles.
+## Cómo está organizado
 
----
+- `frontend/frutidex_app` contiene la aplicación Flutter. Guarda el catálogo en SQLite con Drift para permitir búsquedas, consultas y favoritos locales. La interfaz ofrece español e inglés. La sincronización de fotos y las consultas meteorológicas requieren acceso al servicio correspondiente.
+- `frontend/admin_web` contiene el administrador React y TypeScript. Incluye un resumen del catálogo, gestión de especies y variedades, imágenes y un calendario por país. Las cifras del resumen se calculan a partir de las fichas cargadas. El catálogo de respaldo se obtiene del mismo JSON que utiliza la semilla móvil.
+- `backend/src` contiene la API de ASP.NET Core, las operaciones de la aplicación, las entidades y la persistencia con Entity Framework Core. SQL Server conserva las fichas. Azure Blob Storage conserva los archivos que se suben desde el administrador.
+- `data/global_varieties_catalog.json` conserva la edición inicial del catálogo. Los cambios posteriores realizados desde el administrador se guardan en la base de datos de esa instalación.
 
-## 🌟 Distinctiveness and Complexity (CS50 Requirement)
+## Ejecutar en desarrollo
 
-FrutiDex surpasses standard web/mobile CRUD projects across multiple dimensions of engineering depth:
+Desde la raíz del repositorio, con .NET 10 y SQL Server LocalDB disponibles en Windows, iniciar la API en una terminal.
 
-- **Enterprise Clean Architecture Across Three Stacks**:
-  - **Mobile (Flutter 3.x)**: Implements Uncle Bob's Clean Architecture (Domain, Data, Presentation) with reactive state via BLoC/Cubit and zero-latency local queries using Drift (type-safe SQLite).
-  - **Backend (.NET 10 / C#)**: Decoupled into 4 projects (`Domain`, `Application`, `Infrastructure`, `Api`) with Entity Framework Core, FluentValidation, Azure Blob Storage, and Azure Key Vault integration.
-  - **Admin Web (React 19 + TypeScript + Vite)**: Modern dashboard with Recharts phenological curves, live mobile preview, and JWT authentication with offline fallback.
-- **Complex Agronomic Domain Engine**: Evaluates **24 botanical species**, **66 elite cultivars**, and **331 harvest windows** across 19 nations, factoring in commercial maturity, caliber thresholds, and hemispheric seasonal inversion.
-- **Live Agro-Weather & Growing Degree Days (GDD)**: Integrates the Open-Meteo API to calculate cumulative GDD (base 10°C), frost risk alerts, and real-time thermal metrics for major agricultural valleys (e.g., Curicó, Yakima, San Joaquin).
-- **Ubiquitous Dual-Layer Localization**: UI strings and botanical data models are independently localized in Spanish and English with zero language leakage.
-- **Automated Data Pipeline & Cloud Sync**: Includes a Python compilation pipeline (`scripts/generate_full_catalog.py`) that syncs canonical JSON data with Dart SQLite seeds, alongside live background synchronization between the mobile app, REST API, and Azure Blob Storage.
-
----
-
-## 🏛️ Architecture & Tech Stack
-
-| Layer | Technologies | Core Role |
-| :--- | :--- | :--- |
-| **Mobile App** | Flutter 3.x, Dart, BLoC / Cubit, Drift (SQLite), Dio | 100% offline-first catalog, 52-week harvest scrubber, local favorites & background sync |
-| **Admin Web** | React 19, TypeScript, Vite, Tailwind CSS v4, Recharts | Variety & harvest window administration, phenological curves, Azure photo uploads |
-| **Backend API** | .NET 10 Core, C#, EF Core 10, Scalar OpenAPI | RESTful API, relational data modeling, Azure Blob Storage & Key Vault secret injection |
-| **Pipelines & Data** | Python 3.10+, Open-Meteo API, FAO Crop Calendar data | Automated catalog generation, compile-time SQLite seeding & agro-weather modeling |
-
----
-
-## 📂 Project Structure
-
-```text
-FrutiDex/
-├── backend/                       # .NET 10 Enterprise Solution
-│   ├── src/FrutiDex.Domain/       # Core entities (Species, Variety, HarvestWindow)
-│   ├── src/FrutiDex.Application/  # DTOs, interfaces, use cases & FluentValidation
-│   ├── src/FrutiDex.Infrastructure/ # EF Core, SQLite/SQL Server, Azure Blob Storage & Seeder
-│   └── src/FrutiDex.Api/          # REST Controllers, JWT auth, middleware & Scalar OpenAPI
-├── frontend/
-│   ├── frutidex_app/              # Flutter Mobile Application (Clean Architecture + BLoC + Drift)
-│   │   ├── lib/core/              # Themes, design tokens & bilingual localization (ES/EN)
-│   │   ├── lib/data/              # Drift SQLite database, DAO, seeds & weather services
-│   │   └── lib/presentation/      # BLoCs, catalog pages, harvest matrix & detail sheets
-│   └── admin_web/                 # React 19 + TypeScript + Vite Management Portal
-│       └── src/                   # Components, pages, Recharts analytics & Axios API client
-├── data/                          # Canonical agronomic datasets (JSON)
-├── docs/                          # Architecture, database ERD, and specification docs
-└── scripts/                       # Python catalog generation and enrichment scripts
+```sh
+dotnet run --project backend/src/FrutiDex.Api --launch-profile http
 ```
 
----
+El perfil HTTP escucha en `http://localhost:5274`. Para otra instancia de SQL Server, configurar `ConnectionStrings:DefaultConnection`. Para cargar archivos, configurar la conexión de Azure indicada en la guía de arquitectura. Mantener los valores privados en secretos de desarrollo o en la configuración del entorno.
 
-## 🚀 Quickstart & Execution Guide
+En una segunda terminal, instalar las dependencias del administrador e iniciar Vite.
 
-### 1. Mobile App (Flutter)
-```bash
+```sh
+cd frontend/admin_web
+npm ci
+npm run dev
+```
+
+Abrir `http://localhost:3000` e iniciar sesión con una cuenta administrativa de la instancia. La opción de subir una imagen acepta un archivo local. La opción de usar una URL acepta una dirección HTTPS. La vista previa permite revisar el resultado antes de guardarlo. El cambio de fotografía no requiere volver a escribir los campos agronómicos de la ficha.
+
+Para ejecutar la aplicación en un emulador Android con Flutter instalado y un dispositivo disponible:
+
+```sh
 cd frontend/frutidex_app
 flutter pub get
-flutter test        # Runs unit and widget tests (11 passing tests)
-flutter run         # Starts the app (fully functional offline out-of-the-box)
+flutter run
 ```
 
-### 2. Backend API (.NET 10)
-```bash
-cd backend
-dotnet build FrutiDex.sln
-dotnet run --project src/FrutiDex.Api
-```
-*API & Scalar documentation are available at `http://localhost:5274` (or `http://localhost:5000`). Cloud storage via Azure Blob Storage is optional and configured via `dotnet user-secrets`.*
+El emulador accede al servidor del equipo mediante `10.0.2.2:5274`. En un teléfono físico, indicar una dirección accesible con `--dart-define=FRUTIDEX_API_URL=https://servidor.example/api`. Las láminas iniciales se incluyen en la aplicación para su primera consulta sin red. Cuando se sustituye una lámina desde el administrador, Flutter utiliza la nueva imagen al sincronizar.
 
-### 3. Web Administration Portal (React + Vite)
-```bash
-cd frontend/admin_web
-npm install
-npm run dev         # Launches Vite dev server at http://localhost:5173
-```
-*Default admin credentials: `admin@frutidex.com` / `Admin123!`*
+## Comprobar el proyecto
 
-### 4. Catalog Data Generation (Optional)
-```bash
-python scripts/generate_full_catalog.py  # Synchronizes data/ JSON with Flutter Drift SQLite seeds
-```
+Desde el directorio de Flutter, ejecutar `flutter analyze` y `flutter test`. Desde el directorio del administrador, ejecutar `npm run build`. En la raíz, `dotnet build backend/FrutiDex.sln` comprueba los proyectos del servidor. Los scripts `scripts/audit_catalog.py` y `scripts/audit_weeks.py` permiten revisar la cobertura geográfica y semanal de los datos.
 
----
+## Autoría y herramientas
 
-## 🧪 Quality Assurance & Test Verification
+**Juan Pablo Urra es el autor y desarrollador principal de FrutiDex.** El proyecto y sus decisiones de producto son de su autoría. Durante el desarrollo utilizó ChatGPT/Codex y Gemini como herramientas de apoyo para mejorar el apartado visual, resolver funciones complejas y trabajar en las integraciones. En la edición del atlas, Codex asistió en la generación de las ilustraciones, los cambios de interfaz y código, las pruebas y su documentación.
 
-All sub-projects maintain strict continuous quality gates:
-- **Mobile**: `flutter analyze` reports `0 issues found`; `flutter test` executes 11 passing unit/widget tests.
-- **Backend**: `dotnet build` succeeds with `0 Warnings, 0 Errors`.
-- **Web**: TypeScript compiler and Vite production build (`npm run build`) pass with `0 errors`.
+Las guías de arquitectura, datos y alcance están en el [índice de documentación](docs/README.md). La procedencia de las fotografías se detalla en los [créditos de imágenes](docs/IMAGE_CREDITS.md). Las condiciones académicas de referencia se publican en las [instrucciones del proyecto final de CS50x](https://cs50.harvard.edu/x/project/).
 
----
+### Apariencia
 
-## 🤖 Academic Honesty & AI Collaboration Disclosure
-
-Developed by **Juan Pablo Urra (`ojitxslml`)** as the Final Project for **CS50's Introduction to Computer Science** (Harvard University), with AI pair-programming assistance from **Antigravity (Google DeepMind / Gemini)**.
-
-- **Juan Pablo Urra**: Project concept, agronomic problem definition, architectural requirements, UX/UI workflows, verification, and technical direction.
-- **AI Pair-Programming (Antigravity)**: Assistance in data engineering scripts, Open-Meteo GDD calculations, bilingual dictionary structure, automated test authoring, and React/Flutter integration.
-
----
-
-## Créditos fotográficos
-
-[Fuentes, autoría y licencias de las imágenes](docs/IMAGE_CREDITS.md).
-
-## 📄 License
-
-Licensed under the [MIT License](LICENSE).
+La app móvil y el administrador permiten elegir Sistema, Claro u Oscuro. Cada aplicación guarda la elección en el dispositivo. En el móvil, el selector está en la barra superior del catálogo y el calendario. En el administrador, está en la pantalla de acceso y en la barra superior.

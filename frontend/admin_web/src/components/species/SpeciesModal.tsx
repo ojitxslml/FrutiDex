@@ -22,7 +22,6 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
   const [commonNameEn, setCommonNameEn] = useState('');
   const [scientificName, setScientificName] = useState('');
   const [iconName, setIconName] = useState('cherry');
-  const [season, setSeason] = useState('Verano');
   const image = useImageSelection();
   const [descriptionEs, setDescriptionEs] = useState('');
   const [descriptionEn, setDescriptionEn] = useState('');
@@ -36,7 +35,6 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
       setScientificName(species.scientificName || '');
       const icon = species.iconName || 'cherry';
       setIconName(icon);
-      setSeason(species.season || 'Verano');
       setDescriptionEs(species.description || '');
       setDescriptionEn(species.translations?.en?.description || '');
     } else {
@@ -44,7 +42,6 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
       setCommonNameEn('');
       setScientificName('');
       setIconName('cherry');
-      setSeason('Verano');
       setDescriptionEs('');
       setDescriptionEn('');
     }
@@ -72,7 +69,6 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
         nameEn: commonNameEn || commonName,
         scientificName,
         iconName,
-        season,
         imageUrl,
         description: descriptionEs,
         translations: [
@@ -116,7 +112,6 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
             </div>
           )}
 
-          {/* Nombres Bilingües */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre Común (Español) *</label>
@@ -141,7 +136,6 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
             </div>
           </div>
 
-          {/* Taxonomía e Ícono */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Nombre Científico (Latín)</label>
@@ -167,29 +161,12 @@ export const SpeciesModal: React.FC<SpeciesModalProps> = ({ isOpen, onClose, onS
                 ))}
               </select>
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Temporada de Cosecha</label>
-              <select
-                value={season}
-                onChange={(e) => setSeason(e.target.value)}
-                className="w-full text-sm px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white"
-              >
-                <option value="Verano">Verano</option>
-                <option value="Otoño">Otoño</option>
-                <option value="Invierno">Invierno</option>
-                <option value="Primavera">Primavera</option>
-                <option value="Primavera / Verano">Primavera / Verano</option>
-                <option value="Verano / Otoño">Verano / Otoño</option>
-                <option value="Otoño / Invierno">Otoño / Invierno</option>
-                <option value="Todo el año">Todo el año</option>
-              </select>
-            </div>
+
           </div>
 
           <ImagePicker source={image.source} onChange={image.setSource}
             currentUrl={species?.imageUrl || species?.photoUrl} disabled={isSubmitting} />
 
-          {/* Descripciones */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Descripción Técnica (Español)</label>

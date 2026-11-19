@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/models/variety_model.dart';
 import '../../../domain/repositories/catalog_repository.dart';
 
-// ── Eventos ──
 abstract class HarvestCalendarEvent extends Equatable {
   const HarvestCalendarEvent();
   @override
@@ -12,7 +11,7 @@ abstract class HarvestCalendarEvent extends Equatable {
 
 class LoadHarvestCalendarEvent extends HarvestCalendarEvent {
   final int? week;
-  final int? hemisphere; // 1 = South, 2 = North
+  final int? hemisphere;
   final String? country;
   final String lang;
 
@@ -58,7 +57,6 @@ class ChangeCountryEvent extends HarvestCalendarEvent {
   List<Object?> get props => [country, defaultHemisphere, lang];
 }
 
-// ── Estados ──
 abstract class HarvestCalendarState extends Equatable {
   const HarvestCalendarState();
   @override
@@ -71,7 +69,7 @@ class HarvestCalendarLoading extends HarvestCalendarState {}
 
 class HarvestCalendarLoaded extends HarvestCalendarState {
   final int currentWeek;
-  final int hemisphere; // 1 = South, 2 = North
+  final int hemisphere;
   final String country;
   final List<VarietyModel> varieties;
 
@@ -107,7 +105,6 @@ class HarvestCalendarError extends HarvestCalendarState {
   List<Object?> get props => [message];
 }
 
-// ── BLoC ──
 class HarvestCalendarBloc
     extends Bloc<HarvestCalendarEvent, HarvestCalendarState> {
   final CatalogRepository repository;

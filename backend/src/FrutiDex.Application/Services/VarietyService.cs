@@ -44,7 +44,6 @@ public class VarietyService : IVarietyService
 
     public async Task<VarietyResponseDto> CreateVarietyAsync(CreateVarietyRequestDto request, CancellationToken cancellationToken = default)
     {
-        // Verificar que la especie padre exista
         var speciesExists = await _speciesRepository.ExistsAsync(request.SpeciesId, cancellationToken);
         if (!speciesExists)
         {
@@ -75,7 +74,6 @@ public class VarietyService : IVarietyService
         }
         existing.UpdatedAt = DateTime.UtcNow;
 
-        // Actualizar traducciones
         foreach (var translationDto in request.Translations)
         {
             var existingTranslation = existing.Translations
@@ -98,7 +96,6 @@ public class VarietyService : IVarietyService
             }
         }
 
-        // Reemplazar ventanas de cosecha si se envían nuevas
         if (request.HarvestWindows.Any())
         {
             existing.HarvestWindows.Clear();
@@ -133,4 +130,3 @@ public class VarietyService : IVarietyService
         return true;
     }
 }
-

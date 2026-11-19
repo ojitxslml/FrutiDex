@@ -34,11 +34,9 @@ public class VarietyResponseDto
     public int SpeciesId { get; set; }
     public string? SpeciesName { get; set; }
 
-    // Nombre comercial universal (ej. "Santina")
     public string Name { get; set; } = string.Empty;
     public string? BreederOrigin { get; set; }
 
-    // Parámetros técnicos agronómicos
     public double? BrixMin { get; set; }
     public double? BrixMax { get; set; }
     public double? AcidityLevel { get; set; }
@@ -46,14 +44,11 @@ public class VarietyResponseDto
     public string? HexColorSample { get; set; }
     public string? ImageUrl { get; set; }
 
-    // Textos traducidos según el idioma solicitado
     public string? Description { get; set; }
     public string? SkinColorDescription { get; set; }
 
-    // Ventanas de cosecha
     public List<HarvestWindowDto> HarvestWindows { get; set; } = new();
 
-    // Traducciones completas (para edición/administración)
     public List<VarietyTranslationDto> Translations { get; set; } = new();
 }
 
@@ -85,4 +80,3 @@ public class UpdateVarietyRequestDto
     public List<VarietyTranslationDto> Translations { get; set; } = new();
     public List<CreateHarvestWindowRequestDto> HarvestWindows { get; set; } = new();
 }
-

@@ -8,12 +8,10 @@ public static class VarietyMappingExtensions
 {
     public static VarietyResponseDto ToDto(this Variety variety, string languageCode = "es")
     {
-        // Buscar traducción en el idioma pedido o usar fallback
         var translation = variety.Translations
             .FirstOrDefault(t => t.LanguageCode.Equals(languageCode, StringComparison.OrdinalIgnoreCase))
             ?? variety.Translations.FirstOrDefault();
 
-        // Nombre de la especie asociada si fue incluida
         var speciesTranslation = variety.Species?.Translations
             .FirstOrDefault(t => t.LanguageCode.Equals(languageCode, StringComparison.OrdinalIgnoreCase))
             ?? variety.Species?.Translations.FirstOrDefault();
@@ -81,4 +79,3 @@ public static class VarietyMappingExtensions
         };
     }
 }
-

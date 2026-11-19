@@ -2,7 +2,7 @@ class CountryInfo {
   final String code;
   final String nameEs;
   final String nameEn;
-  final int defaultHemisphere; // 1 = South, 2 = North
+  final int defaultHemisphere;
   final int activeVarieties;
   final String? mainRegion;
   final double? latitude;
@@ -19,27 +19,17 @@ class CountryInfo {
     this.longitude,
   });
 
-  /// Indica si el país tiene datos comerciales de cosecha en FrutiDex
   bool get hasCommercialData => activeVarieties > 0;
 
-  /// Bandera dinámica generada mediante símbolos indicadores regionales Unicode
-  String get flag {
-    if (code.length != 2) return '🌐';
-    final upper = code.toUpperCase();
-    return String.fromCharCode(0x1F1E6 + upper.codeUnitAt(0) - 65) +
-           String.fromCharCode(0x1F1E6 + upper.codeUnitAt(1) - 65);
-  }
 
-  /// Retorna el nombre según el idioma seleccionado
+
   String getName(String languageCode) {
     return languageCode.toLowerCase().startsWith('en') ? nameEn : nameEs;
   }
 
-  /// Compatibilidad regresiva con la propiedad .name
   String get name => nameEs;
 
   static const List<CountryInfo> supportedCountries = [
-    // --- Principales Productores y Exportadores Mundiales con Catálogo Activo ---
     CountryInfo(code: 'CL', nameEs: 'Chile', nameEn: 'Chile', defaultHemisphere: 1, activeVarieties: 56, mainRegion: 'Valle Central (Curicó/O\'Higgins)', latitude: -34.98, longitude: -71.24),
     CountryInfo(code: 'ES', nameEs: 'España', nameEn: 'Spain', defaultHemisphere: 2, activeVarieties: 51, mainRegion: 'Murcia y Valle del Ebro', latitude: 37.99, longitude: -1.13),
     CountryInfo(code: 'US', nameEs: 'Estados Unidos', nameEn: 'United States', defaultHemisphere: 2, activeVarieties: 38, mainRegion: 'California Central Valley', latitude: 36.74, longitude: -119.78),
@@ -60,7 +50,6 @@ class CountryInfo {
     CountryInfo(code: 'GR', nameEs: 'Grecia', nameEn: 'Greece', defaultHemisphere: 2, activeVarieties: 1, mainRegion: 'Pieria y Creta', latitude: 35.24, longitude: 24.80),
     CountryInfo(code: 'DE', nameEs: 'Alemania', nameEn: 'Germany', defaultHemisphere: 2, activeVarieties: 1, mainRegion: 'Altes Land y Bodensee', latitude: 53.53, longitude: 9.68),
 
-    // --- Países de la Red Oficial FAO Crop Calendar ---
     CountryInfo(code: 'DZ', nameEs: 'Argelia', nameEn: 'Algeria', defaultHemisphere: 2),
     CountryInfo(code: 'AZ', nameEs: 'Azerbaiyán', nameEn: 'Azerbaijan', defaultHemisphere: 2),
     CountryInfo(code: 'BD', nameEs: 'Bangladesh', nameEn: 'Bangladesh', defaultHemisphere: 2),
@@ -68,10 +57,8 @@ class CountryInfo {
     CountryInfo(code: 'BI', nameEs: 'Burundi', nameEn: 'Burundi', defaultHemisphere: 1),
     CountryInfo(code: 'CM', nameEs: 'Camerún', nameEn: 'Cameroon', defaultHemisphere: 2),
     CountryInfo(code: 'CV', nameEs: 'Cabo Verde', nameEn: 'Cape Verde', defaultHemisphere: 2),
-    CountryInfo(code: 'CO', nameEs: 'Colombia', nameEn: 'Colombia', defaultHemisphere: 2),
     CountryInfo(code: 'CI', nameEs: 'Costa de Marfil', nameEn: 'Ivory Coast', defaultHemisphere: 2),
     CountryInfo(code: 'DJ', nameEs: 'Yibuti', nameEn: 'Djibouti', defaultHemisphere: 2),
-    CountryInfo(code: 'EC', nameEs: 'Ecuador', nameEn: 'Ecuador', defaultHemisphere: 1),
     CountryInfo(code: 'EG', nameEs: 'Egipto', nameEn: 'Egypt', defaultHemisphere: 2),
     CountryInfo(code: 'ER', nameEs: 'Eritrea', nameEn: 'Eritrea', defaultHemisphere: 2),
     CountryInfo(code: 'SZ', nameEs: 'Esuatini', nameEn: 'Eswatini', defaultHemisphere: 1),
@@ -91,7 +78,6 @@ class CountryInfo {
     CountryInfo(code: 'MG', nameEs: 'Madagascar', nameEn: 'Madagascar', defaultHemisphere: 1),
     CountryInfo(code: 'MW', nameEs: 'Malaui', nameEn: 'Malawi', defaultHemisphere: 1),
     CountryInfo(code: 'ML', nameEs: 'Malí', nameEn: 'Mali', defaultHemisphere: 2),
-    CountryInfo(code: 'MA', nameEs: 'Marruecos', nameEn: 'Morocco', defaultHemisphere: 2),
     CountryInfo(code: 'MR', nameEs: 'Mauritania', nameEn: 'Mauritania', defaultHemisphere: 2),
     CountryInfo(code: 'MZ', nameEs: 'Mozambique', nameEn: 'Mozambique', defaultHemisphere: 1),
     CountryInfo(code: 'MM', nameEs: 'Myanmar', nameEn: 'Myanmar', defaultHemisphere: 2),

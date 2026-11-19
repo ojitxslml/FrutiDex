@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { Species, Variety } from '../types';
-import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
+import { countryCodes, fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
@@ -12,7 +12,7 @@ export const apiClient = axios.create({
   timeout: 5000,
 });
 
-// Interceptor para inyectar token JWT automáticamente
+// Adjunta la sesión al consultar el catálogo.
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem('frutidex_token');
   if (token) {
@@ -21,7 +21,6 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
-// Interceptor para manejo de 401
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -56,13 +55,12 @@ function isDemoMode() {
   return localStorage.getItem('frutidex_demo') === 'true';
 }
 
-// Map Variety backend DTO to frontend Variety with aliases
 function normalizeVariety(v: any): Variety {
   const brixDeg = v.brixDegrees ?? (v.brixMin && v.brixMax ? (v.brixMin + v.brixMax) / 2 : (v.brixMin ?? 16));
   const windows = (v.harvestWindows || []).map((w: any) => ({
     ...w,
     hemisphere: w.hemisphere === "North" ? 2 : w.hemisphere === "South" ? 1 : w.hemisphere,
-    countryCode: w.countryCode || (w.country === 'Chile' ? 'CL' : w.country === 'Perú' ? 'PE' : w.country === 'España' ? 'ES' : w.country === 'Estados Unidos' ? 'US' : w.country === 'México' ? 'MX' : w.country === 'Argentina' ? 'AR' : w.country === 'Italia' ? 'IT' : w.country === 'Nueva Zelanda' ? 'NZ' : 'CL'),
+    countryCode: w.countryCode || countryCodes.get(w.country),
     peakWeek: w.peakWeek || Math.round((w.startWeek + w.endWeek) / 2)
   }));
 
@@ -209,11 +207,7 @@ export const speciesApi = {
   },
 
   async delete(id: number | string): Promise<void> {
-    try {
-      await apiClient.delete(`/species/${id}`);
-    } catch {
-      // Handled locally
-    }
+    if (!isDemoMode()) await apiClient.delete(`/species/${id}`);
   },
 };
 
@@ -300,11 +294,7 @@ export const varietiesApi = {
   },
 
   async delete(id: number | string): Promise<void> {
-    try {
-      await apiClient.delete(`/varieties/${id}`);
-    } catch {
-      // Handled locally
-    }
+    if (!isDemoMode()) await apiClient.delete(`/varieties/${id}`);
   },
 };
 

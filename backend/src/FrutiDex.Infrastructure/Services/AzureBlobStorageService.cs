@@ -52,7 +52,6 @@ public class AzureBlobStorageService : IBlobStorageService
             var containerClient = _blobServiceClient.GetBlobContainerClient(containerName.ToLowerInvariant());
             await containerClient.CreateIfNotExistsAsync(PublicAccessType.Blob, cancellationToken: cancellationToken);
 
-            // Clean filename and add unique timestamp prefix
             var cleanFileName = Path.GetFileName(fileName);
             var extension = Path.GetExtension(cleanFileName).ToLowerInvariant();
             if (string.IsNullOrEmpty(extension))

@@ -56,7 +56,6 @@ public class FavoriteService : IFavoriteService
 
         var created = await _favoriteRepository.AddAsync(favorite, cancellationToken);
         
-        // Cargar entidad completa para DTO de respuesta
         created.Variety = variety;
 
         return MapToDto(created, languageCode);
@@ -111,4 +110,3 @@ public class FavoriteService : IFavoriteService
         };
     }
 }
-

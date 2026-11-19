@@ -23,7 +23,7 @@ public class MediaController : ControllerBase
         "image/jpeg", "image/png", "image/webp", "image/gif"
     };
 
-    private const long MaxFileSize = 10 * 1024 * 1024; // 10 MB
+    private const long MaxFileSize = 10 * 1024 * 1024;
 
     public MediaController(
         IBlobStorageService blobStorageService,
@@ -35,9 +35,6 @@ public class MediaController : ControllerBase
         _logger = logger;
     }
 
-    /// <summary>
-    /// Sube una fotografía de especie botánica a Azure Blob Storage (contenedor: fd-species).
-    /// </summary>
     [HttpPost("upload/species")]
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> UploadSpeciesImage(
@@ -48,9 +45,6 @@ public class MediaController : ControllerBase
         return await ProcessImageUploadAsync(file, containerName, cancellationToken);
     }
 
-    /// <summary>
-    /// Sube una fotografía de variedad o cultivar a Azure Blob Storage (contenedor: fd-varieties).
-    /// </summary>
     [HttpPost("upload/variety")]
     [Consumes("multipart/form-data")]
     public async Task<IActionResult> UploadVarietyImage(
@@ -61,6 +55,7 @@ public class MediaController : ControllerBase
         return await ProcessImageUploadAsync(file, containerName, cancellationToken);
     }
 
+    // Comprueba la imagen antes de guardarla.
     private async Task<IActionResult> ProcessImageUploadAsync(
         IFormFile file,
         string containerName,

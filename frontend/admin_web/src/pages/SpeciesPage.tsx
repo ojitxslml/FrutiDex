@@ -7,7 +7,6 @@ import {
   Edit3, 
   Trash2, 
   Layers, 
-  Filter, 
   CheckCircle2, 
   AlertCircle
 } from 'lucide-react';
@@ -20,7 +19,6 @@ export const SpeciesPage: React.FC = () => {
   const [speciesList, setSpeciesList] = useState<Species[]>(fallbackSpecies);
   const [varietiesList, setVarietiesList] = useState<Variety[]>(fallbackVarieties);
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedSeason, setSelectedSeason] = useState('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSpecies, setEditingSpecies] = useState<Species | null>(null);
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
@@ -74,10 +72,9 @@ export const SpeciesPage: React.FC = () => {
       setTimeout(() => setNotification(null), 4000);
     } catch (err) {
       console.error(err);
-      setSpeciesList(prev => prev.filter(s => s.id !== id));
       setNotification({
-        type: 'success',
-        message: `Especie "${name}" removida localmente.`
+        type: 'error',
+        message: 'No se pudo eliminar la especie.'
       });
       setTimeout(() => setNotification(null), 4000);
     }
@@ -103,7 +100,6 @@ export const SpeciesPage: React.FC = () => {
     setTimeout(() => setNotification(null), 4000);
   };
 
-  // Filter species
   const filteredSpecies = speciesList.filter(s => {
     const nameStr = s.commonName || s.name || '';
     const nameEnStr = s.nameEn || s.translations?.en?.commonName || '';
@@ -114,14 +110,12 @@ export const SpeciesPage: React.FC = () => {
       nameEnStr.toLowerCase().includes(searchTerm.toLowerCase()) ||
       sciStr.toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesSeason = selectedSeason === 'all' || (s.season && s.season.toLowerCase().includes(selectedSeason.toLowerCase()));
 
-    return matchesSearch && matchesSeason;
+    return matchesSearch;
   });
 
   return (
     <div className="space-y-6 animate-fadeIn">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
@@ -141,7 +135,6 @@ export const SpeciesPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Notifications */}
       {notification && (
         <div className={`p-4 rounded-xl flex items-center gap-3 text-sm ${
           notification.type === 'success' 
@@ -157,7 +150,6 @@ export const SpeciesPage: React.FC = () => {
         </div>
       )}
 
-      {/* Filter and Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="relative w-full md:w-96">
           <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -173,25 +165,12 @@ export const SpeciesPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3 w-full md:w-auto">
-          <Filter className="w-4 h-4 text-slate-400" />
-          <select
-            value={selectedSeason}
-            onChange={(e) => setSelectedSeason(e.target.value)}
-            className="w-full md:w-auto px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          >
-            <option value="all">Todas las Estaciones</option>
-            <option value="verano">Verano</option>
-            <option value="otoño">Otoño</option>
-            <option value="invierno">Invierno</option>
-            <option value="primavera">Primavera</option>
-          </select>
           <span className="text-xs text-slate-500 font-medium px-2 py-1 bg-slate-100 rounded-lg">
             {filteredSpecies.length} de {speciesList.length} especies
           </span>
         </div>
       </div>
 
-      {/* Species Grid / Table */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -200,7 +179,6 @@ export const SpeciesPage: React.FC = () => {
                 <th className="py-3.5 px-4">Especie Botánica</th>
                 <th className="py-3.5 px-4">Nombre Científico</th>
                 <th className="py-3.5 px-4">Nombre Inglés</th>
-                <th className="py-3.5 px-4">Temporada Típica</th>
                 <th className="py-3.5 px-4 text-center">Variedades</th>
                 <th className="py-3.5 px-4 text-right">Acciones</th>
               </tr>
@@ -245,11 +223,6 @@ export const SpeciesPage: React.FC = () => {
                     <td className="py-3 px-4 text-xs text-slate-600">
                       {sp.nameEn || sp.translations?.en?.commonName || '—'}
                     </td>
-                    <td className="py-3 px-4">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">
-                        {sp.season || 'Todo el año'}
-                      </span>
-                    </td>
                     <td className="py-3 px-4 text-center">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
                         <Layers className="w-3 h-3 text-slate-400" />
@@ -279,7 +252,7 @@ export const SpeciesPage: React.FC = () => {
               })}
               {filteredSpecies.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400">
+                  <td colSpan={5} className="py-12 text-center text-slate-400">
                     <Sprout className="w-8 h-8 mx-auto mb-2 text-slate-300" />
                     <p className="text-sm font-medium">No se encontraron especies botánicas</p>
                     <p className="text-xs text-slate-400 mt-1">Prueba con otro término de búsqueda o limpia los filtros.</p>
@@ -291,7 +264,6 @@ export const SpeciesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Modal */}
       <SpeciesModal
         isOpen={isModalOpen}
         species={editingSpecies}

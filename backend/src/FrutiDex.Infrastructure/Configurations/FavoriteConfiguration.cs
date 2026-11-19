@@ -15,7 +15,6 @@ public class FavoriteConfiguration : IEntityTypeConfiguration<Favorite>
         builder.Property(f => f.CreatedAt)
             .IsRequired();
 
-        // Un usuario no puede marcar como favorita la misma variedad más de una vez
         builder.HasIndex(f => new { f.UserId, f.VarietyId })
             .IsUnique();
 
@@ -30,4 +29,3 @@ public class FavoriteConfiguration : IEntityTypeConfiguration<Favorite>
             .OnDelete(DeleteBehavior.Cascade);
     }
 }
-

@@ -1,3 +1,4 @@
+import { ThemeSelector } from '../components/layout/ThemeSelector';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -28,7 +29,8 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen login-garden flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+      <div className="absolute right-4 top-4"><ThemeSelector /></div>
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 shadow-xl shadow-emerald-500/20 mb-4 ring-4 ring-emerald-500/20">
           <Sprout className="w-10 h-10 text-white" />
@@ -37,7 +39,7 @@ export const LoginPage: React.FC = () => {
           Fruti<span className="text-emerald-400">Dex</span> Admin
         </h2>
         <p className="mt-2 text-sm text-slate-300">
-          Portal de Control Agronómico, Gestión de Catálogo y Cosechas
+          Acceso al catálogo de especies y variedades
         </p>
       </div>
 
@@ -52,7 +54,7 @@ export const LoginPage: React.FC = () => {
 
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="email" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Correo Electrónico
               </label>
               <div className="relative rounded-xl shadow-sm">
@@ -60,7 +62,7 @@ export const LoginPage: React.FC = () => {
                   <Mail className="w-5 h-5" />
                 </div>
                 <input
-                  type="email"
+                  id="email" autoComplete="username" type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -71,7 +73,7 @@ export const LoginPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="password" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Contraseña
               </label>
               <div className="relative rounded-xl shadow-sm">
@@ -79,7 +81,7 @@ export const LoginPage: React.FC = () => {
                   <Lock className="w-5 h-5" />
                 </div>
                 <input
-                  type="password"
+                  id="password" autoComplete="current-password" type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -89,19 +91,6 @@ export const LoginPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs">
-              <div className="flex items-center">
-                <input
-                  id="remember-me"
-                  type="checkbox"
-                  defaultChecked
-                  className="h-4 w-4 text-emerald-600 focus:ring-emerald-500 border-slate-300 rounded"
-                />
-                <label htmlFor="remember-me" className="ml-2 block text-slate-600">
-                  Recordar sesión
-                </label>
-              </div>
-            </div>
 
             <button
               type="submit"
@@ -121,7 +110,7 @@ export const LoginPage: React.FC = () => {
         </div>
 
         <div className="mt-6 text-center text-xs text-slate-400">
-          FrutiDex Agriculture Platform • Conectado a .NET 10 API
+          FrutiDex · Administración del catálogo
         </div>
       </div>
     </div>

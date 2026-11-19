@@ -97,7 +97,6 @@ export const ImagesPage: React.FC = () => {
     }
   };
 
-  // Filtered items
   const filteredSpecies = speciesList.filter(s => 
     (s.name || s.commonName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
     (s.nameEn || '').toLowerCase().includes(searchTerm.toLowerCase())
@@ -110,7 +109,6 @@ export const ImagesPage: React.FC = () => {
 
   return (
     <div className="space-y-6 animate-fadeIn">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
@@ -152,7 +150,6 @@ export const ImagesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Notification banner */}
       {notification && (
         <div className={`p-4 rounded-xl flex items-center gap-3 text-sm ${
           notification.type === 'success' 
@@ -168,7 +165,6 @@ export const ImagesPage: React.FC = () => {
         </div>
       )}
 
-      {/* Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
         <div className="relative w-full max-w-md">
           <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -187,9 +183,7 @@ export const ImagesPage: React.FC = () => {
         </span>
       </div>
 
-      {/* Grid of Images */}
       <div className="space-y-8">
-        {/* SPECIES SECTION */}
         {(tab === 'all' || tab === 'species') && (
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -205,7 +199,7 @@ export const ImagesPage: React.FC = () => {
                 const name = sp.name || sp.commonName;
 
                 return (
-                  <div
+                  <button type="button"
                     key={`species-${sp.id}`}
                     onClick={() => handleOpenEdit('species', sp)}
                     className="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition cursor-pointer flex flex-col relative"
@@ -235,14 +229,13 @@ export const ImagesPage: React.FC = () => {
                         {sp.scientificName || sp.iconName}
                       </p>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
           </div>
         )}
 
-        {/* VARIETIES SECTION */}
         {(tab === 'all' || tab === 'varieties') && (
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -259,7 +252,7 @@ export const ImagesPage: React.FC = () => {
                 const color = v.colorHex || v.hexColorSample;
 
                 return (
-                  <div
+                  <button type="button"
                     key={`var-${v.id}`}
                     onClick={() => handleOpenEdit('variety', v)}
                     className="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition cursor-pointer flex flex-col relative"
@@ -295,7 +288,7 @@ export const ImagesPage: React.FC = () => {
                         {v.caliber || v.caliberStandard || 'Estándar'}
                       </p>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -303,10 +296,9 @@ export const ImagesPage: React.FC = () => {
         )}
       </div>
 
-      {/* Quick Edit Modal */}
       {editingItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
+          <div role="dialog" aria-modal="true" aria-label="Cambiar fotografía" className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-150">
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">
                 <ImageIcon className="w-5 h-5 text-emerald-600" />
@@ -315,7 +307,7 @@ export const ImagesPage: React.FC = () => {
                 </h3>
               </div>
               <button 
-                onClick={() => setEditingItem(null)} disabled={isSaving}
+                aria-label="Cerrar" onClick={() => setEditingItem(null)} disabled={isSaving}
                 className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -330,11 +322,10 @@ export const ImagesPage: React.FC = () => {
                 <p role="alert" className="text-sm text-rose-700">{notification.message}</p>
               )}
 
-              {/* Action buttons */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
                 <button
                   type="button"
-                  onClick={() => setEditingItem(null)} disabled={isSaving || image.source.mode === "keep"}
+                  onClick={() => setEditingItem(null)} disabled={isSaving}
                   className="px-4 py-2 border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 transition cursor-pointer"
                 >
                   Cancelar
@@ -342,7 +333,7 @@ export const ImagesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSaveImage}
-                  disabled={isSaving}
+                  disabled={isSaving || image.source.mode === "keep"}
                   className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Check className="w-4 h-4" />
@@ -356,4 +347,3 @@ export const ImagesPage: React.FC = () => {
     </div>
   );
 };
-

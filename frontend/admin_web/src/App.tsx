@@ -3,12 +3,12 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Layout } from './components/layout/Layout';
 import { LoginPage } from './pages/LoginPage';
-import { DashboardPage } from './pages/DashboardPage';
 import { SpeciesPage } from './pages/SpeciesPage';
 import { VarietiesPage } from './pages/VarietiesPage';
 import { ImagesPage } from './pages/ImagesPage';
 import { HarvestCalendarPage } from './pages/HarvestCalendarPage';
-import { MobilePreviewPage } from './pages/MobilePreviewPage';
+const DashboardPage = React.lazy(async () => ({ default: (await import('./pages/DashboardPage')).DashboardPage }));
+const MobilePreviewPage = React.lazy(async () => ({ default: (await import('./pages/MobilePreviewPage')).MobilePreviewPage }));
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated, isDemoMode, isLoading } = useAuth();
@@ -32,6 +32,7 @@ export const App: React.FC = () => {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <React.Suspense fallback={<p role="status">Cargando catálogo…</p>}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           
@@ -53,6 +54,7 @@ export const App: React.FC = () => {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </React.Suspense>
       </BrowserRouter>
     </AuthProvider>
   );

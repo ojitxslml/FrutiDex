@@ -16,7 +16,7 @@ export const Sidebar: React.FC = () => {
   const { user, logout } = useAuth();
 
   const navItems = [
-    { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/', label: 'Resumen', icon: LayoutDashboard },
     { to: '/species', label: 'Especies Botánicas', icon: Apple },
     { to: '/varieties', label: 'Cultivares y Variedades', icon: Layers },
     { to: '/images', label: 'Gestor de Imágenes', icon: ImageIcon },
@@ -25,30 +25,28 @@ export const Sidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="w-64 bg-slate-900 text-white flex flex-col shrink-0 shadow-xl select-none">
-      {/* Brand Header */}
-      <div className="h-16 flex items-center px-6 gap-3 border-b border-slate-800 bg-slate-950/40">
+    <aside className="field-rail w-60 bg-slate-900 text-white flex flex-col shrink-0 shadow-xl select-none">
+      <div className="rail-brand h-16 flex items-center px-6 gap-3 border-b border-slate-800 bg-slate-950/40">
         <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-green-500 flex items-center justify-center text-white shadow-md shadow-emerald-900/30">
           <Sprout className="w-5 h-5" />
         </div>
         <div>
-          <h1 className="font-bold text-lg leading-tight tracking-tight text-white flex items-center gap-1.5">
-            Fruti<span className="text-emerald-400">Dex</span>
+          <h1 className="brand-title font-bold text-xl leading-tight tracking-tight text-white flex items-center gap-1.5">
+            FrutiDex
           </h1>
           <p className="text-[11px] text-slate-400 font-medium">Panel de Administración</p>
         </div>
       </div>
 
-      {/* Navigation Links */}
       <nav className="flex-1 px-3 py-6 space-y-1.5">
-        <div className="px-3 mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+        <div className="rail-section px-3 mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
           Gestión Agronómica
         </div>
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
             <NavLink
-              key={item.to}
+              key={item.to} title={item.label}
               to={item.to}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
@@ -63,10 +61,10 @@ export const Sidebar: React.FC = () => {
             </NavLink>
           );
         })}
+        <button type="button" className="mobile-logout" onClick={logout} aria-label="Cerrar sesión"><LogOut size={16}/></button>
       </nav>
 
-      {/* User & Logout Footer */}
-      <div className="p-4 border-t border-slate-800 bg-slate-950/30">
+      <div className="rail-account p-4 border-t border-slate-800 bg-slate-950/30">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 overflow-hidden">
             <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold text-xs shrink-0">
@@ -89,4 +87,3 @@ export const Sidebar: React.FC = () => {
     </aside>
   );
 };
-

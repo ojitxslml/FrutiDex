@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/theme/app_theme.dart';
 
 class MetricGauge extends StatefulWidget {
   final String title;
   final String valueText;
-  final double progress; // 0.0 a 1.0
+  final double progress;
   final IconData icon;
   final Color color;
   final String? subtitle;
@@ -38,10 +39,7 @@ class _MetricGaugeState extends State<MetricGauge>
     _progressAnimation = Tween<double>(
       begin: 0.0,
       end: widget.progress.clamp(0.0, 1.0),
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
     _controller.forward();
   }
 
@@ -49,13 +47,13 @@ class _MetricGaugeState extends State<MetricGauge>
   void didUpdateWidget(covariant MetricGauge oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.progress != widget.progress) {
-      _progressAnimation = Tween<double>(
-        begin: _progressAnimation.value,
-        end: widget.progress.clamp(0.0, 1.0),
-      ).animate(CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeOutCubic,
-      ));
+      _progressAnimation =
+          Tween<double>(
+            begin: _progressAnimation.value,
+            end: widget.progress.clamp(0.0, 1.0),
+          ).animate(
+            CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
+          );
       _controller.forward(from: 0);
     }
   }
@@ -71,9 +69,11 @@ class _MetricGaugeState extends State<MetricGauge>
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.divider.withValues(alpha: 0.5)),
+        border: Border.all(
+          color: context.colors.outlineVariant.withValues(alpha: 0.5),
+        ),
         boxShadow: [
           BoxShadow(
             color: widget.color.withValues(alpha: 0.06),
@@ -100,10 +100,10 @@ class _MetricGaugeState extends State<MetricGauge>
               Expanded(
                 child: Text(
                   widget.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textSecondary,
+                    color: context.colors.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -138,9 +138,9 @@ class _MetricGaugeState extends State<MetricGauge>
             const SizedBox(height: 6),
             Text(
               widget.subtitle!,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 10,
-                color: AppColors.textSecondary,
+                color: context.colors.onSurfaceVariant,
                 fontWeight: FontWeight.w500,
               ),
             ),
