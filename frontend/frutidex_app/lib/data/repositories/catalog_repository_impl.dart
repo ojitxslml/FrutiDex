@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:drift/drift.dart';
 import '../../core/constants/app_constants.dart';
 import '../../domain/models/harvest_window_model.dart';
 import '../../domain/models/species_model.dart';
@@ -10,7 +11,17 @@ import '../database/app_database.dart';
 class CatalogRepositoryImpl implements CatalogRepository {
   final AppDatabase db;
 
-  CatalogRepositoryImpl(this.db);
+  final Dio _api;
+  Future<void>? _activeSync;
+
+  CatalogRepositoryImpl(this.db, {Dio? api})
+      : _api = api ??
+            Dio(BaseOptions(
+              baseUrl: AppConstants.apiBaseUrl,
+              connectTimeout: const Duration(seconds: 4),
+              receiveTimeout: const Duration(seconds: 4),
+            ));
+
 
   @override
   Future<List<SpeciesModel>> getSpecies({String lang = 'es'}) async {
@@ -122,39 +133,99 @@ class CatalogRepositoryImpl implements CatalogRepository {
   }
 
   @override
-  Future<void> syncWithBackend() async {
+  Stream<String?> watchSpeciesImageUrl(int id) => db.speciesDao.watchImageUrl(id);
+
+  @override
+  Stream<String?> watchVarietyImageUrl(int id) => db.varietyDao.watchImageUrl(id);
+
+  @override
+  Future<void> syncWithBackend() {
+    return _activeSync ??= _syncImages().whenComplete(() => _activeSync = null);
+  }
+
+  Future<List<Map<String, dynamic>>?> _getCatalog(String path) async {
     try {
-      final dio = Dio(BaseOptions(
-        baseUrl: AppConstants.apiBaseUrl,
-        connectTimeout: const Duration(seconds: 4),
-        receiveTimeout: const Duration(seconds: 4),
-      ));
-
-      // 1. Sincronizar fotografías de especies
-      final speciesRes = await dio.get('/species');
-      if (speciesRes.statusCode == 200 && speciesRes.data is List) {
-        for (final item in speciesRes.data) {
-          final img = item['imageUrl'] as String?;
-          final sciName = item['scientificName'] as String?;
-          if (img != null && img.isNotEmpty && sciName != null) {
-            await db.speciesDao.updateSpeciesImageUrlByScientificName(sciName, img);
-          }
-        }
-      }
-
-      // 2. Sincronizar fotografías de variedades
-      final varietiesRes = await dio.get('/varieties');
-      if (varietiesRes.statusCode == 200 && varietiesRes.data is List) {
-        for (final item in varietiesRes.data) {
-          final img = item['imageUrl'] as String?;
-          final name = item['name'] as String?;
-          if (img != null && img.isNotEmpty && name != null) {
-            await db.varietyDao.updateVarietyImageUrlByName(name, img);
-          }
-        }
-      }
-    } catch (_) {
-      // Modo offline transparente: continúa con el catálogo local SQLite sin interrupción
+      final response = await _api.get<List<dynamic>>(path);
+      return response.data?.whereType<Map<String, dynamic>>().toList();
+    } on DioException {
+      return null; // El catálogo local sigue disponible sin conexión.
     }
+  }
+
+  Future<void> _syncImages() async {
+    final responses = await Future.wait([
+      _getCatalog('/species'),
+      _getCatalog('/varieties'),
+    ]);
+
+    final remoteSpecies = responses[0];
+    if (remoteSpecies == null) return;
+    final remoteVarieties = responses[1];
+
+    await db.transaction(() async {
+      final localSpecies = await db.select(db.speciesTable).get();
+      final localByName = <String, SpeciesTableData>{
+        for (final species in localSpecies)
+          ?_nameKey(species.scientificName): species,
+      };
+      final localByIcon = <String, SpeciesTableData>{
+        for (final species in localSpecies)
+          ?_nameKey(species.iconName): species,
+      };
+      final localByRemoteId = <int, int>{};
+
+      await db.batch((batch) async {
+        for (final item in remoteSpecies) {
+          final remoteName = _nameKey(item['scientificName']);
+          final local = remoteName == null
+              ? localByIcon[_nameKey(item['iconName'])]
+              : localByName[remoteName];
+          if (local == null) continue;
+          final remoteId = item['id'];
+          if (remoteId is int) localByRemoteId[remoteId] = local.id;
+
+          final url = _syncedImageUrl(item, local.imageUrl);
+          if (url != local.imageUrl) {
+            batch.update(db.speciesTable, SpeciesTableCompanion(imageUrl: Value(url)),
+                where: (table) => table.id.equals(local.id));
+          }
+        }
+
+        if (remoteVarieties == null) return;
+        final localVarieties = await db.select(db.varietiesTable).get();
+        final localByCultivar = {
+          for (final variety in localVarieties)
+            (variety.speciesId, _nameKey(variety.name)): variety,
+        };
+
+        for (final item in remoteVarieties) {
+          final speciesId = localByRemoteId[item['speciesId']];
+          final local = localByCultivar[(speciesId, _nameKey(item['name']))];
+          if (local == null) continue;
+          final url = _syncedImageUrl(item, local.imageUrl);
+          if (url != local.imageUrl) {
+            batch.update(db.varietiesTable, VarietiesTableCompanion(imageUrl: Value(url)),
+                where: (table) => table.id.equals(local.id));
+          }
+        }
+      });
+    });
+  }
+
+  String? _nameKey(Object? value) {
+    if (value is! String || value.trim().isEmpty) return null;
+    return value.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+  }
+
+  String? _syncedImageUrl(Map<String, dynamic> item, String? previousUrl) {
+    if (!item.containsKey('imageUrl')) return previousUrl;
+    final value = item['imageUrl'];
+    if (value == null) return null;
+    if (value is! String) return previousUrl;
+    final url = Uri.tryParse(value.trim());
+    if (url == null || !url.hasAuthority || !['https', 'http'].contains(url.scheme)) {
+      return previousUrl;
+    }
+    return url.toString();
   }
 }

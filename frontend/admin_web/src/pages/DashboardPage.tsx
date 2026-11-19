@@ -1,3 +1,4 @@
+import { CatalogPhoto } from '../components/images/CatalogPhoto';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
@@ -315,7 +316,7 @@ export const DashboardPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {varieties.slice(0, 8).map((v) => {
             const speciesObj = species.find((s) => s.id === v.speciesId);
-            const img = v.photoUrl || v.imageUrl || 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=600&auto=format&fit=crop&q=80';
+            const img = v.photoUrl || v.imageUrl;
             const color = v.colorHex || v.hexColorSample;
             const brix = v.brixDegrees || v.brixMin;
 
@@ -325,13 +326,10 @@ export const DashboardPage: React.FC = () => {
                 className="group rounded-xl border border-slate-200 overflow-hidden hover:border-emerald-500 hover:shadow-md transition bg-slate-50/50 flex flex-col"
               >
                 <div className="h-32 w-full overflow-hidden relative bg-slate-200">
-                  <img
+                  <CatalogPhoto
                     src={img}
                     alt={v.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=600&auto=format&fit=crop&q=80';
-                    }}
                   />
                   <span className="absolute top-2 left-2 px-2 py-0.5 text-[10px] font-bold rounded-md bg-white/90 text-slate-800 shadow">
                     {speciesObj?.name || speciesObj?.commonName || 'Fruta'}

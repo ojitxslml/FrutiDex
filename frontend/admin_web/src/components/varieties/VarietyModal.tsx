@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, Save, AlertCircle, Plus, Trash2, Globe2, Upload, Loader2, Cloud } from 'lucide-react';
+import { X, Save, AlertCircle, Plus, Trash2, Globe2 } from 'lucide-react';
 import { Variety, Species, HarvestWindow } from '../../types';
-import { mediaApi } from '../../api/client';
+import { ImagePicker, useImageSelection } from '../images/ImagePicker';
 
 interface VarietyModalProps {
   isOpen: boolean;
@@ -43,10 +43,9 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
   const [acidityLevel, setAcidityLevel] = useState<number>(6.5);
   const [caliberStandard, setCaliberStandard] = useState('28-30mm');
   const [hexColorSample, setHexColorSample] = useState('#5C061C');
-  const [imageUrl, setImageUrl] = useState('');
+  const image = useImageSelection();
   const [harvestWindows, setHarvestWindows] = useState<HarvestWindow[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -62,7 +61,6 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
       setAcidityLevel(variety.acidityLevel ?? 6.5);
       setCaliberStandard(variety.caliberStandard || '28-30mm');
       setHexColorSample(variety.hexColorSample || '#5C061C');
-      setImageUrl(variety.imageUrl || '');
       setHarvestWindows(variety.harvestWindows ? [...variety.harvestWindows] : []);
     } else {
       setSpeciesId(speciesList[0]?.id || 1);
@@ -76,11 +74,11 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
       setAcidityLevel(6.5);
       setCaliberStandard('28-30mm');
       setHexColorSample('#5C061C');
-      setImageUrl('');
       setHarvestWindows([
         { country: 'Chile', hemisphere: 1, startWeek: 45, endWeek: 49, regionName: 'Valle Central' }
       ]);
     }
+    image.reset();
     setError(null);
   }, [variety, isOpen, speciesList]);
 
@@ -112,24 +110,6 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
     setHarvestWindows(updated);
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setIsUploading(true);
-    setError(null);
-    try {
-      const uploadedUrl = await mediaApi.uploadVariety(file);
-      setImageUrl(uploadedUrl);
-    } catch (err: any) {
-      console.error(err);
-      setError(err?.response?.data?.message || 'Error al subir la imagen a Azure Blob Storage.');
-    } finally {
-      setIsUploading(false);
-      e.target.value = '';
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
@@ -140,6 +120,7 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
     try {
       setIsSubmitting(true);
       setError(null);
+      const imageUrl = await image.resolve("variety");
       await onSave({
         id: variety?.id,
         speciesId,
@@ -174,7 +155,7 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
           <h3 className="font-bold text-slate-800 text-lg">
             {variety ? `Editar Variedad: ${variety.name}` : 'Registrar Nueva Variedad Comercial'}
           </h3>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <button onClick={onClose} disabled={isSubmitting} className="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -308,90 +289,8 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
             </div>
           </div>
 
-          {/* Configuración Fotográfica / Imagen Representativa */}
-          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                <Globe2 className="w-4 h-4 text-emerald-600" />
-                <span>Fotografía del Cultivar (Azure Blob / Web)</span>
-              </label>
-
-              <div className="flex items-center gap-2">
-                <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-lg text-[11px] font-bold border border-sky-200 transition">
-                  {isUploading ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-600" />
-                  ) : (
-                    <Upload className="w-3.5 h-3.5 text-sky-600" />
-                  )}
-                  <span>{isUploading ? 'Subiendo a Azure...' : 'Subir desde mi PC'}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFileUpload}
-                    className="hidden"
-                    disabled={isUploading}
-                  />
-                </label>
-
-                {speciesList.find(s => s.id === speciesId)?.imageUrl && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const spImg = speciesList.find(s => s.id === speciesId)?.imageUrl;
-                      if (spImg) setImageUrl(spImg);
-                    }}
-                    className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-100/60 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition cursor-pointer"
-                  >
-                    Usar foto especie
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-200 shrink-0 relative shadow-sm">
-                {imageUrl ? (
-                  <img
-                    src={imageUrl}
-                    alt={name || 'Previa'}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=300&auto=format&fit=crop&q=80';
-                    }}
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">
-                    Sin foto
-                  </div>
-                )}
-                {hexColorSample && (
-                  <span
-                    className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full border border-white shadow"
-                    style={{ backgroundColor: hexColorSample }}
-                  />
-                )}
-                {imageUrl && imageUrl.includes('blob.core.windows.net') && (
-                  <span className="absolute top-1 left-1 px-1 py-0.5 rounded text-[8px] font-bold bg-sky-600 text-white flex items-center gap-0.5 shadow">
-                    <Cloud className="w-2.5 h-2.5" />
-                    Azure
-                  </span>
-                )}
-              </div>
-
-              <div className="flex-1 space-y-1.5">
-                <input
-                  type="url"
-                  value={imageUrl}
-                  onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="https://frutidexstorage.blob.core.windows.net/fd-varieties/... o URL web"
-                  className="w-full text-xs px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-white font-mono"
-                />
-                <p className="text-[11px] text-slate-500 leading-tight">
-                  Sube una foto directamente a Azure Blob Storage (contenedor: <code className="text-slate-700 font-bold">fd-varieties</code>) o ingresa un enlace HTTPS.
-                </p>
-              </div>
-            </div>
-          </div>
+          <ImagePicker source={image.source} onChange={image.setSource}
+            currentUrl={variety?.imageUrl || variety?.photoUrl} disabled={isSubmitting} />
 
           {/* Descripciones Bilingües */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -497,7 +396,7 @@ export const VarietyModal: React.FC<VarietyModalProps> = ({
           <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0">
             <button
               type="button"
-              onClick={onClose}
+              onClick={onClose} disabled={isSubmitting}
               className="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
             >
               Cancelar

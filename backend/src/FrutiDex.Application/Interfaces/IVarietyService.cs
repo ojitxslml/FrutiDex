@@ -11,6 +11,7 @@ public interface IVarietyService
     Task<IReadOnlyList<VarietyResponseDto>> GetVarietiesByHarvestWeekAsync(int weekNumber, Hemisphere hemisphere, string languageCode = "es", CancellationToken cancellationToken = default);
     Task<VarietyResponseDto> CreateVarietyAsync(CreateVarietyRequestDto request, CancellationToken cancellationToken = default);
     Task<VarietyResponseDto?> UpdateVarietyAsync(int id, UpdateVarietyRequestDto request, CancellationToken cancellationToken = default);
+    Task<bool> UpdateImageUrlAsync(int id, string imageUrl, CancellationToken cancellationToken = default);
     Task<bool> DeleteVarietyAsync(int id, CancellationToken cancellationToken = default);
 }
 

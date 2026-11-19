@@ -1,3 +1,4 @@
+import { CatalogPhoto } from '../components/images/CatalogPhoto';
 import React, { useState, useEffect } from 'react';
 import { 
   Image as ImageIcon, 
@@ -13,150 +14,86 @@ import {
   X,
   Layers,
   Sprout,
-  Upload,
-  Loader2,
   Cloud
 } from 'lucide-react';
 import { Species, Variety } from '../types';
-import { speciesApi, varietiesApi, mediaApi, SPECIES_DEFAULT_PHOTOS } from '../api/client';
+import { speciesApi, varietiesApi } from '../api/client';
 import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
-
-// Curated verified preset bank for easy 1-click swapping
-const PHOTO_PRESETS: Record<string, { label: string; url: string }[]> = {
-  cherry: [
-    { label: 'Cerezas caoba oscuras', url: 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Cerezas frescas en rama', url: 'https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Cerezas bicolores Rainier', url: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&w=600&q=80' }
-  ],
-  apple: [
-    { label: 'Manzana verde ácida Granny', url: 'https://images.unsplash.com/photo-1590005354167-6da97870c757?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Manzana roja Honeycrisp / Gala', url: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Manzana Fuji / Pink Lady', url: 'https://images.unsplash.com/photo-1579613832125-5d34a13ffe0a?auto=format&fit=crop&w=600&q=80' }
-  ],
-  grape: [
-    { label: 'Uva blanca Sweet Globe', url: 'https://images.unsplash.com/photo-1528132596460-787bb7adfd5f?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Uva roja Crimson / Flame', url: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Uva negra Sable / Midnight', url: 'https://images.unsplash.com/photo-1596363505729-4190a9506133?auto=format&fit=crop&w=600&q=80' }
-  ],
-  blueberry: [
-    { label: 'Arándano fresco en racimo', url: 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Arándanos maduros con flor de cera', url: 'https://images.unsplash.com/photo-1506459225024-1428097a7e18?auto=format&fit=crop&w=600&q=80' }
-  ],
-  avocado: [
-    { label: 'Palta Hass con corte', url: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Paltas Hass en cosecha', url: 'https://images.unsplash.com/photo-1601039641847-7857b994d704?auto=format&fit=crop&w=600&q=80' }
-  ],
-  kiwi: [
-    { label: 'Kiwi Hayward verde', url: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80' },
-    { label: 'Kiwi SunGold amarillo', url: 'https://images.unsplash.com/photo-1618897996318-5a901fa6ca71?auto=format&fit=crop&w=600&q=80' }
-  ]
-};
+import { ImagePicker, useImageSelection } from '../components/images/ImagePicker';
+import { useAuth } from '../context/AuthContext';
 
 export const ImagesPage: React.FC = () => {
+  const { isDemoMode } = useAuth();
+  const [canEdit, setCanEdit] = useState(false);
   const [speciesList, setSpeciesList] = useState<Species[]>(fallbackSpecies);
   const [varietiesList, setVarietiesList] = useState<Variety[]>(fallbackVarieties);
   const [tab, setTab] = useState<'all' | 'species' | 'varieties'>('all');
   const [searchTerm, setSearchTerm] = useState('');
-  const [editingItem, setEditingItem] = useState<{ type: 'species' | 'variety'; id: number; name: string; currentUrl: string; iconOrSpecies?: string } | null>(null);
-  const [newUrl, setNewUrl] = useState('');
+  const [editingItem, setEditingItem] = useState<{ type: 'species' | 'variety'; id: number; name: string; currentUrl: string } | null>(null);
+  const image = useImageSelection();
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [isSaving, setIsSaving] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !editingItem) return;
-
-    setIsUploading(true);
-    try {
-      const url = editingItem.type === 'species'
-        ? await mediaApi.uploadSpecies(file)
-        : await mediaApi.uploadVariety(file);
-      setNewUrl(url);
-    } catch (err: any) {
-      console.error(err);
-      setNotification({
-        type: 'error',
-        message: 'Error al subir la imagen a Azure Blob Storage.'
-      });
-    } finally {
-      setIsUploading(false);
-      e.target.value = '';
-    }
-  };
-
   useEffect(() => {
     const fetchData = async () => {
       try {
         const [specRes, varRes] = await Promise.all([
-          speciesApi.getAll(),
-          varietiesApi.getAll()
+          speciesApi.getAll(false),
+          varietiesApi.getAll(false)
         ]);
-        if (specRes && specRes.length > 0) setSpeciesList(specRes);
-        if (varRes && varRes.length > 0) setVarietiesList(varRes);
+        setSpeciesList(specRes);
+        setVarietiesList(varRes);
+        setCanEdit(!isDemoMode);
       } catch (err) {
         console.warn('Usando catálogo local para imágenes', err);
       }
     };
 
     fetchData();
-  }, []);
+  }, [isDemoMode]);
 
   const handleOpenEdit = (type: 'species' | 'variety', item: Species | Variety) => {
-    const current = type === 'species' 
-      ? (item as Species).imageUrl || (item as Species).photoUrl || ''
-      : (item as Variety).imageUrl || (item as Variety).photoUrl || '';
+    if (!canEdit) {
+      setNotification({ type: 'error', message: 'Conéctate al catálogo con una cuenta de administrador para cambiar las fotos.' });
+      return;
+    }
+    setNotification(null);
+    const current = item.imageUrl || item.photoUrl || '';
     
     setEditingItem({
       type,
       id: item.id,
       name: item.name || (item as Species).commonName || '',
-      currentUrl: current,
-      iconOrSpecies: type === 'species' ? (item as Species).iconName : String((item as Variety).speciesId)
+      currentUrl: current
     });
-    setNewUrl(current);
+    image.reset();
   };
 
   const handleSaveImage = async () => {
-    if (!editingItem) return;
+    if (!editingItem || !canEdit || isSaving) return;
     setIsSaving(true);
+    setNotification(null);
 
     try {
+      const url = await image.resolve(editingItem.type);
+      if (!url) return;
       if (editingItem.type === 'species') {
-        const updated = await speciesApi.update(editingItem.id, {
-          imageUrl: newUrl,
-          photoUrl: newUrl
-        });
-        setSpeciesList(prev => prev.map(s => s.id === editingItem.id ? { ...s, imageUrl: newUrl, photoUrl: newUrl } : s));
+        await speciesApi.updateImage(editingItem.id, url);
+        setSpeciesList(items => items.map(item => item.id === editingItem.id
+          ? { ...item, imageUrl: url, photoUrl: url } : item));
       } else {
-        const updated = await varietiesApi.update(editingItem.id, {
-          imageUrl: newUrl,
-          photoUrl: newUrl
-        });
-        setVarietiesList(prev => prev.map(v => v.id === editingItem.id ? { ...v, imageUrl: newUrl, photoUrl: newUrl } : v));
+        await varietiesApi.updateImage(editingItem.id, url);
+        setVarietiesList(items => items.map(item => item.id === editingItem.id
+          ? { ...item, imageUrl: url, photoUrl: url } : item));
       }
-
-      setNotification({
-        type: 'success',
-        message: `Fotografía de "${editingItem.name}" actualizada con éxito.`
-      });
+      setNotification({ type: 'success', message: 'Fotografía actualizada en el catálogo.' });
       setEditingItem(null);
-    } catch (err) {
-      console.error(err);
-      // Local fallback update
-      if (editingItem.type === 'species') {
-        setSpeciesList(prev => prev.map(s => s.id === editingItem.id ? { ...s, imageUrl: newUrl, photoUrl: newUrl } : s));
-      } else {
-        setVarietiesList(prev => prev.map(v => v.id === editingItem.id ? { ...v, imageUrl: newUrl, photoUrl: newUrl } : v));
-      }
+    } catch (error: any) {
       setNotification({
-        type: 'success',
-        message: `Fotografía de "${editingItem.name}" actualizada localmente.`
+        type: 'error',
+        message: error?.response?.data?.message || error.message || 'No se pudo guardar la fotografía.',
       });
-      setEditingItem(null);
     } finally {
       setIsSaving(false);
-      setTimeout(() => setNotification(null), 4000);
     }
   };
 
@@ -264,7 +201,7 @@ export const ImagesPage: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {filteredSpecies.map(sp => {
-                const img = sp.imageUrl || sp.photoUrl || SPECIES_DEFAULT_PHOTOS[(sp.iconName || '').toLowerCase()] || 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80';
+                const img = sp.imageUrl || sp.photoUrl;
                 const name = sp.name || sp.commonName;
 
                 return (
@@ -274,13 +211,10 @@ export const ImagesPage: React.FC = () => {
                     className="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition cursor-pointer flex flex-col relative"
                   >
                     <div className="h-32 w-full bg-slate-100 relative overflow-hidden">
-                      <img
+                      <CatalogPhoto
                         src={img}
                         alt={name}
                         className="w-full h-full object-cover group-hover:scale-108 transition duration-300"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=80';
-                        }}
                       />
                       <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/40 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
                         <span className="inline-flex items-center gap-1.5 bg-white text-slate-900 text-xs font-bold px-2.5 py-1 rounded-lg shadow">
@@ -320,7 +254,7 @@ export const ImagesPage: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {filteredVarieties.map(v => {
-                const img = v.photoUrl || v.imageUrl || 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=400&auto=format&fit=crop&q=80';
+                const img = v.photoUrl || v.imageUrl;
                 const spObj = speciesList.find(s => s.id === v.speciesId);
                 const color = v.colorHex || v.hexColorSample;
 
@@ -331,13 +265,10 @@ export const ImagesPage: React.FC = () => {
                     className="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-emerald-500 hover:shadow-lg transition cursor-pointer flex flex-col relative"
                   >
                     <div className="h-32 w-full bg-slate-100 relative overflow-hidden">
-                      <img
+                      <CatalogPhoto
                         src={img}
                         alt={v.name}
                         className="w-full h-full object-cover group-hover:scale-108 transition duration-300"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=400&auto=format&fit=crop&q=80';
-                        }}
                       />
                       <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/40 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
                         <span className="inline-flex items-center gap-1.5 bg-white text-slate-900 text-xs font-bold px-2.5 py-1 rounded-lg shadow">
@@ -384,7 +315,7 @@ export const ImagesPage: React.FC = () => {
                 </h3>
               </div>
               <button 
-                onClick={() => setEditingItem(null)} 
+                onClick={() => setEditingItem(null)} disabled={isSaving}
                 className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -392,88 +323,18 @@ export const ImagesPage: React.FC = () => {
             </div>
 
             <div className="p-6 space-y-5">
-              {/* Image Preview & URL */}
-              <div className="space-y-3">
-                <div className="relative h-48 w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-inner flex items-center justify-center">
-                  {newUrl ? (
-                    <img
-                      src={newUrl}
-                      alt="Previa en vivo"
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80';
-                      }}
-                    />
-                  ) : (
-                    <span className="text-xs text-slate-400">Sin URL configurada</span>
-                  )}
-                  <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-semibold">
-                    Previsualización en tiempo real
-                  </span>
-                </div>
+              <ImagePicker source={image.source} onChange={image.setSource}
+                currentUrl={editingItem.currentUrl} disabled={isSaving} />
 
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    URL de la Fotografía (Azure Blob / HTTPS)
-                  </label>
-
-                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-lg text-xs font-bold border border-sky-200 transition">
-                    {isUploading ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-600" />
-                    ) : (
-                      <Upload className="w-3.5 h-3.5 text-sky-600" />
-                    )}
-                    <span>{isUploading ? 'Subiendo a Azure...' : 'Subir desde mi PC'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleFileUpload}
-                      className="hidden"
-                      disabled={isUploading}
-                    />
-                  </label>
-                </div>
-                <input
-                  type="url"
-                  value={newUrl}
-                  onChange={(e) => setNewUrl(e.target.value)}
-                  placeholder="https://frutidexstorage.blob.core.windows.net/... o URL web"
-                  className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none font-mono"
-                />
-              </div>
-
-              {/* Suggestions Presets */}
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Sugerencias de Fotografías Verificadas</span>
-                </label>
-                <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1 bg-slate-50 rounded-xl border border-slate-200">
-                  {Object.entries(PHOTO_PRESETS).flatMap(([key, presets]) => 
-                    presets.map((p, idx) => (
-                      <button
-                        key={`${key}-${idx}`}
-                        type="button"
-                        onClick={() => setNewUrl(p.url)}
-                        className={`p-2 rounded-lg text-left text-xs transition border flex items-center gap-2 cursor-pointer ${
-                          newUrl === p.url
-                            ? 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold'
-                            : 'bg-white border-slate-200 hover:bg-slate-100 text-slate-700'
-                        }`}
-                      >
-                        <img src={p.url} alt="" className="w-6 h-6 rounded object-cover shrink-0" />
-                        <span className="truncate text-[11px]">{p.label}</span>
-                      </button>
-                    ))
-                  )}
-                </div>
-              </div>
+              {notification?.type === 'error' && (
+                <p role="alert" className="text-sm text-rose-700">{notification.message}</p>
+              )}
 
               {/* Action buttons */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
                 <button
                   type="button"
-                  onClick={() => setEditingItem(null)}
+                  onClick={() => setEditingItem(null)} disabled={isSaving || image.source.mode === "keep"}
                   className="px-4 py-2 border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 transition cursor-pointer"
                 >
                   Cancelar

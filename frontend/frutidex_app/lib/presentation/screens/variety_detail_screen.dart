@@ -11,6 +11,7 @@ import '../bloc/country/country_cubit.dart';
 import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/language/language_cubit.dart';
 import '../bloc/variety/variety_bloc.dart';
+import '../widgets/catalog_image.dart';
 import '../widgets/country_selector_sheet.dart';
 import '../widgets/language_selector_button.dart';
 import '../widgets/metric_gauge.dart';
@@ -92,27 +93,30 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                       background: Stack(
                         fit: StackFit.expand,
                         children: [
-                          if (variety.imageUrl != null && variety.imageUrl!.isNotEmpty)
-                            Hero(
-                              tag: 'variety_img_${variety.id}',
-                              child: CachedNetworkImage(
-                                imageUrl: variety.imageUrl!,
-                                fit: BoxFit.cover,
-                                memCacheWidth: 600,
-                                memCacheHeight: 400,
-                                errorWidget: (context, url, error) => Container(color: swatchColor),
-                              ),
-                            )
-                          else
-                            Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                  colors: [swatchColor, swatchColor.withValues(alpha: 0.7)],
-                                ),
-                              ),
+                          Hero(
+                            tag: 'variety_img_${variety.id}',
+                            child: CatalogImage(
+                              id: variety.id,
+                              initialUrl: variety.imageUrl,
+                              builder: (url) => url != null && url.isNotEmpty
+                                  ? CachedNetworkImage(
+                                      imageUrl: url,
+                                      fit: BoxFit.cover,
+                                      memCacheWidth: 600,
+                                      memCacheHeight: 400,
+                                      errorWidget: (context, url, error) => Container(color: swatchColor),
+                                    )
+                                  : DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: [swatchColor, swatchColor.withValues(alpha: 0.7)],
+                                        ),
+                                      ),
+                                    ),
                             ),
+                          ),
                           // Bottom gradient for title readability
                           Container(
                             decoration: BoxDecoration(

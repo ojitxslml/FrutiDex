@@ -6,6 +6,7 @@ namespace FrutiDex.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Roles = "Admin")]
 public class MediaController : ControllerBase
 {
     private readonly IBlobStorageService _blobStorageService;
@@ -114,7 +115,7 @@ public class MediaController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error al procesar subida de imagen a Azure Blob Storage en contenedor {Container}", containerName);
-            return StatusCode(500, new { message = "Error interno al subir la imagen a Azure Blob Storage.", details = ex.Message });
+            return StatusCode(500, new { message = "Error interno al subir la imagen a Azure Blob Storage." });
         }
     }
 }

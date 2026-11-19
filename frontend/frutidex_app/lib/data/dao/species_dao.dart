@@ -58,22 +58,11 @@ class SpeciesDao extends DatabaseAccessor<AppDatabase>
     return result.read(count) ?? 0;
   }
 
-  /// Actualiza la URL de imagen de una especie por su nombre científico
-  Future<void> updateSpeciesImageUrlByScientificName(String scientificName, String imageUrl) async {
-    await (update(speciesTable)..where((tbl) => tbl.scientificName.equals(scientificName))).write(
-      SpeciesTableCompanion(
-        imageUrl: Value(imageUrl),
-      ),
-    );
-  }
-
-  /// Actualiza la URL de imagen de una especie por ID
-  Future<void> updateSpeciesImageUrl(int id, String imageUrl) async {
-    await (update(speciesTable)..where((tbl) => tbl.id.equals(id))).write(
-      SpeciesTableCompanion(
-        imageUrl: Value(imageUrl),
-      ),
-    );
+  Stream<String?> watchImageUrl(int id) {
+    final query = selectOnly(speciesTable)
+      ..addColumns([speciesTable.imageUrl])
+      ..where(speciesTable.id.equals(id));
+    return query.watchSingleOrNull().map((row) => row?.read(speciesTable.imageUrl)).distinct();
   }
 
   /// Verifica si la tabla de especies tiene datos

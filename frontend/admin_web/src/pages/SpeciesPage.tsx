@@ -1,3 +1,4 @@
+import { CatalogPhoto } from '../components/images/CatalogPhoto';
 import React, { useState, useEffect } from 'react';
 import { 
   Sprout, 
@@ -11,7 +12,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Species, Variety } from '../types';
-import { speciesApi, varietiesApi, SPECIES_DEFAULT_PHOTOS } from '../api/client';
+import { speciesApi, varietiesApi } from '../api/client';
 import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
 import { SpeciesModal } from '../components/species/SpeciesModal';
 
@@ -208,20 +209,17 @@ export const SpeciesPage: React.FC = () => {
               {filteredSpecies.map((sp) => {
                 const varCount = varietiesList.filter(v => v.speciesId === sp.id).length;
                 const spName = sp.commonName || sp.name || 'Especie';
-                const spImage = sp.imageUrl || sp.photoUrl || SPECIES_DEFAULT_PHOTOS[(sp.iconName || '').toLowerCase()];
+                const spImage = sp.imageUrl || sp.photoUrl;
                 return (
                   <tr key={sp.id} className="hover:bg-slate-50/80 transition group">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
                         <div className="w-11 h-11 rounded-xl overflow-hidden bg-emerald-50 border border-slate-200 shadow-sm shrink-0 relative group-hover:border-emerald-500 transition">
                           {spImage ? (
-                            <img
+                            <CatalogPhoto
                               src={spImage}
                               alt={spName}
                               className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80';
-                              }}
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-emerald-700 font-bold text-sm">

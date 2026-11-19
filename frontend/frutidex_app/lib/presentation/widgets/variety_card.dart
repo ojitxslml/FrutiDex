@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'catalog_image.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/localization/app_strings.dart';
@@ -57,9 +58,12 @@ class VarietyCard extends StatelessWidget {
                       child: SizedBox(
                         width: 72,
                         height: 72,
-                        child: variety.imageUrl != null && variety.imageUrl!.isNotEmpty
+                        child: CatalogImage(
+                          id: variety.id,
+                          initialUrl: variety.imageUrl,
+                          builder: (url) => url != null && url.isNotEmpty
                             ? CachedNetworkImage(
-                                imageUrl: variety.imageUrl!,
+                                imageUrl: url,
                                 fit: BoxFit.cover,
                                 placeholder: (context, url) => Container(
                                   color: swatchColor.withValues(alpha: 0.15),
@@ -92,6 +96,7 @@ class VarietyCard extends StatelessWidget {
                                 ),
                                 child: Icon(Icons.eco_rounded, color: swatchColor, size: 28),
                               ),
+                        ),
                       ),
                     ),
                   ),

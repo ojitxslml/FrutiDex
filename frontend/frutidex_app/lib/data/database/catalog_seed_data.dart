@@ -21,6 +21,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 1,
       "scientificName": "Prunus avium",
       "iconName": "cherry",
+      "imageUrl": null,
       "faoCropId": "0085",
       "translations": {
         "es": {
@@ -41,7 +42,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.5,
           "caliberStandard": "28-30mm",
           "hexColorSample": "#520417",
-          "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": null,
           "translations": {
             "es": {
               "description": "Cereza extra temprana de notable firmeza y pulpa crujiente. Esencial para abrir los primeros embarques aéreos a Asia en noviembre.",
@@ -95,7 +96,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.2,
           "caliberStandard": "28-30mm",
           "hexColorSample": "#5C061C",
-          "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": null,
           "translations": {
             "es": {
               "description": "Variedad temprana muy codiciada para envíos aéreos. Pulpa firme y sabor suave.",
@@ -149,7 +150,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 8.0,
           "caliberStandard": "28-32mm",
           "hexColorSample": "#4A0413",
-          "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": null,
           "translations": {
             "es": {
               "description": "Variedad autofértil de enorme productividad. Fruto grande, firme y resistente a la lluvia.",
@@ -227,7 +228,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 8.5,
           "caliberStandard": "28-32mm",
           "hexColorSample": "#3F0310",
-          "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": null,
           "translations": {
             "es": {
               "description": "Variedad tardía de excelente calidad poscosecha para largos viajes marítimos. Pedúnculo firme.",
@@ -289,7 +290,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.8,
           "caliberStandard": "26-30mm",
           "hexColorSample": "#460010",
-          "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": null,
           "translations": {
             "es": {
               "description": "El clásico histórico de exportación. Pulpa firme, crocante y muy dulce.",
@@ -333,6 +334,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 2,
       "scientificName": "Malus domestica",
       "iconName": "apple",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_46b461ac_frutidex-apple-apple.jpg",
       "faoCropId": "0012",
       "translations": {
         "es": {
@@ -353,7 +355,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 4.5,
           "caliberStandard": "75-80mm",
           "hexColorSample": "#DE3831",
-          "imageUrl": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_5679e048_frutidex-apple-royal-gala.jpg",
           "translations": {
             "es": {
               "description": "Manzana bicolor dulce y aromática. Pulpa densa, jugosa y crujiente al morder.",
@@ -463,7 +465,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 6.0,
           "caliberStandard": "70-80mm",
           "hexColorSample": "#E86D82",
-          "imageUrl": "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_60f68cc9_frutidex-apple-cripps-pink-pink-lady.jpg",
           "translations": {
             "es": {
               "description": "Distinguida por su rubor rosado sobre piel verde-amarilla. Gran balance azúcar-acidez.",
@@ -549,7 +551,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 4.0,
           "caliberStandard": "75-85mm",
           "hexColorSample": "#C7383F",
-          "imageUrl": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_a4ae3e50_frutidex-apple-fuji.jpg",
           "translations": {
             "es": {
               "description": "Manzana dulce de altísimo contenido de azúcar y crocancia insuperable. Larga vida de anaquel.",
@@ -627,7 +629,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 9.5,
           "caliberStandard": "70-80mm",
           "hexColorSample": "#7BB643",
-          "imageUrl": "https://images.unsplash.com/photo-1590005354167-6da97870c757?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_f80e42c7_frutidex-apple-granny-smith.jpg",
           "translations": {
             "es": {
               "description": "La reina de las manzanas ácidas y verdes. Pulpa muy dura, jugosa y fresca.",
@@ -703,6 +705,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 3,
       "scientificName": "Vitis vinifera",
       "iconName": "grape",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_2e71a9da_frutidex-grape-grape.jpg",
       "faoCropId": "0151",
       "translations": {
         "es": {
@@ -723,7 +726,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.0,
           "caliberStandard": "18-22mm",
           "hexColorSample": "#B71C1C",
-          "imageUrl": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_3765f27a_frutidex-grape-flame-seedless.jpg",
           "translations": {
             "es": {
               "description": "La uva roja sin semilla que inaugura la temporada de exportación. Bayas redondas crujientes con sabor dulce refrescante.",
@@ -817,7 +820,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.0,
           "caliberStandard": "18-22mm",
           "hexColorSample": "#A32842",
-          "imageUrl": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_8cbe2e6c_frutidex-grape-crimson-seedless.jpg",
           "translations": {
             "es": {
               "description": "Uva roja sin semilla tardía. Bayas cilíndricas crujientes y pedicelo firme.",
@@ -879,7 +882,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 4.5,
           "caliberStandard": "22-26mm",
           "hexColorSample": "#8EB021",
-          "imageUrl": "https://images.unsplash.com/photo-1528132596460-787bb7adfd5f?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_c1d5d6ed_frutidex-grape-sweet-globe.jpg",
           "translations": {
             "es": {
               "description": "Uva blanca sin semilla de calibre jumbo. Textura extremadamente crocante.",
@@ -933,7 +936,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.5,
           "caliberStandard": "16-19mm",
           "hexColorSample": "#A2B75A",
-          "imageUrl": "https://images.unsplash.com/photo-1528132596460-787bb7adfd5f?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_f9cf5bfe_frutidex-grape-thompson-seedless.jpg",
           "translations": {
             "es": {
               "description": "El clásico cultivar blanco sin semilla. Baya ovalada, jugosa y de suave dulzor.",
@@ -1003,7 +1006,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 4.8,
           "caliberStandard": "24-30mm",
           "hexColorSample": "#9E2A4B",
-          "imageUrl": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_054a251a_frutidex-grape-red-globe.jpg",
           "translations": {
             "es": {
               "description": "Uva rosada de enorme calibre con semilla. Gran firmeza y resistencia a viajes largos a Asia.",
@@ -1079,6 +1082,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 4,
       "scientificName": "Vaccinium corymbosum",
       "iconName": "blueberry",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_93380e25_frutidex-blueberry-blueberry.jpg",
       "faoCropId": "0095",
       "translations": {
         "es": {
@@ -1099,7 +1103,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 6.5,
           "caliberStandard": "16-20mm",
           "hexColorSample": "#2B3A67",
-          "imageUrl": "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_107f3774_frutidex-blueberry-ventura.jpg",
           "translations": {
             "es": {
               "description": "Variedad estándar temprana. Frutos de calibre uniforme, pruina clara y cicatriz seca.",
@@ -1169,7 +1173,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.8,
           "caliberStandard": "16-19mm",
           "hexColorSample": "#1F2D52",
-          "imageUrl": "https://images.unsplash.com/photo-1425934398893-310a009a77f9?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_107f3774_frutidex-blueberry-ventura.jpg",
           "translations": {
             "es": {
               "description": "Gran productividad y excepcional sabor dulce y aromático. Firmeza poscosecha superior.",
@@ -1215,7 +1219,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.0,
           "caliberStandard": "14-17mm",
           "hexColorSample": "#1A2542",
-          "imageUrl": "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_107f3774_frutidex-blueberry-ventura.jpg",
           "translations": {
             "es": {
               "description": "Variedad sin requerimiento de horas frío. Base del despegue agroexportador en climas subtropicales.",
@@ -1261,7 +1265,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 6.2,
           "caliberStandard": "18-22mm",
           "hexColorSample": "#23335A",
-          "imageUrl": "https://images.unsplash.com/photo-1425934398893-310a009a77f9?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_107f3774_frutidex-blueberry-ventura.jpg",
           "translations": {
             "es": {
               "description": "Variedad temprana de muy bajo frío con frutos grandes y excelente textura crujiente.",
@@ -1313,6 +1317,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 5,
       "scientificName": "Persea americana",
       "iconName": "avocado",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_03f0b379_frutidex-avocado-avocado.jpg",
       "faoCropId": "0020",
       "translations": {
         "es": {
@@ -1333,7 +1338,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 1.2,
           "caliberStandard": "Calibre 12-24 (170-260g)",
           "hexColorSample": "#384E29",
-          "imageUrl": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_d2cc1c42_frutidex-avocado-hass.jpg",
           "translations": {
             "es": {
               "description": "La variedad reina del comercio mundial. Piel rugosa que vira a negro al madurar.",
@@ -1435,7 +1440,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 1.5,
           "caliberStandard": "Calibre 14-22 (200-280g)",
           "hexColorSample": "#466932",
-          "imageUrl": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_93ce202e_frutidex-avocado-fuerte.jpg",
           "translations": {
             "es": {
               "description": "Variedad de piel verde lisa que no cambia de color al madurar. Pulpa muy mantecosa.",
@@ -1497,7 +1502,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 1.4,
           "caliberStandard": "Calibre 16-24 (180-250g)",
           "hexColorSample": "#517439",
-          "imageUrl": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": null,
           "translations": {
             "es": {
               "description": "Excelente resistencia a heladas. Piel verde brillante y fina. Polinizador clave de Hass.",
@@ -1541,6 +1546,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 6,
       "scientificName": "Prunus persica",
       "iconName": "peach",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_a5455782_frutidex-peach-peach.jpg",
       "faoCropId": "0261",
       "translations": {
         "es": {
@@ -1561,7 +1567,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 6.0,
           "caliberStandard": "Calibre A/AA (70-75mm)",
           "hexColorSample": "#E57373",
-          "imageUrl": "https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_19347e28_frutidex-peach-rich-lady.jpg",
           "translations": {
             "es": {
               "description": "Durazno temprano de pulpa amarilla, firmeza sobresaliente y rubor rojo intenso.",
@@ -1631,7 +1637,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.2,
           "caliberStandard": "Calibre AA/AAA (75-82mm)",
           "hexColorSample": "#E05A67",
-          "imageUrl": "https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_44d3e87f_frutidex-peach-o-henry.jpg",
           "translations": {
             "es": {
               "description": "Considerado el estándar de calidad de media estación. Muy aromático y pulpa densa.",
@@ -1693,7 +1699,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.8,
           "caliberStandard": "Calibre AAA (80-88mm)",
           "hexColorSample": "#C44152",
-          "imageUrl": "https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_44d3e87f_frutidex-peach-o-henry.jpg",
           "translations": {
             "es": {
               "description": "El durazno tardío por excelencia. Gran calibre, pulpa consistente y coloración roja profunda.",
@@ -1745,6 +1751,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 7,
       "scientificName": "Pyrus communis",
       "iconName": "pear",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_958be9fb_frutidex-pear-pear.jpg",
       "faoCropId": "0264",
       "translations": {
         "es": {
@@ -1765,7 +1772,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 3.8,
           "caliberStandard": "70-80mm",
           "hexColorSample": "#7CB342",
-          "imageUrl": "https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_df0ee6d2_frutidex-pear-packham-s-triumph.jpg",
           "translations": {
             "es": {
               "description": "Pera verde irregular muy jugosa y perfumada. Excelente capacidad de guarda frigorífica.",
@@ -1835,7 +1842,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 3.5,
           "caliberStandard": "65-75mm (Alargada)",
           "hexColorSample": "#8FA74B",
-          "imageUrl": "https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_c6bad217_frutidex-pear-abate-fetel.jpg",
           "translations": {
             "es": {
               "description": "Pera alargada de cuello estilizado y fino russeting. Muy apreciada en el mercado europeo.",
@@ -1897,7 +1904,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 4.0,
           "caliberStandard": "75-85mm",
           "hexColorSample": "#6E993B",
-          "imageUrl": "https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_4b875c6e_frutidex-pear-d-anjou.jpg",
           "translations": {
             "es": {
               "description": "Pera cónica corta, cuello apenas distinguible. Pulpa densa de sabor refrescante y suave toque cítrico.",
@@ -1949,6 +1956,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 8,
       "scientificName": "Prunus domestica",
       "iconName": "plum",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_341e4bfb_frutidex-plum-plum.jpg",
       "faoCropId": "0278",
       "translations": {
         "es": {
@@ -1969,7 +1977,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 6.5,
           "caliberStandard": "50-55mm",
           "hexColorSample": "#4A154B",
-          "imageUrl": "https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_b27a8265_frutidex-plum-black-amber.jpg",
           "translations": {
             "es": {
               "description": "Ciruela japonesa tardía de piel oscura y pulpa amarilla. La principal ciruela de exportación marítima.",
@@ -2031,7 +2039,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.0,
           "caliberStandard": "50-60mm",
           "hexColorSample": "#360C38",
-          "imageUrl": "https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_b27a8265_frutidex-plum-black-amber.jpg",
           "translations": {
             "es": {
               "description": "Ciruela negra temprana de fruto redondo y pulpa ámbar firme. Gran precocidad comercial.",
@@ -2085,7 +2093,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 4.0,
           "caliberStandard": "30-38mm",
           "hexColorSample": "#532159",
-          "imageUrl": "https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_96df0804_frutidex-plum-d-agen.jpg",
           "translations": {
             "es": {
               "description": "La famosa ciruela de desecado o ciruela pasa. Muy alto contenido de azúcares naturales.",
@@ -2129,6 +2137,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 9,
       "scientificName": "Prunus armeniaca",
       "iconName": "apricot",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_ecd209fc_frutidex-apricot-apricot.jpg",
       "faoCropId": "0013",
       "translations": {
         "es": {
@@ -2149,7 +2158,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.0,
           "caliberStandard": "45-50mm",
           "hexColorSample": "#FB8C00",
-          "imageUrl": "https://images.unsplash.com/photo-1501746877-14782df58970?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_b69ba1a2_frutidex-apricot-colorado.jpg",
           "translations": {
             "es": {
               "description": "Variedad precoz con atractivo rubor rojo. Pulpa firme y buena resistencia al transporte.",
@@ -2203,7 +2212,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.5,
           "caliberStandard": "48-55mm",
           "hexColorSample": "#E65100",
-          "imageUrl": "https://images.unsplash.com/photo-1501746877-14782df58970?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_b69ba1a2_frutidex-apricot-colorado.jpg",
           "translations": {
             "es": {
               "description": "Damasco autofértil de floración semitardía. Fruto de gran calibre y chapa roja muy viva.",
@@ -2255,6 +2264,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 10,
       "scientificName": "Citrus sinensis",
       "iconName": "orange",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_e75c5dfd_frutidex-orange-orange.jpg",
       "faoCropId": "0249",
       "translations": {
         "es": {
@@ -2275,7 +2285,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 8.0,
           "caliberStandard": "Calibre 64-88 (70-85mm)",
           "hexColorSample": "#EF6C00",
-          "imageUrl": "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_c0b4b3dc_frutidex-orange-valencia-late.jpg",
           "translations": {
             "es": {
               "description": "La naranja más cultivada del mundo. Inmejorable rendimiento en jugo dulce y fresco.",
@@ -2369,7 +2379,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.0,
           "caliberStandard": "Calibre 48-72 (75-90mm)",
           "hexColorSample": "#FF7A00",
-          "imageUrl": "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_4c1689a0_frutidex-orange-navel-late.jpg",
           "translations": {
             "es": {
               "description": "Naranja de mesa con ombligo. Pulpa muy tierna, sin semillas, jugo abundante y aroma floral.",
@@ -2445,6 +2455,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 11,
       "scientificName": "Citrus limon",
       "iconName": "lemon",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_e88a9e0d_frutidex-lemon-lemon.jpg",
       "faoCropId": "0198",
       "translations": {
         "es": {
@@ -2465,7 +2476,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 50.0,
           "caliberStandard": "Calibre 95-140 (55-68mm)",
           "hexColorSample": "#F9A825",
-          "imageUrl": "https://images.unsplash.com/photo-1534531173927-aeb928d54385?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_4f6547c2_frutidex-lemon-eureka.jpg",
           "translations": {
             "es": {
               "description": "Variedad de limón amarillo por excelencia. Floración casi continua, jugo abundante y piel fina.",
@@ -2559,7 +2570,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 52.0,
           "caliberStandard": "Calibre 110-150 (53-65mm)",
           "hexColorSample": "#FBC02D",
-          "imageUrl": "https://images.unsplash.com/photo-1534531173927-aeb928d54385?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_e5a4d90c_frutidex-lemon-fino-primofiori.jpg",
           "translations": {
             "es": {
               "description": "El limón más representativo de la cuenca mediterránea. Corteza fina, lisa y muy alto rendimiento en zumo.",
@@ -2619,6 +2630,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 12,
       "scientificName": "Citrus reticulata",
       "iconName": "mandarin",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_c6c355e7_frutidex-mandarin-mandarin.jpg",
       "faoCropId": "0214",
       "translations": {
         "es": {
@@ -2639,7 +2651,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 9.0,
           "caliberStandard": "Calibre 1-3 (54-68mm)",
           "hexColorSample": "#FF9800",
-          "imageUrl": "https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_c595217d_frutidex-mandarin-w-murcott-nadorcott.jpg",
           "translations": {
             "es": {
               "description": "La mandarina tardía más valorada en exportación. Color naranja rojizo intenso, dulzura extrema.",
@@ -2717,7 +2729,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 8.5,
           "caliberStandard": "Calibre 1-2 (56-70mm)",
           "hexColorSample": "#F57C00",
-          "imageUrl": "https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023356_750e88ed_frutidex-mandarin-tango.jpg",
           "translations": {
             "es": {
               "description": "Mutación estéril de Murcott. 100% libre de semillas incluso con abejas y polinización cruzada.",
@@ -2779,7 +2791,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 8.0,
           "caliberStandard": "Calibre 1-3 (55-65mm)",
           "hexColorSample": "#FFA726",
-          "imageUrl": "https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_070c5f0a_frutidex-mandarin-clemenules.jpg",
           "translations": {
             "es": {
               "description": "La reina de las clementinas de media estación. Fácil de pelar, sin pepas, pulpa tierna y muy jugosa.",
@@ -2839,6 +2851,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 13,
       "scientificName": "Mangifera indica",
       "iconName": "mango",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_b01e455e_frutidex-mango-mango.jpg",
       "faoCropId": "0215",
       "translations": {
         "es": {
@@ -2859,7 +2872,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 3.0,
           "caliberStandard": "Calibre 6-12 (400-650g)",
           "hexColorSample": "#FFA000",
-          "imageUrl": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_a8797a8d_frutidex-mango-kent.jpg",
           "translations": {
             "es": {
               "description": "Variedad sin fibra de pulpa tierna y muy dulce. El estándar de calidad en Europa y EE.UU.",
@@ -2929,7 +2942,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 4.5,
           "caliberStandard": "Calibre 7-12 (400-600g)",
           "hexColorSample": "#D84315",
-          "imageUrl": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023036_e72824d8_frutidex-mango-tommy-atkins.jpg",
           "translations": {
             "es": {
               "description": "Variedad temprana de gran vistosidad comercial, piel roja brillante y máxima firmeza de transporte.",
@@ -2989,6 +3002,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 14,
       "scientificName": "Fragaria x ananassa",
       "iconName": "strawberry",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023036_2b8a76fc_frutidex-strawberry-strawberry.jpg",
       "faoCropId": "0333",
       "translations": {
         "es": {
@@ -3009,7 +3023,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.5,
           "caliberStandard": "Calibre Extra (25-35g)",
           "hexColorSample": "#C2185B",
-          "imageUrl": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_46d939b7_frutidex-strawberry-monterey.jpg",
           "translations": {
             "es": {
               "description": "Variedad refloreciente de día neutro. Frutos cónicos firmes, color rojo brillante y buen sabor.",
@@ -3071,7 +3085,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 6.8,
           "caliberStandard": "Calibre Extra (28-38g)",
           "hexColorSample": "#AD1457",
-          "imageUrl": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023356_837bf9a0_frutidex-strawberry-monterey.jpg",
           "translations": {
             "es": {
               "description": "Frutilla de sabor sobresaliente y dulzor acentuado. Fruto grande y ligeramente alargado.",
@@ -3131,6 +3145,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 15,
       "scientificName": "Musa paradisiaca",
       "iconName": "banana",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_bfdc6d6a_frutidex-banana-banana.jpg",
       "faoCropId": "0023",
       "translations": {
         "es": {
@@ -3151,7 +3166,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 3.5,
           "caliberStandard": "Calibre 39-47 (20-22cm)",
           "hexColorSample": "#FBC02D",
-          "imageUrl": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_35ce36b8_frutidex-banana-cavendish.jpg",
           "translations": {
             "es": {
               "description": "El cultivar estándar del comercio mundial. Resistencia a la manipulación y textura suave.",
@@ -3221,7 +3236,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 3.2,
           "caliberStandard": "Calibre 42-48 (22-25cm)",
           "hexColorSample": "#F9A825",
-          "imageUrl": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_48453430_frutidex-banana-williams.jpg",
           "translations": {
             "es": {
               "description": "Subclon de Cavendish de porte más robusto. Dedos más largos y excelente tolerancia al viento.",
@@ -3273,6 +3288,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 16,
       "scientificName": "Ananas comosus",
       "iconName": "pineapple",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_0f0d2706_frutidex-pineapple-pineapple.jpg",
       "faoCropId": "0274",
       "translations": {
         "es": {
@@ -3293,7 +3309,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 5.0,
           "caliberStandard": "Calibre 6-10 (1.5-2.2kg)",
           "hexColorSample": "#E65100",
-          "imageUrl": "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_f7e5febb_frutidex-pineapple-md-2-golden-sweet.jpg",
           "translations": {
             "es": {
               "description": "La piña dorada extra dulce. Pulpa amarilla translúcida y cuatro veces más vitamina C.",
@@ -3347,7 +3363,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 6.5,
           "caliberStandard": "Calibre 10-14 (0.8-1.2kg)",
           "hexColorSample": "#FF8F00",
-          "imageUrl": "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_74cd59c1_frutidex-pineapple-queen-victoria.jpg",
           "translations": {
             "es": {
               "description": "Piña miniatura gourmet de pulpa amarillo azafrán, corazón blando comestible y perfume floral embriagador.",
@@ -3383,6 +3399,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 17,
       "scientificName": "Ficus carica",
       "iconName": "fig",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_e12a4278_frutidex-fig-fig.jpg",
       "faoCropId": "0139",
       "translations": {
         "es": {
@@ -3403,7 +3420,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 2.5,
           "caliberStandard": "35-45mm",
           "hexColorSample": "#6A1B9A",
-          "imageUrl": "https://images.unsplash.com/photo-1635341814161-d696d538542c?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023356_5e69b6b3_frutidex-fig-cuello-de-dama-black-mission.jpg",
           "translations": {
             "es": {
               "description": "Higo negro de pulpa roja acaramelada. Considerado el más fino y dulce del mundo.",
@@ -3465,7 +3482,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 3.0,
           "caliberStandard": "40-52mm",
           "hexColorSample": "#512DA8",
-          "imageUrl": "https://images.unsplash.com/photo-1635341814161-d696d538542c?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_90821b81_frutidex-fig-brown-turkey.jpg",
           "translations": {
             "es": {
               "description": "Variedad bifera de frutos grandes con pulpa rosada de sabor suave. Gran resistencia al frío.",
@@ -3517,6 +3534,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 18,
       "scientificName": "Olea europaea",
       "iconName": "olive",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_993a8e5b_frutidex-olive-olive.jpg",
       "faoCropId": "0245",
       "translations": {
         "es": {
@@ -3537,7 +3555,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 0.2,
           "caliberStandard": "Pequeño (1-2g)",
           "hexColorSample": "#558B2F",
-          "imageUrl": "https://images.unsplash.com/photo-1634657443172-efbae44fd04b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_f241cb79_frutidex-olive-arbequina.jpg",
           "translations": {
             "es": {
               "description": "Variedad reina del cultivo superintensivo. Aceite muy frutado, aromático, sin amargor.",
@@ -3599,7 +3617,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 0.3,
           "caliberStandard": "Mediano (2.5-3.5g)",
           "hexColorSample": "#33691E",
-          "imageUrl": "https://images.unsplash.com/photo-1634657443172-efbae44fd04b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023356_049f2dc7_frutidex-olive-picual.jpg",
           "translations": {
             "es": {
               "description": "La variedad de olivo más extendida del planeta. Aceite con altísima estabilidad y polifenoles.",
@@ -3651,6 +3669,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 19,
       "scientificName": "Prunus dulcis",
       "iconName": "almond",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_ff133f28_frutidex-almond-almond.jpg",
       "faoCropId": "0006",
       "translations": {
         "es": {
@@ -3671,7 +3690,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 1.0,
           "caliberStandard": "Calibre 23-25 (pepitas/onza)",
           "hexColorSample": "#8D6E63",
-          "imageUrl": "https://images.unsplash.com/photo-1641430470762-13c3489762e7?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_bb3f7fd7_frutidex-almond-guara.jpg",
           "translations": {
             "es": {
               "description": "La almendra más cotizada del mercado global. Cáscara blanda de fácil quebrado y pepa dulce.",
@@ -3725,7 +3744,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 1.1,
           "caliberStandard": "Calibre 25-27",
           "hexColorSample": "#6D4C41",
-          "imageUrl": "https://images.unsplash.com/photo-1641430470762-13c3489762e7?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_bb3f7fd7_frutidex-almond-guara.jpg",
           "translations": {
             "es": {
               "description": "Variedad autofértil de floración tardía que esquiva las heladas primaverales. Pepa sabrosa y cáscara dura.",
@@ -3769,6 +3788,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 20,
       "scientificName": "Citrus paradisi",
       "iconName": "grapefruit",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_5fe5c363_frutidex-grapefruit-grapefruit.jpg",
       "faoCropId": "0152",
       "translations": {
         "es": {
@@ -3789,7 +3809,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 16.0,
           "caliberStandard": "Calibre 32-48 (85-105mm)",
           "hexColorSample": "#F06292",
-          "imageUrl": "https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_c859c191_frutidex-grapefruit-star-ruby.jpg",
           "translations": {
             "es": {
               "description": "El pomelo de color rojo más intenso. Prácticamente sin semillas, piel fina y jugo dulce.",
@@ -3843,7 +3863,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 15.0,
           "caliberStandard": "Calibre 36-48 (85-100mm)",
           "hexColorSample": "#E91E63",
-          "imageUrl": "https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_7851a38b_frutidex-grapefruit-rio-red.jpg",
           "translations": {
             "es": {
               "description": "Pomelo rubí de pulpa carnosa y excelente balance ácido/dulce. Gran aguante en el árbol.",
@@ -3887,6 +3907,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 21,
       "scientificName": "Actinidia deliciosa",
       "iconName": "kiwi",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_7b0ec2c5_frutidex-kiwi-kiwi.jpg",
       "faoCropId": "0178",
       "translations": {
         "es": {
@@ -3907,7 +3928,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 11.5,
           "caliberStandard": "Calibre 27-36 (95-125g)",
           "hexColorSample": "#5D7C2F",
-          "imageUrl": "https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_936f7248_frutidex-kiwi-hayward.jpg",
           "translations": {
             "es": {
               "description": "El cultivar verde más sembrado del mundo. Pulpa esmeralda brillante, sabor dulce y vivazmente ácido, extraordinaria aptitud de guarda frigorífica hasta 6 meses.",
@@ -3985,7 +4006,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 9.0,
           "caliberStandard": "Calibre 22-30 (110-150g)",
           "hexColorSample": "#F2BA38",
-          "imageUrl": "https://images.unsplash.com/photo-1653192317227-03ab81a86a9b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023356_f80b8b5c_frutidex-kiwi-sungold-zespri-g3.jpg",
           "translations": {
             "es": {
               "description": "Kiwi amarillo prémium de piel lisa y pico pronunciado. Pulpa dorada translúcida, dulzor tropical de baja acidez y el triple de vitamina C que una naranja.",
@@ -4031,7 +4052,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 8.5,
           "caliberStandard": "Calibre 25-33 (100-135g)",
           "hexColorSample": "#E8B923",
-          "imageUrl": "https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_3dde0431_frutidex-kiwi-dori.jpg",
           "translations": {
             "es": {
               "description": "Variedad amarilla extra temprana que adelanta en 4 semanas la temporada de kiwis dorados. Forma alargada atractiva, coloración amarillo vivo y sabor miel.",
@@ -4075,6 +4096,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 22,
       "scientificName": "Rubus idaeus",
       "iconName": "raspberry",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_36414786_frutidex-raspberry-raspberry.jpg",
       "faoCropId": "0182",
       "translations": {
         "es": {
@@ -4095,7 +4117,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 14.0,
           "caliberStandard": "Calibre 2.5-3.5g",
           "hexColorSample": "#B71C1C",
-          "imageUrl": "https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_ef2290fb_frutidex-raspberry-adelita.jpg",
           "translations": {
             "es": {
               "description": "Variedad remontante clásica de enorme difusión agronómica. Fruto cónico firme, de sabor tradicional profundo, excelente para fresco y congelado IQF.",
@@ -4157,7 +4179,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 13.0,
           "caliberStandard": "Calibre 3.0-4.2g",
           "hexColorSample": "#880E4F",
-          "imageUrl": "https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_ef2290fb_frutidex-raspberry-adelita.jpg",
           "translations": {
             "es": {
               "description": "Variedad unífera de gran vigor. Fruto consistente con alto contenido de sólidos solubles y color rubí intenso, favorita de la industria de procesamiento.",
@@ -4195,7 +4217,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 11.5,
           "caliberStandard": "Calibre grande (4.5-6.0g)",
           "hexColorSample": "#C2185B",
-          "imageUrl": "https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_ef2290fb_frutidex-raspberry-adelita.jpg",
           "translations": {
             "es": {
               "description": "La frambuesa de club líder en exportación de contratemporada invernal. Frutos cónicos extra grandes, pulpa carnosa firme y larga vida poscosecha.",
@@ -4247,6 +4269,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 23,
       "scientificName": "Punica granatum",
       "iconName": "pomegranate",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023037_0191db52_frutidex-pomegranate-pomegranate.jpg",
       "faoCropId": "0210",
       "translations": {
         "es": {
@@ -4267,7 +4290,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 15.0,
           "caliberStandard": "Calibre 6-12 (350-550g)",
           "hexColorSample": "#A81C2B",
-          "imageUrl": "https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_be38bbb2_frutidex-pomegranate-wonderful.jpg",
           "translations": {
             "es": {
               "description": "El cultivar de granada más plantado a escala global. Piel rojo rubí intenso, arilos granate jugosos con sabor agridulce potente y hueso firme.",
@@ -4337,7 +4360,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.0,
           "caliberStandard": "Calibre 8-14 (280-420g)",
           "hexColorSample": "#D32F2F",
-          "imageUrl": "https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_f56c38fe_frutidex-pomegranate-acco.jpg",
           "translations": {
             "es": {
               "description": "Variedad precoz que se recolecta hasta un mes antes que Wonderful. Coloración externa e interna roja muy temprana, semilla blanda y sabor dulce.",
@@ -4383,7 +4406,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 3.5,
           "caliberStandard": "Calibre 6-10 (350-500g)",
           "hexColorSample": "#C62828",
-          "imageUrl": "https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023037_5f3b6fca_frutidex-pomegranate-mollar-de-elche.jpg",
           "translations": {
             "es": {
               "description": "La granada dulce con Denominación de Origen Protegida. Arilos de semilla blanda leñosa casi imperceptible al masticar, dulzor puro meloso y acidez mínima.",
@@ -4419,6 +4442,7 @@ const String globalCatalogJsonRaw = r'''{
       "id": 24,
       "scientificName": "Juglans regia",
       "iconName": "walnut",
+      "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-species/20261119023356_b2e2d84b_frutidex-walnut-walnut.jpg",
       "faoCropId": "0016",
       "translations": {
         "es": {
@@ -4439,7 +4463,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 0.8,
           "caliberStandard": "Calibre 32-36mm (Mariposa Extra Light)",
           "hexColorSample": "#795548",
-          "imageUrl": "https://images.unsplash.com/photo-1524593000379-d4729b2c4f99?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023356_7f580d95_frutidex-walnut-chandler.jpg",
           "translations": {
             "es": {
               "description": "La reina indiscutida del mercado mundial de nueces. Cáscara delgada fácil de quebrar, rendimiento de pulpa mayor al 50% y color extra claro 'mariposa' altamente valorado.",
@@ -4509,7 +4533,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 0.9,
           "caliberStandard": "Calibre 34-38mm (Jumbo)",
           "hexColorSample": "#8D6E63",
-          "imageUrl": "https://images.unsplash.com/photo-1524593000379-d4729b2c4f99?auto=format&fit=crop&w=600&q=80",
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023356_beeaa7fe_frutidex-walnut-serr.jpg",
           "translations": {
             "es": {
               "description": "Variedad precoz de gran tamaño y cáscara dura perfectamente sellada. Excelente comportamiento para exportación con cáscara a mercados de Medio Oriente.",

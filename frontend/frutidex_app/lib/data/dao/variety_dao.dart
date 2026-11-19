@@ -204,22 +204,11 @@ class VarietyDao extends DatabaseAccessor<AppDatabase>
     return results;
   }
 
-  /// Actualiza la URL de imagen de una variedad por su nombre comercial
-  Future<void> updateVarietyImageUrlByName(String name, String imageUrl) async {
-    await (update(varietiesTable)..where((tbl) => tbl.name.equals(name))).write(
-      VarietiesTableCompanion(
-        imageUrl: Value(imageUrl),
-      ),
-    );
-  }
-
-  /// Actualiza la URL de imagen de una variedad por ID
-  Future<void> updateVarietyImageUrl(int id, String imageUrl) async {
-    await (update(varietiesTable)..where((tbl) => tbl.id.equals(id))).write(
-      VarietiesTableCompanion(
-        imageUrl: Value(imageUrl),
-      ),
-    );
+  Stream<String?> watchImageUrl(int id) {
+    final query = selectOnly(varietiesTable)
+      ..addColumns([varietiesTable.imageUrl])
+      ..where(varietiesTable.id.equals(id));
+    return query.watchSingleOrNull().map((row) => row?.read(varietiesTable.imageUrl)).distinct();
   }
 
   Future<List<HarvestWindowsTableData>> _getHarvestWindows(

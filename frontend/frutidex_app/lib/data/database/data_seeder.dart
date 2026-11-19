@@ -44,6 +44,7 @@ class DataSeeder {
           SpeciesTableCompanion.insert(
             scientificName: Value(scientificName),
             iconName: Value(iconName),
+            imageUrl: Value(sp['imageUrl'] as String?),
             createdAt: now,
             updatedAt: now,
           ),

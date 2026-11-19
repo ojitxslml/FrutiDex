@@ -36,38 +36,32 @@ apiClient.interceptors.response.use(
   }
 );
 
-export const SPECIES_DEFAULT_PHOTOS: Record<string, string> = {
-  cherry: 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80',
-  apple: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80',
-  grape: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80',
-  blueberry: 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80',
-  avocado: 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80',
-  peach: 'https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80',
-  pear: 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=600&q=80',
-  plum: 'https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80',
-  apricot: 'https://images.unsplash.com/photo-1501746877-14782df58970?auto=format&fit=crop&w=600&q=80',
-  orange: 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80',
-  lemon: 'https://images.unsplash.com/photo-1534531173927-aeb928d54385?auto=format&fit=crop&w=600&q=80',
-  mandarin: 'https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80',
-  mango: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80',
-  strawberry: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80',
-  banana: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80',
-  pineapple: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80',
-  fig: 'https://images.unsplash.com/photo-1635341814161-d696d538542c?auto=format&fit=crop&w=600&q=80',
-  olive: 'https://images.unsplash.com/photo-1634657443172-efbae44fd04b?auto=format&fit=crop&w=600&q=80',
-  almond: 'https://images.unsplash.com/photo-1641430470762-13c3489762e7?auto=format&fit=crop&w=600&q=80',
-  grapefruit: 'https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=600&q=80',
-  kiwi: 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80',
-  raspberry: 'https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80',
-  pomegranate: 'https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80',
-  walnut: 'https://images.unsplash.com/photo-1524593000379-d4729b2c4f99?auto=format&fit=crop&w=600&q=80',
-};
+function translationsByLanguage(translations: any) {
+  return Array.isArray(translations)
+    ? Object.fromEntries(translations.map(item => [item.languageCode, item]))
+    : translations;
+}
+
+function varietyPayload(data: Partial<Variety>) {
+  return {
+    ...data,
+    translations: Object.entries(data.translations ?? {}).map(([languageCode, value]) => ({
+      ...value,
+      languageCode,
+    })),
+  };
+}
+
+function isDemoMode() {
+  return localStorage.getItem('frutidex_demo') === 'true';
+}
 
 // Map Variety backend DTO to frontend Variety with aliases
 function normalizeVariety(v: any): Variety {
   const brixDeg = v.brixDegrees ?? (v.brixMin && v.brixMax ? (v.brixMin + v.brixMax) / 2 : (v.brixMin ?? 16));
   const windows = (v.harvestWindows || []).map((w: any) => ({
     ...w,
+    hemisphere: w.hemisphere === "North" ? 2 : w.hemisphere === "South" ? 1 : w.hemisphere,
     countryCode: w.countryCode || (w.country === 'Chile' ? 'CL' : w.country === 'Perú' ? 'PE' : w.country === 'España' ? 'ES' : w.country === 'Estados Unidos' ? 'US' : w.country === 'México' ? 'MX' : w.country === 'Argentina' ? 'AR' : w.country === 'Italia' ? 'IT' : w.country === 'Nueva Zelanda' ? 'NZ' : 'CL'),
     peakWeek: w.peakWeek || Math.round((w.startWeek + w.endWeek) / 2)
   }));
@@ -83,32 +77,35 @@ function normalizeVariety(v: any): Variety {
     caliberStandard: v.caliberStandard || v.caliber,
     brixDegrees: brixDeg,
     harvestWindows: windows,
+    translations: translationsByLanguage(v.translations),
   };
 }
 
 function normalizeSpecies(s: any): Species {
-  const icon = (s.iconName || '').toLowerCase();
-  const defaultImg = SPECIES_DEFAULT_PHOTOS[icon] || '';
-  const img = s.imageUrl || s.photoUrl || defaultImg;
+  const img = s.imageUrl || s.photoUrl;
+  const translations = translationsByLanguage(s.translations);
   return {
     ...s,
     name: s.commonName || s.name,
     commonName: s.commonName || s.name,
-    nameEn: s.translations?.en?.commonName || s.nameEn,
+    nameEn: translations?.en?.commonName || s.nameEn,
+    translations,
     imageUrl: img,
     photoUrl: img,
   };
 }
 
 export const speciesApi = {
-  async getAll(): Promise<Species[]> {
+  async getAll(allowFallback = true): Promise<Species[]> {
     try {
       const res = await apiClient.get<Species[]>('/species');
       if (Array.isArray(res.data) && res.data.length > 0) {
         return res.data.map(normalizeSpecies);
       }
+      if (!allowFallback) return [];
       return fallbackSpecies;
-    } catch {
+    } catch (error) {
+      if (!allowFallback) throw error;
       return fallbackSpecies;
     }
   },
@@ -149,7 +146,7 @@ export const speciesApi = {
       const res = await apiClient.post<Species>('/species', payload);
       return normalizeSpecies(res.data);
     } catch (err) {
-      console.warn('API create error, using local fallback:', err);
+      if (!isDemoMode()) throw err;
       const newSpecies: Species = {
         id: Date.now(),
         commonName: data.commonName || data.name || 'Nueva Especie',
@@ -192,7 +189,7 @@ export const speciesApi = {
       const res = await apiClient.put<Species>(`/species/${id}`, payload);
       return normalizeSpecies(res.data);
     } catch (err) {
-      console.warn('API update error, using local fallback:', err);
+      if (!isDemoMode()) throw err;
       return {
         id: Number(id),
         commonName: data.commonName || data.name || 'Especie Actualizada',
@@ -207,6 +204,10 @@ export const speciesApi = {
     }
   },
 
+  async updateImage(id: number, imageUrl: string): Promise<void> {
+    await apiClient.put(`/species/${id}/image`, { imageUrl });
+  },
+
   async delete(id: number | string): Promise<void> {
     try {
       await apiClient.delete(`/species/${id}`);
@@ -217,14 +218,16 @@ export const speciesApi = {
 };
 
 export const varietiesApi = {
-  async getAll(): Promise<Variety[]> {
+  async getAll(allowFallback = true): Promise<Variety[]> {
     try {
       const res = await apiClient.get<Variety[]>('/varieties');
       if (Array.isArray(res.data) && res.data.length > 0) {
         return res.data.map(normalizeVariety);
       }
+      if (!allowFallback) return [];
       return fallbackVarieties;
-    } catch {
+    } catch (error) {
+      if (!allowFallback) throw error;
       return fallbackVarieties;
     }
   },
@@ -240,9 +243,10 @@ export const varietiesApi = {
 
   async create(data: Partial<Variety>): Promise<Variety> {
     try {
-      const res = await apiClient.post<Variety>('/varieties', data);
+      const res = await apiClient.post<Variety>('/varieties', varietyPayload(data));
       return normalizeVariety(res.data);
-    } catch {
+    } catch (error) {
+      if (!isDemoMode()) throw error;
       const newVar: Variety = {
         id: Date.now(),
         speciesId: data.speciesId || 1,
@@ -267,9 +271,10 @@ export const varietiesApi = {
 
   async update(id: number | string, data: Partial<Variety>): Promise<Variety> {
     try {
-      const res = await apiClient.put<Variety>(`/varieties/${id}`, data);
+      const res = await apiClient.put<Variety>(`/varieties/${id}`, varietyPayload(data));
       return normalizeVariety(res.data);
-    } catch {
+    } catch (error) {
+      if (!isDemoMode()) throw error;
       return {
         id: Number(id),
         speciesId: data.speciesId || 1,
@@ -290,6 +295,10 @@ export const varietiesApi = {
     }
   },
 
+  async updateImage(id: number, imageUrl: string): Promise<void> {
+    await apiClient.put(`/varieties/${id}/image`, { imageUrl });
+  },
+
   async delete(id: number | string): Promise<void> {
     try {
       await apiClient.delete(`/varieties/${id}`);
@@ -304,9 +313,8 @@ export const mediaApi = {
     const formData = new FormData();
     formData.append('file', file);
     const res = await apiClient.post<{ url: string }>('/media/upload/species', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
+      timeout: 30000,
+      headers: { 'Content-Type': 'multipart/form-data' },
     });
     return res.data.url;
   },
@@ -315,9 +323,8 @@ export const mediaApi = {
     const formData = new FormData();
     formData.append('file', file);
     const res = await apiClient.post<{ url: string }>('/media/upload/variety', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
+      timeout: 30000,
+      headers: { 'Content-Type': 'multipart/form-data' },
     });
     return res.data.url;
   },

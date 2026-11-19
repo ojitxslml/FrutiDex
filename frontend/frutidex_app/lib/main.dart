@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/constants/app_constants.dart';
@@ -24,20 +26,58 @@ void main() async {
   final seeder = DataSeeder(database);
   await seeder.seedIfEmpty();
 
-  // 3. Crear repositorio de catálogo e iniciar sincronización de imágenes en segundo plano
   final catalogRepository = CatalogRepositoryImpl(database);
-  catalogRepository.syncWithBackend();
 
   runApp(FrutiDexApp(catalogRepository: catalogRepository));
 }
 
-class FrutiDexApp extends StatelessWidget {
+class FrutiDexApp extends StatefulWidget {
   final CatalogRepository catalogRepository;
 
   const FrutiDexApp({super.key, required this.catalogRepository});
 
   @override
+  State<FrutiDexApp> createState() => _FrutiDexAppState();
+}
+
+class _FrutiDexAppState extends State<FrutiDexApp> with WidgetsBindingObserver {
+  late final Timer _photoRefresh;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    unawaited(_refreshPhotos());
+    _photoRefresh = Timer.periodic(const Duration(minutes: 1), (_) {
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        unawaited(_refreshPhotos());
+      }
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_refreshPhotos());
+  }
+
+  Future<void> _refreshPhotos() async {
+    try {
+      await widget.catalogRepository.syncWithBackend();
+    } catch (error) {
+      debugPrint('Error al actualizar las fotos del catálogo: $error');
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _photoRefresh.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final catalogRepository = widget.catalogRepository;
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider<CatalogRepository>.value(value: catalogRepository),

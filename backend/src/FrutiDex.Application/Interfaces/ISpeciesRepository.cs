@@ -12,6 +12,7 @@ public interface ISpeciesRepository
 
     // Operaciones de administración (crear, editar, eliminar)
     Task<Species> AddAsync(Species species, CancellationToken cancellationToken = default);
+    Task<bool> UpdateImageUrlAsync(int id, string imageUrl, CancellationToken cancellationToken = default);
     Task UpdateAsync(Species species, CancellationToken cancellationToken = default);
     Task DeleteAsync(Species species, CancellationToken cancellationToken = default);
 

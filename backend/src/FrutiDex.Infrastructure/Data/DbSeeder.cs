@@ -73,6 +73,7 @@ public static class DbSeeder
                         {
                             ScientificName = spNode?["scientificName"]?.GetValue<string>(),
                             IconName = spNode?["iconName"]?.GetValue<string>(),
+                            ImageUrl = spNode?["imageUrl"]?.GetValue<string>(),
                             CreatedAt = now,
                             UpdatedAt = now,
                             Translations = new List<SpeciesTranslation>(),

@@ -124,10 +124,10 @@ class LocalFavoritesTable extends Table {
   daos: [SpeciesDao, VarietyDao, FavoriteDao],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(_openConnection());
+  AppDatabase({QueryExecutor? executor}) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration {
@@ -142,7 +142,45 @@ class AppDatabase extends _$AppDatabase {
         if (from < 3) {
           await m.addColumn(speciesTable, speciesTable.imageUrl);
         }
+        if (from < 4) {
+          await transaction(_removeRetiredPhotoUrls);
+        }
       },
+    );
+  }
+
+  Future<void> _removeRetiredPhotoUrls() async {
+    const legacyCherry =
+        'https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80';
+    const otherCherry =
+        'https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=600&q=80';
+    const hostedCherry =
+        'https://frutidexstorage.blob.core.windows.net/fd-species/20261115211417_b352c877_NGDQLZ4C6ZF6NDE6P57ZFK5JQM.jpg';
+    const legacyBacon =
+        'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80';
+    const hostedBacon =
+        'https://frutidexstorage.blob.core.windows.net/fd-varieties/20261119023356_bdf43393_frutidex-avocado-bacon.jpg';
+
+    await customStatement(
+      "UPDATE species SET image_url = NULL WHERE icon_name = 'cherry' AND image_url IN (?, ?)",
+      [legacyCherry, hostedCherry],
+    );
+    await customStatement(
+      '''
+      UPDATE varieties SET image_url = NULL
+      WHERE species_id IN (SELECT id FROM species WHERE icon_name = 'cherry')
+        AND image_url IN (?, ?)
+      ''',
+      [legacyCherry, otherCherry],
+    );
+    await customStatement(
+      '''
+      UPDATE varieties SET image_url = NULL
+      WHERE name = 'Bacon'
+        AND species_id IN (SELECT id FROM species WHERE icon_name = 'avocado')
+        AND image_url IN (?, ?)
+      ''',
+      [legacyBacon, hostedBacon],
     );
   }
 }

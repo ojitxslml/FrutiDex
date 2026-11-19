@@ -37,6 +37,17 @@ public class SpeciesRepository : ISpeciesRepository
         return species;
     }
 
+    public async Task<bool> UpdateImageUrlAsync(int id, string imageUrl, CancellationToken cancellationToken = default)
+    {
+        var affected = await _context.Species
+            .Where(item => item.Id == id)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(item => item.ImageUrl, imageUrl)
+                .SetProperty(item => item.UpdatedAt, DateTime.UtcNow), cancellationToken);
+
+        return affected > 0;
+    }
+
     public async Task UpdateAsync(Species species, CancellationToken cancellationToken = default)
     {
         _context.Species.Update(species);

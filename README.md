@@ -117,6 +117,10 @@ Developed by **Juan Pablo Urra (`ojitxslml`)** as the Final Project for **CS50's
 
 ---
 
+## Créditos fotográficos
+
+[Fuentes, autoría y licencias de las imágenes](docs/IMAGE_CREDITS.md).
+
 ## 📄 License
 
 Licensed under the [MIT License](LICENSE).

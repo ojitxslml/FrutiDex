@@ -1,3 +1,4 @@
+import { CatalogPhoto } from '../components/images/CatalogPhoto';
 import React, { useState, useEffect } from 'react';
 import { 
   CalendarRange, 
@@ -229,7 +230,7 @@ export const HarvestCalendarPage: React.FC = () => {
               {matrixItems.map((item) => {
                 const { variety, window, species } = item;
                 const { startWeek, endWeek, peakWeek } = window;
-                const img = variety.photoUrl || variety.imageUrl || 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=100&auto=format&fit=crop&q=80';
+                const img = variety.photoUrl || variety.imageUrl;
                 const color = variety.colorHex || variety.hexColorSample;
 
                 const isWeekInWindow = (w: number) => {
@@ -247,7 +248,7 @@ export const HarvestCalendarPage: React.FC = () => {
                     {/* Cultivar Info */}
                     <div className="w-64 flex-shrink-0 flex items-center gap-2.5 pr-3">
                       <div className="w-8 h-8 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0 relative border border-slate-200">
-                        <img
+                        <CatalogPhoto
                           src={img}
                           alt={variety.name}
                           className="w-full h-full object-cover"

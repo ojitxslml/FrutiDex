@@ -1,3 +1,4 @@
+using FrutiDex.Application.Dtos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FrutiDex.Application.Dtos.Variety;
@@ -117,6 +118,15 @@ public class VarietiesController : ControllerBase
             return NotFound(new { message = $"No se encontró la variedad con ID {id}." });
 
         return Ok(updated);
+    }
+
+    [HttpPut("{id:int}/image")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> UpdateImage(
+        int id, [FromBody] UpdateImageRequest request, CancellationToken cancellationToken = default)
+    {
+        var updated = await _varietyService.UpdateImageUrlAsync(id, request.ImageUrl!.Trim(), cancellationToken);
+        return updated ? NoContent() : NotFound();
     }
 
     /// <summary>

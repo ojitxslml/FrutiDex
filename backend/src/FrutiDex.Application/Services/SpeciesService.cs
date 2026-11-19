@@ -74,6 +74,9 @@ public class SpeciesService : ISpeciesService
         return existing.ToDto();
     }
 
+    public Task<bool> UpdateImageUrlAsync(int id, string imageUrl, CancellationToken cancellationToken = default)
+        => _speciesRepository.UpdateImageUrlAsync(id, imageUrl, cancellationToken);
+
     public async Task<bool> DeleteSpeciesAsync(int id, CancellationToken cancellationToken = default)
     {
         var species = await _speciesRepository.GetByIdAsync(id, cancellationToken);

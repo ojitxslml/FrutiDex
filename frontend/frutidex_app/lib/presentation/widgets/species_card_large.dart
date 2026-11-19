@@ -5,6 +5,7 @@ import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../domain/models/species_model.dart';
 import '../bloc/language/language_cubit.dart';
+import 'catalog_image.dart';
 
 class SpeciesCardLarge extends StatelessWidget {
   final SpeciesModel species;
@@ -19,10 +20,16 @@ class SpeciesCardLarge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = _getSpeciesColor(species.iconName);
-    final imageUrl = (species.imageUrl != null && species.imageUrl!.isNotEmpty)
-        ? species.imageUrl!
-        : _getSpeciesImageUrl(species.iconName);
-
+    final noPhoto = ColoredBox(
+      color: color,
+      child: Center(
+        child: Icon(
+          Icons.eco,
+          color: Colors.white.withValues(alpha: 0.3),
+          size: 48,
+        ),
+      ),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Hero(
@@ -49,18 +56,21 @@ class SpeciesCardLarge extends StatelessWidget {
                   fit: StackFit.expand,
                   children: [
                     // 1. Background image with shimmer placeholder
-                    CachedNetworkImage(
-                      imageUrl: imageUrl,
-                      fit: BoxFit.cover,
-                      memCacheWidth: 600,
-                      memCacheHeight: 360,
-                      placeholder: (context, url) => _ShimmerPlaceholder(color: color),
-                      errorWidget: (context, url, error) => Container(
-                        color: color,
-                        child: Center(
-                          child: Icon(Icons.eco, color: Colors.white.withValues(alpha: 0.3), size: 48),
-                        ),
-                      ),
+                    CatalogImage(
+                      id: species.id,
+                      isSpecies: true,
+                      initialUrl: species.imageUrl,
+                      builder: (url) => url == null || url.isEmpty
+                          ? noPhoto
+                          : CachedNetworkImage(
+                              imageUrl: url,
+                              fit: BoxFit.cover,
+                              memCacheWidth: 600,
+                              memCacheHeight: 360,
+                              placeholder: (context, url) =>
+                                  _ShimmerPlaceholder(color: color),
+                              errorWidget: (context, url, error) => noPhoto,
+                            ),
                     ),
 
                     // 2. Gradient overlay for text legibility
@@ -213,61 +223,6 @@ class SpeciesCardLarge extends StatelessWidget {
         return AppColors.walnut;
       default:
         return AppColors.primary;
-    }
-  }
-
-  static String _getSpeciesImageUrl(String? iconName) {
-    switch (iconName) {
-      case 'cherry':
-        return 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80';
-      case 'apple':
-        return 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80';
-      case 'grape':
-        return 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80';
-      case 'blueberry':
-        return 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80';
-      case 'avocado':
-        return 'https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80';
-      case 'peach':
-        return 'https://images.unsplash.com/photo-1639038314084-633ef7f24492?auto=format&fit=crop&w=600&q=80';
-      case 'pear':
-        return 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=600&q=80';
-      case 'plum':
-        return 'https://images.unsplash.com/photo-1564750497011-ead0ce4b9448?auto=format&fit=crop&w=600&q=80';
-      case 'apricot':
-        return 'https://images.unsplash.com/photo-1501746877-14782df58970?auto=format&fit=crop&w=600&q=80';
-      case 'orange':
-        return 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80';
-      case 'lemon':
-        return 'https://images.unsplash.com/photo-1534531173927-aeb928d54385?auto=format&fit=crop&w=600&q=80';
-      case 'mandarin':
-        return 'https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80';
-      case 'mango':
-        return 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80';
-      case 'strawberry':
-        return 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80';
-      case 'banana':
-        return 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80';
-      case 'pineapple':
-        return 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80';
-      case 'fig':
-        return 'https://images.unsplash.com/photo-1635341814161-d696d538542c?auto=format&fit=crop&w=600&q=80';
-      case 'olive':
-        return 'https://images.unsplash.com/photo-1634657443172-efbae44fd04b?auto=format&fit=crop&w=600&q=80';
-      case 'almond':
-        return 'https://images.unsplash.com/photo-1641430470762-13c3489762e7?auto=format&fit=crop&w=600&q=80';
-      case 'grapefruit':
-        return 'https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?auto=format&fit=crop&w=600&q=80';
-      case 'kiwi':
-        return 'https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80';
-      case 'raspberry':
-        return 'https://images.unsplash.com/photo-1563377233016-bf8238cd43a2?auto=format&fit=crop&w=600&q=80';
-      case 'pomegranate':
-        return 'https://images.unsplash.com/photo-1654648742474-7f22ca616d0b?auto=format&fit=crop&w=600&q=80';
-      case 'walnut':
-        return 'https://images.unsplash.com/photo-1524593000379-d4729b2c4f99?auto=format&fit=crop&w=600&q=80';
-      default:
-        return 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80';
     }
   }
 }

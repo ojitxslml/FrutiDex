@@ -89,3 +89,12 @@ Run tests via:
 ```bash
 flutter test
 ```
+# Dirección de la API
+
+El emulador Android usa el backend local de la máquina anfitriona en el puerto 5274.
+Para ejecutar la app en un teléfono físico o apuntar a otro servidor, configura la URL
+HTTPS del backend, incluyendo `/api`.
+
+```sh
+flutter run --dart-define=FRUTIDEX_API_URL=https://tu-servidor.example/api
+```

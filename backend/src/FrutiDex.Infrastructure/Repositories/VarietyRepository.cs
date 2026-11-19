@@ -63,6 +63,17 @@ public class VarietyRepository : IVarietyRepository
         return variety;
     }
 
+    public async Task<bool> UpdateImageUrlAsync(int id, string imageUrl, CancellationToken cancellationToken = default)
+    {
+        var affected = await _context.Varieties
+            .Where(item => item.Id == id)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(item => item.ImageUrl, imageUrl)
+                .SetProperty(item => item.UpdatedAt, DateTime.UtcNow), cancellationToken);
+
+        return affected > 0;
+    }
+
     public async Task UpdateAsync(Variety variety, CancellationToken cancellationToken = default)
     {
         _context.Varieties.Update(variety);

@@ -1,3 +1,4 @@
+import { CatalogPhoto } from '../components/images/CatalogPhoto';
 import React, { useState, useEffect } from 'react';
 import { 
   Layers, 
@@ -236,7 +237,7 @@ export const VarietiesPage: React.FC = () => {
               {filteredVarieties.map((v) => {
                 const speciesObj = speciesList.find(s => s.id === v.speciesId);
                 const windows = v.harvestWindows || [];
-                const img = v.photoUrl || v.imageUrl || 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=300&auto=format&fit=crop&q=80';
+                const img = v.photoUrl || v.imageUrl;
                 const color = v.colorHex || v.hexColorSample;
                 const brix = v.brixDegrees || (v.brixMin && v.brixMax ? `${v.brixMin}-${v.brixMax}` : (v.brixMin || '—'));
                 const caliber = v.caliber || v.caliberStandard || 'Estándar';
@@ -246,13 +247,10 @@ export const VarietiesPage: React.FC = () => {
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 flex-shrink-0 relative border border-slate-200 shadow-sm">
-                          <img
+                          <CatalogPhoto
                             src={img}
                             alt={v.name}
                             className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=300&auto=format&fit=crop&q=80';
-                            }}
                           />
                           {color && (
                             <span

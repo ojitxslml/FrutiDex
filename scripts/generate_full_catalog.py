@@ -33,7 +33,7 @@ catalog = {
                     "name": "Brooks", "breederOrigin": "EE.UU. (UC Davis)",
                     "brixMin": 17.0, "brixMax": 20.5, "acidityLevel": 7.5, "caliberStandard": "28-30mm",
                     "hexColorSample": "#520417",
-                    "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": None,
                     "translations": {
                         "es": {"description": "Cereza extra temprana de notable firmeza y pulpa crujiente. Esencial para abrir los primeros embarques aéreos a Asia en noviembre.", "skinColorDescription": "Rojo caoba brillante"},
                         "en": {"description": "Ultra-early firm cherry with crunchy sweet flesh, coveted for early November air-freight export to Asian markets.", "skinColorDescription": "Glossy bright mahogany red"}
@@ -48,7 +48,7 @@ catalog = {
                     "name": "Santina", "breederOrigin": "Canadá (Summerland)",
                     "brixMin": 17.0, "brixMax": 21.0, "acidityLevel": 7.2, "caliberStandard": "28-30mm",
                     "hexColorSample": "#5C061C",
-                    "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": None,
                     "translations": {
                         "es": {"description": "Variedad temprana muy codiciada para envíos aéreos. Pulpa firme y sabor suave.", "skinColorDescription": "Rojo caoba brillante"},
                         "en": {"description": "Early variety coveted for opening air-freight markets. Firm flesh and mild flavor.", "skinColorDescription": "Bright mahogany red"}
@@ -63,7 +63,7 @@ catalog = {
                     "name": "Lapins", "breederOrigin": "Canadá (Summerland)",
                     "brixMin": 18.0, "brixMax": 22.0, "acidityLevel": 8.0, "caliberStandard": "28-32mm",
                     "hexColorSample": "#4A0413",
-                    "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": None,
                     "translations": {
                         "es": {"description": "Variedad autofértil de enorme productividad. Fruto grande, firme y resistente a la lluvia.", "skinColorDescription": "Rojo oscuro purpúreo"},
                         "en": {"description": "Self-fertile variety with high yields. Large, firm fruit with high rain crack resistance.", "skinColorDescription": "Dark purple red"}
@@ -79,7 +79,7 @@ catalog = {
                     "name": "Regina", "breederOrigin": "Alemania (Jork)",
                     "brixMin": 19.0, "brixMax": 23.0, "acidityLevel": 8.5, "caliberStandard": "28-32mm",
                     "hexColorSample": "#3F0310",
-                    "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": None,
                     "translations": {
                         "es": {"description": "Variedad tardía de excelente calidad poscosecha para largos viajes marítimos. Pedúnculo firme.", "skinColorDescription": "Rojo caoba muy oscuro"},
                         "en": {"description": "Late-season variety outstanding for ocean shipping. Long, firm stem.", "skinColorDescription": "Very dark mahogany"}
@@ -94,7 +94,7 @@ catalog = {
                     "name": "Bing", "breederOrigin": "EE.UU. (Oregon)",
                     "brixMin": 18.0, "brixMax": 22.0, "acidityLevel": 7.8, "caliberStandard": "26-30mm",
                     "hexColorSample": "#460010",
-                    "imageUrl": "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": None,
                     "translations": {
                         "es": {"description": "El clásico histórico de exportación. Pulpa firme, crocante y muy dulce.", "skinColorDescription": "Granate oscuro a negro"},
                         "en": {"description": "The historic benchmark for sweet cherries. Extremely firm, crunchy, and sweet.", "skinColorDescription": "Dark garnet to near black"}
@@ -398,7 +398,7 @@ catalog = {
                     "name": "Bacon", "breederOrigin": "EE.UU. (California)",
                     "brixMin": 16.0, "brixMax": 20.0, "acidityLevel": 1.4, "caliberStandard": "Calibre 16-24 (180-250g)",
                     "hexColorSample": "#517439",
-                    "imageUrl": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80",
+                    "imageUrl": None,
                     "translations": {
                         "es": {"description": "Excelente resistencia a heladas. Piel verde brillante y fina. Polinizador clave de Hass.", "skinColorDescription": "Verde brillante suave"},
                         "en": {"description": "Cold-hardy green avocado with delicate skin. Important pollinator for Hass groves.", "skinColorDescription": "Smooth thin green"}
@@ -1388,6 +1388,22 @@ except Exception as e:
     print(f"Aviso al enriquecer catálogo: {e}")
 
 out_path = os.path.join("data", "global_varieties_catalog.json")
+if os.path.isfile(out_path):
+    with open(out_path, encoding="utf-8") as f:
+        previous_catalog = json.load(f)
+    previous_species = {
+        species["scientificName"]: species for species in previous_catalog["species"]
+    }
+    for species in catalog["species"]:
+        previous = previous_species.get(species["scientificName"], {})
+        if "imageUrl" in previous:
+            species["imageUrl"] = previous["imageUrl"]
+        previous_varieties = {variety["name"]: variety for variety in previous.get("varieties", [])}
+        for variety in species["varieties"]:
+            previous_variety = previous_varieties.get(variety["name"], {})
+            if "imageUrl" in previous_variety:
+                variety["imageUrl"] = previous_variety["imageUrl"]
+
 with open(out_path, "w", encoding="utf-8") as f:
     json.dump(catalog, f, ensure_ascii=False, indent=2)
 

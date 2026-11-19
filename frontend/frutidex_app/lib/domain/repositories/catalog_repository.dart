@@ -10,6 +10,8 @@ abstract class CatalogRepository {
   Future<List<VarietyModel>> getFavorites({String lang = 'es'});
   Future<bool> isFavorite(int varietyId);
   Future<bool> toggleFavorite(int varietyId);
+  Stream<String?> watchSpeciesImageUrl(int id);
+  Stream<String?> watchVarietyImageUrl(int id);
   Future<void> syncWithBackend();
 }
 

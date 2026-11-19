@@ -1,3 +1,4 @@
+import { CatalogPhoto } from '../components/images/CatalogPhoto';
 import React, { useState, useEffect } from 'react';
 import { 
   Globe2, 
@@ -231,7 +232,7 @@ export const MobilePreviewPage: React.FC = () => {
                           (w.countryCode && w.countryCode.toUpperCase() === selectedCountry.toUpperCase()) ||
                           (w.country && w.country.toLowerCase() === selectedCountry.toLowerCase())
                         );
-                        const img = v.photoUrl || v.imageUrl || 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=400&auto=format&fit=crop&q=80';
+                        const img = v.photoUrl || v.imageUrl;
                         const color = v.colorHex || v.hexColorSample;
                         const brix = v.brixDegrees || v.brixMin || 16;
 
@@ -245,7 +246,7 @@ export const MobilePreviewPage: React.FC = () => {
                             className="bg-slate-800/90 rounded-2xl overflow-hidden border border-slate-700/50 hover:border-emerald-500/50 transition cursor-pointer group"
                           >
                             <div className="h-28 w-full relative overflow-hidden bg-slate-800">
-                              <img
+                              <CatalogPhoto
                                 src={img}
                                 alt={v.name}
                                 className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
@@ -289,8 +290,8 @@ export const MobilePreviewPage: React.FC = () => {
                   selectedVariety && (
                     <div className="space-y-3">
                       <div className="relative h-44 rounded-2xl overflow-hidden border border-slate-700/60">
-                        <img
-                          src={selectedVariety.photoUrl || selectedVariety.imageUrl || 'https://images.unsplash.com/photo-1528825871115-3581a5387919?w=600&auto=format&fit=crop&q=80'}
+                        <CatalogPhoto
+                          src={selectedVariety.photoUrl || selectedVariety.imageUrl}
                           alt={selectedVariety.name}
                           className="w-full h-full object-cover"
                         />

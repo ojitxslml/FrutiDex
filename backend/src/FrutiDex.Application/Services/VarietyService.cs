@@ -69,7 +69,10 @@ public class VarietyService : IVarietyService
         existing.AcidityLevel = request.AcidityLevel;
         existing.CaliberStandard = request.CaliberStandard;
         existing.HexColorSample = request.HexColorSample;
-        existing.ImageUrl = request.ImageUrl;
+        if (!string.IsNullOrWhiteSpace(request.ImageUrl))
+        {
+            existing.ImageUrl = request.ImageUrl;
+        }
         existing.UpdatedAt = DateTime.UtcNow;
 
         // Actualizar traducciones
@@ -116,6 +119,9 @@ public class VarietyService : IVarietyService
         await _varietyRepository.UpdateAsync(existing, cancellationToken);
         return existing.ToDto();
     }
+
+    public Task<bool> UpdateImageUrlAsync(int id, string imageUrl, CancellationToken cancellationToken = default)
+        => _varietyRepository.UpdateImageUrlAsync(id, imageUrl, cancellationToken);
 
     public async Task<bool> DeleteVarietyAsync(int id, CancellationToken cancellationToken = default)
     {
