@@ -37,5 +37,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/brand/frutidex.png
     - assets/species/
     - assets/flags/

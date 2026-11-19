@@ -47,17 +47,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
             title: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 29,
-                  height: 29,
-                  decoration: BoxDecoration(
-                    color: AppColors.lime,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.eco_rounded,
-                    size: 19,
-                    color: AppColors.ink,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    'assets/brand/frutidex.png',
+                    width: 29,
+                    height: 29,
+                    excludeFromSemantics: true,
                   ),
                 ),
                 const SizedBox(width: 8),
