@@ -10,6 +10,7 @@ import '../bloc/language/language_cubit.dart';
 import 'catalog_image.dart';
 
 // La ayuda empleada en el diseño se detalla en el README.
+// Codex (OpenAI) helped design the illustrated species cards.
 class SpeciesCardLarge extends StatelessWidget {
   final SpeciesModel species;
   final bool featured;

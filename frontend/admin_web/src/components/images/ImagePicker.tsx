@@ -14,6 +14,7 @@ function httpsUrl(input: string) {
   }
 }
 
+// Codex (OpenAI) helped validate and preview files and URLs.
 export function useImageSelection() {
   const [source, setSource] = useState<ImageSource>(keepImage);
   const uploaded = useRef<{ file: File; url: string } | null>(null);

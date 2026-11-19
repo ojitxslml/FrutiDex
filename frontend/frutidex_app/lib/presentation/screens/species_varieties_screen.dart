@@ -18,6 +18,7 @@ import '../widgets/language_selector_button.dart';
 import '../widgets/variety_card.dart';
 import 'variety_detail_screen.dart';
 
+// Codex (OpenAI) helped redesign the header and variety list.
 class SpeciesVarietiesScreen extends StatefulWidget {
   final SpeciesModel species;
 

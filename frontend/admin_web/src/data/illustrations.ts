@@ -1,3 +1,4 @@
+// Codex (OpenAI) helped share the mobile catalog illustrations with the web app.
 const plates = import.meta.glob<string>('../../../frutidex_app/assets/species/*.webp', {
   eager: true, import: 'default', query: '?url',
 });

@@ -7,6 +7,7 @@ source = root / "data/global_varieties_catalog.json"
 catalog = json.loads(source.read_text(encoding="utf-8"))
 
 # Conserva las fechas editadas y añade los países que aún faltan.
+# Codex (OpenAI) helped add countries while preserving edited harvest dates.
 for species in catalog["species"]:
     name = species["translations"]["es"]["commonName"]
     for variety in species["varieties"]:

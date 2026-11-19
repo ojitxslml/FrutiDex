@@ -18,6 +18,7 @@ import '../widgets/country_flag.dart';
 import '../widgets/language_selector_button.dart';
 import '../widgets/metric_gauge.dart';
 
+// Codex (OpenAI) helped reorganize the variety details and the favorite button.
 class VarietyDetailScreen extends StatefulWidget {
   final VarietyModel initialVariety;
 

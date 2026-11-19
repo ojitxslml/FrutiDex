@@ -38,6 +38,7 @@ void main() async {
   );
 }
 
+// Gemini (Google) assisted with Flutter app development.
 class FrutiDexApp extends StatefulWidget {
   final CatalogRepository catalogRepository;
 
@@ -67,6 +68,7 @@ class _FrutiDexAppState extends State<FrutiDexApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) unawaited(_refreshPhotos());
   }
 
+  // Codex (OpenAI) helped refresh photos when the app returns to the foreground.
   Future<void> _refreshPhotos() async {
     try {
       await widget.catalogRepository.syncWithBackend();

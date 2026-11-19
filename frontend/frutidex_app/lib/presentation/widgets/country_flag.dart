@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// Codex (OpenAI) helped bundle and display country flags offline.
 class CountryFlag extends StatelessWidget {
   final String code;
   final double width;

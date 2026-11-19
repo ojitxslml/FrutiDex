@@ -54,6 +54,7 @@ class AppColors {
 class AppTheme {
   AppTheme._();
 
+  // Codex (OpenAI) helped define the light and dark color palettes.
   static final lightTheme = _build(Brightness.light);
   static final darkTheme = _build(Brightness.dark);
 

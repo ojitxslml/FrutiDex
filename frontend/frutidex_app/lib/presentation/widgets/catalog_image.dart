@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/repositories/catalog_repository.dart';
 
+// Codex (OpenAI) helped refresh photos when the catalog changes.
 class CatalogImage extends StatefulWidget {
   final int id;
   final bool isSpecies;

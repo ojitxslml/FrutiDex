@@ -1,6 +1,7 @@
 import catalog from '../../../../data/global_varieties_catalog.json';
 import type { Species, Variety } from '../types';
 
+// Codex (OpenAI) helped reuse the initial catalog in the admin panel.
 export const fallbackSpecies: Species[] = catalog.species.map(s => ({
   id: s.id, scientificName: s.scientificName, iconName: s.iconName, commonName: s.translations.es.commonName,
   name: s.translations.es.commonName, nameEn: s.translations.en.commonName,

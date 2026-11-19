@@ -99,6 +99,7 @@ public class VarietiesController : ControllerBase
         return Ok(updated);
     }
 
+    // Codex (OpenAI) helped save the photo without rewriting the variety record.
     [HttpPut("{id:int}/image")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> UpdateImage(

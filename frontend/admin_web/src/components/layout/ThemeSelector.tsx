@@ -9,6 +9,7 @@ function savedTheme(): ThemeMode {
   return value === 'light' || value === 'dark' ? value : 'system';
 }
 
+// Codex (OpenAI) helped save the theme and follow the system setting.
 export function ThemeSelector() {
   const [mode, setMode] = useState(savedTheme);
 

@@ -8,6 +8,7 @@ import 'catalog_screen.dart';
 import 'favorites_screen.dart';
 import 'harvest_calendar_screen.dart';
 
+// Codex (OpenAI) helped redesign the bottom navigation bar.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 

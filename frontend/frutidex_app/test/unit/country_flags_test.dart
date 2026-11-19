@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frutidex_app/core/constants/country_data.dart';
 
+// Codex (OpenAI) helped verify the bundled flags and unique country codes.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(

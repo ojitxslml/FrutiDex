@@ -22,6 +22,7 @@ import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
 import { ImagePicker, useImageSelection } from '../components/images/ImagePicker';
 import { useAuth } from '../context/AuthContext';
 
+// Codex (OpenAI) helped make file upload and URL entry mutually exclusive.
 export const ImagesPage: React.FC = () => {
   const { isDemoMode } = useAuth();
   const [canEdit, setCanEdit] = useState(false);

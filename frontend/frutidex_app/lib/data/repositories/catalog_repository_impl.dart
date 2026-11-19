@@ -138,6 +138,7 @@ class CatalogRepositoryImpl implements CatalogRepository {
   Stream<String?> watchVarietyImageUrl(int id) => db.varietyDao.watchImageUrl(id);
 
   @override
+  // Codex (OpenAI) helped synchronize species and variety images.
   Future<void> syncWithBackend() {
     return _activeSync ??= _syncImages().whenComplete(() => _activeSync = null);
   }

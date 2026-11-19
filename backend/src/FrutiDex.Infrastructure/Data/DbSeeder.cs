@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FrutiDex.Infrastructure.Data;
 
+// Gemini (Google) helped seed the server database.
 public static class DbSeeder
 {
     public static async Task SeedAsync(AppDbContext context)

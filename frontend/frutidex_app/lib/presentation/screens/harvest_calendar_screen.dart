@@ -19,6 +19,7 @@ import '../widgets/language_selector_button.dart';
 import '../widgets/variety_card.dart';
 import 'variety_detail_screen.dart';
 
+// Codex (OpenAI) helped redesign the regional harvest calendar.
 class HarvestCalendarScreen extends StatelessWidget {
   const HarvestCalendarScreen({super.key});
 

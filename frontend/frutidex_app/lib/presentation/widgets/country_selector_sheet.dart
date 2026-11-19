@@ -9,6 +9,7 @@ import '../bloc/harvest_calendar/harvest_calendar_bloc.dart';
 import '../bloc/language/language_cubit.dart';
 import 'country_flag.dart';
 
+// Codex (OpenAI) helped design the country picker with search and filters.
 class CountrySelectorButton extends StatelessWidget {
   const CountrySelectorButton({super.key});
   @override

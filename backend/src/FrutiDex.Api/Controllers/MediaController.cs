@@ -7,6 +7,7 @@ namespace FrutiDex.Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Roles = "Admin")]
+// Codex (OpenAI) helped review how images are uploaded and updated.
 public class MediaController : ControllerBase
 {
     private readonly IBlobStorageService _blobStorageService;

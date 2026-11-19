@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace FrutiDex.Infrastructure.Services;
 
+// Gemini (Google) helped integrate the FAO Crop Calendar API.
 public class FaoCropCalendarService : IFaoCropCalendarService
 {
     private readonly HttpClient _httpClient;

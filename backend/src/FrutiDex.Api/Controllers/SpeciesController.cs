@@ -65,6 +65,7 @@ public class SpeciesController : ControllerBase
         return Ok(updated);
     }
 
+    // Codex (OpenAI) helped save the image without rewriting the species record.
     [HttpPut("{id:int}/image")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> UpdateImage(

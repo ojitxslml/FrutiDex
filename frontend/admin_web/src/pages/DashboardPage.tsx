@@ -9,6 +9,7 @@ import { SpeciesBreakdownChart } from '../components/dashboard/SpeciesBreakdownC
 import { illustration } from '../data/illustrations';
 
 // La asistencia en este diseño se acredita en la sección de autoría del README.
+// Codex (OpenAI) helped redesign the atlas overview and its metrics.
 export function DashboardPage() {
   const [species, setSpecies] = useState(fallbackSpecies);
   const [varieties, setVarieties] = useState(fallbackVarieties);

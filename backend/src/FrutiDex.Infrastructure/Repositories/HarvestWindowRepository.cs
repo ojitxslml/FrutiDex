@@ -60,6 +60,7 @@ public class HarvestWindowRepository : IHarvestWindowRepository
 }
 
 
+// Codex (OpenAI) helped handle harvest periods that span December and January.
 internal static class HarvestWindowQuery
 {
     // Una cosecha puede empezar en diciembre y seguir en enero.

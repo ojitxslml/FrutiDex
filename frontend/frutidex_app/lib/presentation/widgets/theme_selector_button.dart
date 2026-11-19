@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/language/language_cubit.dart';
 import '../bloc/theme/theme_cubit.dart';
 
+// Codex (OpenAI) helped integrate the bilingual theme selector.
 class ThemeSelectorButton extends StatelessWidget {
   const ThemeSelectorButton({super.key});
 

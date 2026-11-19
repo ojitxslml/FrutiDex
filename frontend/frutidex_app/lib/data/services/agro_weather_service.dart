@@ -115,6 +115,7 @@ class AgroWeatherData {
   }
 }
 
+// Gemini (Google) helped integrate the Open-Meteo weather API.
 class AgroWeatherService {
   static final AgroWeatherService _instance = AgroWeatherService._internal();
   factory AgroWeatherService() => _instance;

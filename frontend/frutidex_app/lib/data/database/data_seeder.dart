@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'app_database.dart';
 import 'catalog_seed_data.dart';
 
+// Gemini (Google) helped seed the local database.
 class DataSeeder {
   final AppDatabase db;
 

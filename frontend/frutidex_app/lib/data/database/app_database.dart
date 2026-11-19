@@ -140,6 +140,7 @@ class AppDatabase extends _$AppDatabase {
 
   // Retira solo fotos antiguas y conserva las elegidas después.
   // Cambia solo las imágenes de la edición anterior al actualizar sin red.
+  // Codex (OpenAI) helped install the illustrations in existing catalogs.
   Future<void> _installSpeciesPlates() async {
     const previous = <String, String?>{
       'cherry': null,
@@ -175,6 +176,7 @@ class AppDatabase extends _$AppDatabase {
     }
   }
 
+  // Codex (OpenAI) helped remove retired photos while preserving custom ones.
   Future<void> _removeRetiredPhotoUrls() async {
     const legacyCherry =
         'https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=600&q=80';

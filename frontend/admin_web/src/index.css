@@ -43,6 +43,7 @@ main > div { max-width: 1560px; margin-inline: auto; }
 main h1, main h2, .brand-title { font-family: Georgia, 'Times New Roman', serif; }
 .login-garden, aside.field-rail { background: #183c30; }
 aside.field-rail { box-shadow: none; }
+/* Codex (OpenAI) helped design the atlas dashboard. */
 .field-dashboard { display: grid; gap: 24px; color: #20392e; }
 .field-cover { display:grid; grid-template-columns: 1.35fr 1fr; align-items: stretch; border-radius: 18px; overflow:hidden; background:#f1efe3; border:1px solid #d4d9cb; }
 .field-cover > div { padding: clamp(22px,3vw,46px); align-self:center; }
@@ -104,6 +105,7 @@ aside.field-rail { box-shadow: none; }
 .theme-control select { cursor: pointer; }
 .theme-control option { background: var(--admin-panel, white); }
 
+/* Codex (OpenAI) helped adapt forms, tables, and charts for dark mode. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --admin-bg: #111a16;

@@ -1,5 +1,6 @@
 import type { HarvestWindow } from '../types';
 
+// Codex (OpenAI) helped standardize how harvest weeks are calculated.
 export function catalogWeek(now = new Date()) {
   const start = new Date(now.getFullYear(), 0, 1);
   const day = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 1)) / 86400000;

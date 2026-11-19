@@ -1,4 +1,5 @@
 // Identifica las láminas que ya están instaladas en el teléfono.
+// The atlas illustrations were generated with OpenAI image generation.
 const speciesPlateUrls = <String, String>{
   'cherry': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119032742_7e56835f_atlas-cherry.webp',
   'apple': 'https://frutidexstorage.blob.core.windows.net/fd-species/20261119032742_029df543_atlas-apple.webp',

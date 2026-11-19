@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:frutidex_app/data/database/catalog_seed_data.dart';
 import 'package:frutidex_app/data/database/species_plates.dart';
 
+// Codex (OpenAI) helped test the atlas illustrations offline.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('a new species sharing an icon does not inherit an unrelated plate', () {

@@ -18,6 +18,7 @@ import '../widgets/variety_card.dart';
 import 'species_varieties_screen.dart';
 import 'variety_detail_screen.dart';
 
+// Codex (OpenAI) helped redesign the catalog landing screen and grid.
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
 
