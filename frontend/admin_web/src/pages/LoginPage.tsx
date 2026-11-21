@@ -1,3 +1,4 @@
+import { apiClient } from '../api/client';
 import { ThemeSelector } from '../components/layout/ThemeSelector';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -10,6 +11,17 @@ export const LoginPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [mode, setMode] = useState<'login' | 'request' | 'reset'>('login');
+  const [code, setCode] = useState('');
+  const [notice, setNotice] = useState('');
+  const changeMode = (next: typeof mode) => {
+    setMode(next);
+    setPassword('');
+    setCode('');
+    setError(null);
+    setNotice('');
+  };
+
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -18,6 +30,25 @@ export const LoginPage: React.FC = () => {
     setIsLoading(true);
     setError(null);
 
+    setNotice('');
+    if (mode !== 'login') {
+      try {
+        if (mode === 'request') {
+          await apiClient.post('/auth/forgot-password', { email }, { timeout: 30000 });
+          changeMode('reset');
+          setNotice('Si la cuenta existe, recibirás un código válido durante 20 minutos.');
+        } else {
+          await apiClient.post('/auth/reset-password', { token: code.trim(), password });
+          changeMode('login');
+          setNotice('Contraseña actualizada. Inicia sesión con tu nueva contraseña.');
+        }
+      } catch {
+        setError(mode === 'request' ? 'No se pudo solicitar el código. Inténtalo más tarde.' : 'Revisa el código y la contraseña e inténtalo de nuevo.');
+      } finally {
+        setIsLoading(false);
+      }
+      return;
+    }
     const success = await login(email, password);
     setIsLoading(false);
 
@@ -45,6 +76,7 @@ export const LoginPage: React.FC = () => {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
         <div className="bg-white/95 backdrop-blur-md py-8 px-6 shadow-2xl rounded-2xl sm:px-10 border border-white/20">
+          {notice && <p role="status" className="mb-4 text-sm">{notice}</p>}
           {error && (
             <div className="mb-5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-start gap-2.5">
               <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-500 mt-0.5" />
@@ -53,7 +85,11 @@ export const LoginPage: React.FC = () => {
           )}
 
           <form className="space-y-5" onSubmit={handleSubmit}>
-            <div>
+            {mode === 'reset' ? (
+              <label className="block text-sm">Código recibido por correo
+                <input required autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value)} className="mt-2 block w-full rounded-xl border p-3" />
+              </label>
+            ) : <div>
               <label htmlFor="email" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Correo Electrónico
               </label>
@@ -70,18 +106,18 @@ export const LoginPage: React.FC = () => {
                   placeholder="admin@frutidex.com"
                 />
               </div>
-            </div>
+            </div>}
 
-            <div>
+            {mode !== 'request' && <div>
               <label htmlFor="password" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                Contraseña
+                {mode === 'reset' ? 'Nueva contraseña (mínimo 12 caracteres)' : 'Contraseña'}
               </label>
               <div className="relative rounded-xl shadow-sm">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                   <Lock className="w-5 h-5" />
                 </div>
                 <input
-                  id="password" autoComplete="current-password" type="password"
+                  id="password" minLength={mode === 'reset' ? 12 : undefined} autoComplete={mode === 'reset' ? 'new-password' : 'current-password'} type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -89,7 +125,7 @@ export const LoginPage: React.FC = () => {
                   placeholder="••••••••"
                 />
               </div>
-            </div>
+            </div>}
 
 
             <button
@@ -101,12 +137,16 @@ export const LoginPage: React.FC = () => {
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
                 <>
-                  <span>Iniciar Sesión</span>
+                  <span>{mode === 'request' ? 'Enviar código' : mode === 'reset' ? 'Cambiar contraseña' : 'Iniciar sesión'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
           </form>
+          <button disabled={isLoading} className="mt-4 text-sm underline" onClick={() => changeMode(mode === 'login' ? 'request' : 'login')}>
+            {mode === 'login' ? '¿Olvidaste tu contraseña?' : 'Volver al inicio de sesión'}
+          </button>
+          {mode === 'request' && <button disabled={isLoading} className="ml-4 text-sm underline" onClick={() => changeMode('reset')}>Ya tengo un código</button>}
         </div>
 
         <div className="mt-6 text-center text-xs text-slate-400">

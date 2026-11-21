@@ -11,9 +11,9 @@ namespace FrutiDex.Infrastructure.Data;
 // Gemini (Google) helped seed the server database.
 public static class DbSeeder
 {
-    public static async Task SeedAsync(AppDbContext context)
+    public static async Task SeedAsync(AppDbContext context, bool development)
     {
-        if (!await context.Users.AnyAsync())
+        if (development && !await context.Users.AnyAsync())
         {
             var adminUser = new User
             {

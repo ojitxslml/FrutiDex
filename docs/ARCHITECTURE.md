@@ -21,3 +21,11 @@ Para desarrollo configurar `ConnectionStrings:DefaultConnection` y `AzureBlobSto
 ## Actualizar la edición inicial
 
 Modificar los datos en `data/global_varieties_catalog.json` y ejecutar `python scripts/generate_full_catalog.py` desde la raíz. El administrador consume ese JSON directamente. Para una nueva edición ilustrada, la dirección de cada lámina debe corresponder exactamente con su archivo WebP y con el registro `species_plates.dart`. Las ediciones ordinarias de fotos desde el administrador solo modifican la ficha en la API.
+
+## Authentication and password recovery
+
+The admin portal validates its saved JWT with `GET /api/auth/me` and requires the Admin role. Configure `Jwt__Key` with a cryptographically random secret of at least 32 bytes. Development generates a temporary signing key when none is configured. Rotating the key signs out existing sessions. Fresh production databases require a provisioned administrator. Rotate any default credentials in databases previously initialized with demo accounts.
+
+Set `Smtp__Host`, `Smtp__Port` (default 587), and `Smtp__From`. Set `Smtp__Username` and `Smtp__Password` when the relay requires authentication. Use a relay that supports STARTTLS and keep secrets outside the repository. For local testing, Development can write messages to an existing private directory set in `Smtp__DevelopmentPickupDirectory`.
+
+From the login screen, select **¿Olvidaste tu contraseña?**, enter your account email, then paste the emailed code and choose a new password. The API accepts `POST /api/auth/forgot-password` with `email` and `POST /api/auth/reset-password` with `token` and `password`. Codes expire after 20 minutes. Changing the password invalidates outstanding codes and JWTs for that account. Persist and protect the ASP.NET Core Data Protection key ring and share it across API replicas so that codes can be redeemed after a restart or on another instance.

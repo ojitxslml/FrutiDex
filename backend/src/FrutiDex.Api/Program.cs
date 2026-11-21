@@ -1,3 +1,8 @@
+using System.Threading.RateLimiting;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using Microsoft.AspNetCore.RateLimiting;
+using FrutiDex.Infrastructure.Services;
 using System.Text;
 using Azure.Identity;
 using FrutiDex.Api.Middlewares;
@@ -31,7 +36,20 @@ if (!string.IsNullOrWhiteSpace(keyVaultUri))
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 
-var jwtKey = builder.Configuration["Jwt:Key"] ?? "FrutiDexSuperSecretSecurityKeyThatIsAtLeast32BytesLong2026!";
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey) && builder.Environment.IsDevelopment())
+    builder.Configuration["Jwt:Key"] = jwtKey = Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));
+if (string.IsNullOrWhiteSpace(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32)
+    throw new InvalidOperationException("Configure Jwt:Key with at least 32 random bytes.");
+
+builder.Services.AddDataProtection();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = 429;
+    options.AddPolicy("recovery", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "local",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(10) }));
+});
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "FrutiDexApi";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "FrutiDexApp";
 
@@ -42,7 +60,23 @@ builder.Services.AddAuthentication(options =>
 })
 .AddJwtBearer(options =>
 {
-    options.RequireHttpsMetadata = false;
+    options.Events = new JwtBearerEvents
+    {
+        OnTokenValidated = async context =>
+        {
+            var principal = context.Principal;
+            if (!int.TryParse(principal?.FindFirstValue(ClaimTypes.NameIdentifier), out var id))
+            {
+                context.Fail("Invalid user.");
+                return;
+            }
+            var db = context.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
+            var hash = await db.Users.Where(u => u.Id == id).Select(u => u.PasswordHash)
+                .SingleOrDefaultAsync(context.HttpContext.RequestAborted);
+            if (hash == null || principal?.FindFirstValue("session_version") != JwtTokenGenerator.SessionVersion(hash))
+                context.Fail("Session expired.");
+        }
+    };
     options.SaveToken = true;
     options.TokenValidationParameters = new TokenValidationParameters
     {
@@ -89,6 +123,7 @@ app.MapGet("/", () => Results.Redirect("/scalar/v1"));
 
 app.UseCors("AllowAll");
 
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -98,7 +133,7 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await context.Database.MigrateAsync();
-    await DbSeeder.SeedAsync(context);
+    await DbSeeder.SeedAsync(context, app.Environment.IsDevelopment());
 }
 
 app.Run();
