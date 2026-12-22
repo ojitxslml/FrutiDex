@@ -2729,10 +2729,7 @@ final class $$SpeciesTableTableReferences
   _speciesTranslationsTableRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.speciesTranslationsTable,
-        aliasName: $_aliasNameGenerator(
-          db.speciesTable.id,
-          db.speciesTranslationsTable.speciesId,
-        ),
+        aliasName: 'species__id__species_translations__species_id',
       );
 
   $$SpeciesTranslationsTableTableProcessedTableManager
@@ -2753,10 +2750,7 @@ final class $$SpeciesTableTableReferences
   static MultiTypedResultKey<$VarietiesTableTable, List<VarietiesTableData>>
   _varietiesTableRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.varietiesTable,
-    aliasName: $_aliasNameGenerator(
-      db.speciesTable.id,
-      db.varietiesTable.speciesId,
-    ),
+    aliasName: 'species__id__varieties__species_id',
   );
 
   $$VarietiesTableTableProcessedTableManager get varietiesTableRefs {
@@ -3050,7 +3044,7 @@ class $$SpeciesTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$SpeciesTableTable, SpeciesTableData>(table),
                   $$SpeciesTableTableReferences(db, table, e),
                 ),
               )
@@ -3071,10 +3065,11 @@ class $$SpeciesTableTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (speciesTranslationsTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           SpeciesTableData,
                           $SpeciesTableTable,
-                          SpeciesTranslationsTableData
+                          SpeciesTranslationsTableData,
+                          $SpeciesTranslationsTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$SpeciesTableTableReferences
@@ -3085,17 +3080,16 @@ class $$SpeciesTableTableTableManager
                                 table,
                                 p0,
                               ).speciesTranslationsTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.speciesId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'species_id',
                           typedResults: items,
                         ),
                       if (varietiesTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           SpeciesTableData,
                           $SpeciesTableTable,
-                          VarietiesTableData
+                          VarietiesTableData,
+                          $VarietiesTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$SpeciesTableTableReferences
@@ -3106,10 +3100,8 @@ class $$SpeciesTableTableTableManager
                                 table,
                                 p0,
                               ).varietiesTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.speciesId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'species_id',
                           typedResults: items,
                         ),
                     ];
@@ -3167,13 +3159,8 @@ final class $$SpeciesTranslationsTableTableReferences
     super.$_typedResult,
   );
 
-  static $SpeciesTableTable _speciesIdTable(_$AppDatabase db) =>
-      db.speciesTable.createAlias(
-        $_aliasNameGenerator(
-          db.speciesTranslationsTable.speciesId,
-          db.speciesTable.id,
-        ),
-      );
+  static $SpeciesTableTable _speciesIdTable(_$AppDatabase db) => db.speciesTable
+      .createAlias('species_translations__species_id__species__id');
 
   $$SpeciesTableTableProcessedTableManager get speciesId {
     final $_column = $_itemColumn<int>('species_id')!;
@@ -3418,7 +3405,10 @@ class $$SpeciesTranslationsTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<
+                    $SpeciesTranslationsTableTable,
+                    SpeciesTranslationsTableData
+                  >(table),
                   $$SpeciesTranslationsTableTableReferences(db, table, e),
                 ),
               )
@@ -3444,19 +3434,17 @@ class $$SpeciesTranslationsTableTableTableManager
                     >
                   >(state) {
                     if (speciesId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.speciesId,
-                                referencedTable:
-                                    $$SpeciesTranslationsTableTableReferences
-                                        ._speciesIdTable(db),
-                                referencedColumn:
-                                    $$SpeciesTranslationsTableTableReferences
-                                        ._speciesIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.speciesId,
+                        referencedTable:
+                            $$SpeciesTranslationsTableTableReferences
+                                ._speciesIdTable(db),
+                        referencedColumn:
+                            $$SpeciesTranslationsTableTableReferences
+                                ._speciesIdTable(db)
+                                .id,
+                      ) as T;
                     }
 
                     return state;
@@ -3529,9 +3517,7 @@ final class $$VarietiesTableTableReferences
   );
 
   static $SpeciesTableTable _speciesIdTable(_$AppDatabase db) =>
-      db.speciesTable.createAlias(
-        $_aliasNameGenerator(db.varietiesTable.speciesId, db.speciesTable.id),
-      );
+      db.speciesTable.createAlias('varieties__species_id__species__id');
 
   $$SpeciesTableTableProcessedTableManager get speciesId {
     final $_column = $_itemColumn<int>('species_id')!;
@@ -3554,10 +3540,7 @@ final class $$VarietiesTableTableReferences
   _varietyTranslationsTableRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.varietyTranslationsTable,
-        aliasName: $_aliasNameGenerator(
-          db.varietiesTable.id,
-          db.varietyTranslationsTable.varietyId,
-        ),
+        aliasName: 'varieties__id__variety_translations__variety_id',
       );
 
   $$VarietyTranslationsTableTableProcessedTableManager
@@ -3582,10 +3565,7 @@ final class $$VarietiesTableTableReferences
   _harvestWindowsTableRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.harvestWindowsTable,
-        aliasName: $_aliasNameGenerator(
-          db.varietiesTable.id,
-          db.harvestWindowsTable.varietyId,
-        ),
+        aliasName: 'varieties__id__harvest_windows__variety_id',
       );
 
   $$HarvestWindowsTableTableProcessedTableManager get harvestWindowsTableRefs {
@@ -3609,10 +3589,7 @@ final class $$VarietiesTableTableReferences
   _localFavoritesTableRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.localFavoritesTable,
-        aliasName: $_aliasNameGenerator(
-          db.varietiesTable.id,
-          db.localFavoritesTable.varietyId,
-        ),
+        aliasName: 'varieties__id__local_favorites__variety_id',
       );
 
   $$LocalFavoritesTableTableProcessedTableManager get localFavoritesTableRefs {
@@ -4128,7 +4105,7 @@ class $$VarietiesTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$VarietiesTableTable, VarietiesTableData>(table),
                   $$VarietiesTableTableReferences(db, table, e),
                 ),
               )
@@ -4165,19 +4142,15 @@ class $$VarietiesTableTableTableManager
                         >
                       >(state) {
                         if (speciesId) {
-                          state =
-                              state.withJoin(
-                                    currentTable: table,
-                                    currentColumn: table.speciesId,
-                                    referencedTable:
-                                        $$VarietiesTableTableReferences
-                                            ._speciesIdTable(db),
-                                    referencedColumn:
-                                        $$VarietiesTableTableReferences
-                                            ._speciesIdTable(db)
-                                            .id,
-                                  )
-                                  as T;
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.speciesId,
+                            referencedTable: $$VarietiesTableTableReferences
+                                ._speciesIdTable(db),
+                            referencedColumn: $$VarietiesTableTableReferences
+                                ._speciesIdTable(db)
+                                .id,
+                          ) as T;
                         }
 
                         return state;
@@ -4185,10 +4158,11 @@ class $$VarietiesTableTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (varietyTranslationsTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           VarietiesTableData,
                           $VarietiesTableTable,
-                          VarietyTranslationsTableData
+                          VarietyTranslationsTableData,
+                          $VarietyTranslationsTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$VarietiesTableTableReferences
@@ -4199,17 +4173,16 @@ class $$VarietiesTableTableTableManager
                                 table,
                                 p0,
                               ).varietyTranslationsTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.varietyId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'variety_id',
                           typedResults: items,
                         ),
                       if (harvestWindowsTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           VarietiesTableData,
                           $VarietiesTableTable,
-                          HarvestWindowsTableData
+                          HarvestWindowsTableData,
+                          $HarvestWindowsTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$VarietiesTableTableReferences
@@ -4220,17 +4193,16 @@ class $$VarietiesTableTableTableManager
                                 table,
                                 p0,
                               ).harvestWindowsTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.varietyId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'variety_id',
                           typedResults: items,
                         ),
                       if (localFavoritesTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           VarietiesTableData,
                           $VarietiesTableTable,
-                          LocalFavoritesTableData
+                          LocalFavoritesTableData,
+                          $LocalFavoritesTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$VarietiesTableTableReferences
@@ -4241,10 +4213,8 @@ class $$VarietiesTableTableTableManager
                                 table,
                                 p0,
                               ).localFavoritesTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.varietyId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'variety_id',
                           typedResults: items,
                         ),
                     ];
@@ -4304,13 +4274,9 @@ final class $$VarietyTranslationsTableTableReferences
     super.$_typedResult,
   );
 
-  static $VarietiesTableTable _varietyIdTable(_$AppDatabase db) =>
-      db.varietiesTable.createAlias(
-        $_aliasNameGenerator(
-          db.varietyTranslationsTable.varietyId,
-          db.varietiesTable.id,
-        ),
-      );
+  static $VarietiesTableTable _varietyIdTable(_$AppDatabase db) => db
+      .varietiesTable
+      .createAlias('variety_translations__variety_id__varieties__id');
 
   $$VarietiesTableTableProcessedTableManager get varietyId {
     final $_column = $_itemColumn<int>('variety_id')!;
@@ -4555,7 +4521,10 @@ class $$VarietyTranslationsTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<
+                    $VarietyTranslationsTableTable,
+                    VarietyTranslationsTableData
+                  >(table),
                   $$VarietyTranslationsTableTableReferences(db, table, e),
                 ),
               )
@@ -4581,19 +4550,17 @@ class $$VarietyTranslationsTableTableTableManager
                     >
                   >(state) {
                     if (varietyId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.varietyId,
-                                referencedTable:
-                                    $$VarietyTranslationsTableTableReferences
-                                        ._varietyIdTable(db),
-                                referencedColumn:
-                                    $$VarietyTranslationsTableTableReferences
-                                        ._varietyIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.varietyId,
+                        referencedTable:
+                            $$VarietyTranslationsTableTableReferences
+                                ._varietyIdTable(db),
+                        referencedColumn:
+                            $$VarietyTranslationsTableTableReferences
+                                ._varietyIdTable(db)
+                                .id,
+                      ) as T;
                     }
 
                     return state;
@@ -4655,13 +4622,9 @@ final class $$HarvestWindowsTableTableReferences
     super.$_typedResult,
   );
 
-  static $VarietiesTableTable _varietyIdTable(_$AppDatabase db) =>
-      db.varietiesTable.createAlias(
-        $_aliasNameGenerator(
-          db.harvestWindowsTable.varietyId,
-          db.varietiesTable.id,
-        ),
-      );
+  static $VarietiesTableTable _varietyIdTable(_$AppDatabase db) => db
+      .varietiesTable
+      .createAlias('harvest_windows__variety_id__varieties__id');
 
   $$VarietiesTableTableProcessedTableManager get varietyId {
     final $_column = $_itemColumn<int>('variety_id')!;
@@ -4932,7 +4895,10 @@ class $$HarvestWindowsTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<
+                    $HarvestWindowsTableTable,
+                    HarvestWindowsTableData
+                  >(table),
                   $$HarvestWindowsTableTableReferences(db, table, e),
                 ),
               )
@@ -4958,19 +4924,15 @@ class $$HarvestWindowsTableTableTableManager
                     >
                   >(state) {
                     if (varietyId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.varietyId,
-                                referencedTable:
-                                    $$HarvestWindowsTableTableReferences
-                                        ._varietyIdTable(db),
-                                referencedColumn:
-                                    $$HarvestWindowsTableTableReferences
-                                        ._varietyIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.varietyId,
+                        referencedTable: $$HarvestWindowsTableTableReferences
+                            ._varietyIdTable(db),
+                        referencedColumn: $$HarvestWindowsTableTableReferences
+                            ._varietyIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -5024,13 +4986,9 @@ final class $$LocalFavoritesTableTableReferences
     super.$_typedResult,
   );
 
-  static $VarietiesTableTable _varietyIdTable(_$AppDatabase db) =>
-      db.varietiesTable.createAlias(
-        $_aliasNameGenerator(
-          db.localFavoritesTable.varietyId,
-          db.varietiesTable.id,
-        ),
-      );
+  static $VarietiesTableTable _varietyIdTable(_$AppDatabase db) => db
+      .varietiesTable
+      .createAlias('local_favorites__variety_id__varieties__id');
 
   $$VarietiesTableTableProcessedTableManager get varietyId {
     final $_column = $_itemColumn<int>('variety_id')!;
@@ -5229,7 +5187,10 @@ class $$LocalFavoritesTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<
+                    $LocalFavoritesTableTable,
+                    LocalFavoritesTableData
+                  >(table),
                   $$LocalFavoritesTableTableReferences(db, table, e),
                 ),
               )
@@ -5255,19 +5216,15 @@ class $$LocalFavoritesTableTableTableManager
                     >
                   >(state) {
                     if (varietyId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.varietyId,
-                                referencedTable:
-                                    $$LocalFavoritesTableTableReferences
-                                        ._varietyIdTable(db),
-                                referencedColumn:
-                                    $$LocalFavoritesTableTableReferences
-                                        ._varietyIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.varietyId,
+                        referencedTable: $$LocalFavoritesTableTableReferences
+                            ._varietyIdTable(db),
+                        referencedColumn: $$LocalFavoritesTableTableReferences
+                            ._varietyIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
