@@ -183,7 +183,7 @@ class _WeekControlPanel extends StatelessWidget {
                 onSelectionChanged: (selection) {
                   HapticFeedback.selectionClick();
                   context.read<HarvestCalendarBloc>().add(
-                    ChangeHarvestHemisphereEvent(selection.first),
+                    ChangeHarvestHemisphereEvent(selection.first, lang: lang),
                   );
                 },
                 style: ButtonStyle(
@@ -203,7 +203,7 @@ class _WeekControlPanel extends StatelessWidget {
                 onTap: () {
                   HapticFeedback.selectionClick();
                   context.read<HarvestCalendarBloc>().add(
-                    ChangeHarvestWeekEvent(state.currentWeek - 1),
+                    ChangeHarvestWeekEvent(state.currentWeek - 1, lang: lang),
                   );
                 },
               ),
@@ -251,7 +251,7 @@ class _WeekControlPanel extends StatelessWidget {
                 onTap: () {
                   HapticFeedback.selectionClick();
                   context.read<HarvestCalendarBloc>().add(
-                    ChangeHarvestWeekEvent(state.currentWeek + 1),
+                    ChangeHarvestWeekEvent(state.currentWeek + 1, lang: lang),
                   );
                 },
               ),
@@ -282,7 +282,7 @@ class _WeekControlPanel extends StatelessWidget {
               ),
               onChanged: (val) {
                 context.read<HarvestCalendarBloc>().add(
-                  ChangeHarvestWeekEvent(val.round()),
+                  ChangeHarvestWeekEvent(val.round(), lang: lang),
                 );
               },
             ),
@@ -387,7 +387,7 @@ class _AgroWeatherBanner extends StatelessWidget {
                         Row(
                           children: [
                             Text(
-                              '${weather.temperature.toStringAsFixed(1)}°C • ${weather.humidity}% HR',
+                              '${weather.temperature.toStringAsFixed(1)}°C • ${weather.humidity}${lang.toLowerCase().startsWith('en') ? '% RH' : '% HR'}',
                               style: const TextStyle(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13,

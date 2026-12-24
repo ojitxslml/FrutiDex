@@ -154,4 +154,35 @@ class AppStrings {
       return en ? 'December (Winter Dormancy)' : 'Diciembre (Invierno)';
     }
   }
+
+  static String localizeOrigin(String origin, String lang) {
+    if (!_isEn(lang)) return origin;
+    var result = origin;
+    const replacements = <String, String>{
+      'Univ. de California Davis': 'UC Davis',
+      'Univ. de Bolonia y Udine': 'Univ. of Bologna & Udine',
+      'Nueva Zelanda': 'New Zealand',
+      'Reino Unido': 'United Kingdom',
+      'Sudáfrica': 'South Africa',
+      'Isla Reunión': 'Réunion Island',
+      'Mediterráneo': 'Mediterranean',
+      'Nueva York': 'New York',
+      'Alemania': 'Germany',
+      'Cataluña': 'Catalonia',
+      'Marruecos': 'Morocco',
+      'EE.UU.': 'USA',
+      'Canadá': 'Canada',
+      'España': 'Spain',
+      'Francia': 'France',
+      'Bélgica': 'Belgium',
+      'Italia': 'Italy',
+      'Japón': 'Japan',
+      'México': 'Mexico',
+      'Aragón': 'Aragon',
+    };
+    replacements.forEach((es, en) {
+      result = result.replaceAll(es, en);
+    });
+    return result;
+  }
 }

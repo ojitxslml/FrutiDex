@@ -183,16 +183,20 @@ class VarietyCard extends StatelessWidget {
 
                         if (variety.breederOrigin != null) ...[
                           const SizedBox(height: 2),
-                          Text(
-                            variety.breederOrigin!,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: context.colors.onSurfaceVariant.withValues(
-                                alpha: 0.8,
+                          BlocBuilder<LanguageCubit, String>(
+                            builder: (context, lang) => Text(
+                              AppStrings.localizeOrigin(
+                                variety.breederOrigin!,
+                                lang,
                               ),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: context.colors.onSurfaceVariant
+                                    .withValues(alpha: 0.8),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                         const SizedBox(height: 8),

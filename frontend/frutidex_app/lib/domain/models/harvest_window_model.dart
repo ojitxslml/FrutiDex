@@ -74,6 +74,17 @@ class HarvestWindowModel extends Equatable {
     return aliases[normalized] ?? '';
   }
 
+  String getLocalizedCountry(String lang) {
+    final normalized = country.trim().toLowerCase();
+    for (final entry in CountryInfo.supportedCountries) {
+      if ([entry.nameEs, entry.nameEn, entry.code]
+          .any((name) => name.toLowerCase() == normalized)) {
+        return entry.getName(lang);
+      }
+    }
+    return country;
+  }
+
   static String weekToMonth(int week) {
     if (week <= 4) return 'Enero';
     if (week <= 8) return 'Febrero';

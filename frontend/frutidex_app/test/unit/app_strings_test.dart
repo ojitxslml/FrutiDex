@@ -59,5 +59,13 @@ void main() {
       expect(AppStrings.catalog('ES'), 'Catálogo');
       expect(AppStrings.catalog('es-CL'), 'Catálogo');
     });
+
+    test('localizeOrigin translates breeder origins into English and preserves Spanish', () {
+      expect(AppStrings.localizeOrigin('Nueva Zelanda', 'en'), 'New Zealand');
+      expect(AppStrings.localizeOrigin('EE.UU. (UC Davis)', 'en'), 'USA (UC Davis)');
+      expect(AppStrings.localizeOrigin('Japón (Aomori)', 'en'), 'Japan (Aomori)');
+      expect(AppStrings.localizeOrigin('Alemania (Jork)', 'en'), 'Germany (Jork)');
+      expect(AppStrings.localizeOrigin('Nueva Zelanda', 'es'), 'Nueva Zelanda');
+    });
   });
 }

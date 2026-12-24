@@ -193,7 +193,10 @@ class _VarietyDetailScreenState extends State<VarietyDetailScreen> {
                                     const SizedBox(width: 4),
                                     Flexible(
                                       child: Text(
-                                        variety.breederOrigin!,
+                                        AppStrings.localizeOrigin(
+                                          variety.breederOrigin!,
+                                          lang,
+                                        ),
                                         style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w600,
@@ -719,7 +722,7 @@ class _HarvestWindowCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${hw.country}: ${hw.getFormattedMonths(lang)}',
+                    '${hw.getLocalizedCountry(lang)}: ${hw.getFormattedMonths(lang)}',
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
