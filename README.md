@@ -4,7 +4,7 @@
 
 # FrutiDex
 
-#### Video Demo: <URL HERE>
+#### Video Demo: <https://youtu.be/RQQBQPs3veA>
 
 #### Description:
 
