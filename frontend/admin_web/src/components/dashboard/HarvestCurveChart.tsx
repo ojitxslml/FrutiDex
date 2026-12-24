@@ -1,5 +1,6 @@
 import React from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface HarvestCurveProps {
   data: {
@@ -10,11 +11,13 @@ interface HarvestCurveProps {
 }
 
 export const HarvestCurveChart: React.FC<HarvestCurveProps> = ({ data }) => {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-xs">
       <div className="mb-4">
-        <h4 className="text-base font-bold text-slate-900">Calendario por hemisferio</h4>
-        <p className="text-xs text-slate-500">Ventanas abiertas a mitad de mes por hemisferio</p>
+        <h4 className="text-base font-bold text-slate-900">{t('Calendario por hemisferio', 'Calendar by hemisphere')}</h4>
+        <p className="text-xs text-slate-500">{t('Ventanas abiertas a mitad de mes por hemisferio', 'Active mid-month harvest windows by hemisphere')}</p>
       </div>
 
       <div className="h-72 w-full">
@@ -41,7 +44,7 @@ export const HarvestCurveChart: React.FC<HarvestCurveProps> = ({ data }) => {
             <Area
               type="monotone"
               dataKey="hemisferioSur"
-              name="Hemisferio Sur (Chile, Perú, Arg, Sudáfrica)"
+              name={t('Hemisferio Sur (Chile, Perú, Arg, Sudáfrica)', 'Southern Hemisphere (Chile, Peru, Arg, South Africa)')}
               stroke="var(--chart-south, #477457)"
               strokeWidth={2.5}
               fillOpacity={1}
@@ -50,7 +53,7 @@ export const HarvestCurveChart: React.FC<HarvestCurveProps> = ({ data }) => {
             <Area
               type="monotone"
               dataKey="hemisferioNorte"
-              name="Hemisferio Norte (España, EE.UU., Italia, Turquía)"
+              name={t('Hemisferio Norte (España, EE.UU., Italia, Turquía)', 'Northern Hemisphere (Spain, USA, Italy, Turkey)')}
               stroke="var(--chart-north, #aa643d)"
               strokeWidth={2.5}
               fillOpacity={1}
@@ -62,4 +65,3 @@ export const HarvestCurveChart: React.FC<HarvestCurveProps> = ({ data }) => {
     </div>
   );
 };
-

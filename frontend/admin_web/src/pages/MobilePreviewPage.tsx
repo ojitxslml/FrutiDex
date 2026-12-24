@@ -9,12 +9,15 @@ import {
 import { Species, Variety } from '../types';
 import { speciesApi, varietiesApi } from '../api/client';
 import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
+import { useLanguage } from '../context/LanguageContext';
 
 export const MobilePreviewPage: React.FC = () => {
   const [varieties, setVarieties] = useState<Variety[]>(fallbackVarieties);
   const [speciesList, setSpeciesList] = useState<Species[]>(fallbackSpecies);
+  const { lang, setLang, t } = useLanguage();
   const [selectedCountry, setSelectedCountry] = useState<string>('CL');
-  const [language, setLanguage] = useState<'es' | 'en'>('es');
+  const language = lang;
+  const setLanguage = setLang;
   const [selectedVarietyId, setSelectedVarietyId] = useState<number>(fallbackVarieties[0]?.id || 1);
   const [activeTab, setActiveTab] = useState<'catalog' | 'detail'>('catalog');
 
@@ -51,10 +54,10 @@ export const MobilePreviewPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Simulador en Vivo de la App Móvil (Flutter)
+            {t('Simulador en Vivo de la App Móvil (Flutter)', 'Live Mobile App Preview (Flutter)')}
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Comprueba en tiempo real cómo los cambios de variedad, fotos y parámetros botánicos se renderizan en el dispositivo móvil del agricultor
+            {t('Comprueba en tiempo real cómo los cambios de variedad, fotos y parámetros botánicos se renderizan en el dispositivo móvil del agricultor', 'Preview how variety changes, photos, and botanical metrics render on the mobile device')}
           </p>
         </div>
 
@@ -85,12 +88,12 @@ export const MobilePreviewPage: React.FC = () => {
           <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Sliders className="w-5 h-5 text-emerald-600" />
-              <span>Controles del Simulador</span>
+              <span>{t('Controles del Simulador', 'Preview Controls')}</span>
             </h2>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                País de Simulación
+                {t('País de Simulación', 'Simulation Country')}
               </label>
               <select
                 value={selectedCountry}
@@ -111,7 +114,7 @@ export const MobilePreviewPage: React.FC = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                Cultivar a Inspeccionar en Detalle
+                {t('Cultivar a Inspeccionar en Detalle', 'Cultivar to Inspect')}
               </label>
               <select
                 value={selectedVarietyId}

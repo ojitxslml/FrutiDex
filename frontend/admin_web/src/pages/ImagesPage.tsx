@@ -21,10 +21,12 @@ import { speciesApi, varietiesApi } from '../api/client';
 import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
 import { ImagePicker, useImageSelection } from '../components/images/ImagePicker';
 import { useAuth } from '../context/AuthContext';
+import { speciesDisplayName, useLanguage } from '../context/LanguageContext';
 
 // Codex (OpenAI) helped make file upload and URL entry mutually exclusive.
 export const ImagesPage: React.FC = () => {
   const { isDemoMode } = useAuth();
+  const { lang, t } = useLanguage();
   const [canEdit, setCanEdit] = useState(false);
   const [speciesList, setSpeciesList] = useState<Species[]>(fallbackSpecies);
   const [varietiesList, setVarietiesList] = useState<Variety[]>(fallbackVarieties);
@@ -114,10 +116,10 @@ export const ImagesPage: React.FC = () => {
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
             <ImageIcon className="w-7 h-7 text-emerald-600" />
-            <span>Configuración y Gestor de Fotografías</span>
+            <span>{t('Configuración y Gestor de Fotografías', 'Images & Photography Manager')}</span>
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Auditoría visual y actualización de todas las imágenes de especies y variedades que se muestran en el catálogo y la app móvil
+            {t('Auditoría visual y actualización de todas las imágenes de especies y variedades que se muestran en el catálogo y la app móvil', 'Visual audit and update of all species and cultivar images shown across the catalog and mobile app')}
           </p>
         </div>
 
@@ -128,7 +130,7 @@ export const ImagesPage: React.FC = () => {
               tab === 'all' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Todas ({speciesList.length + varietiesList.length})
+            {t('Todas', 'All')} ({speciesList.length + varietiesList.length})
           </button>
           <button
             onClick={() => setTab('species')}
@@ -137,7 +139,7 @@ export const ImagesPage: React.FC = () => {
             }`}
           >
             <Sprout className="w-3.5 h-3.5" />
-            <span>Especies ({speciesList.length})</span>
+            <span>{t('Especies', 'Species')} ({speciesList.length})</span>
           </button>
           <button
             onClick={() => setTab('varieties')}
@@ -146,7 +148,7 @@ export const ImagesPage: React.FC = () => {
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>Variedades ({varietiesList.length})</span>
+            <span>{t('Variedades', 'Varieties')} ({varietiesList.length})</span>
           </button>
         </div>
       </div>
@@ -173,14 +175,14 @@ export const ImagesPage: React.FC = () => {
           </div>
           <input
             type="text"
-            placeholder="Buscar cultivo o variedad para cambiar su fotografía..."
+            placeholder={t('Buscar cultivo o variedad para cambiar su fotografía...', 'Search species or cultivar to update its photo...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
           />
         </div>
         <span className="text-xs text-slate-500 font-medium px-3 py-1.5 bg-slate-100 rounded-lg hidden sm:block">
-          Haz clic en cualquier fotografía para editarla o cambiarla
+          {t('Haz clic en cualquier fotografía para editarla o cambiarla', 'Click any photo to edit or replace it')}
         </span>
       </div>
 
@@ -190,14 +192,14 @@ export const ImagesPage: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Sprout className="w-5 h-5 text-emerald-600" />
-                <span>Fotografías de Especies Botánicas ({filteredSpecies.length})</span>
+                <span>{t(`Fotografías de Especies Botánicas (${filteredSpecies.length})`, `Botanical Species Photos (${filteredSpecies.length})`)}</span>
               </h2>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {filteredSpecies.map(sp => {
                 const img = sp.imageUrl || sp.photoUrl;
-                const name = sp.name || sp.commonName;
+                const name = speciesDisplayName(sp, lang);
 
                 return (
                   <button type="button"
@@ -214,11 +216,11 @@ export const ImagesPage: React.FC = () => {
                       <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/40 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
                         <span className="inline-flex items-center gap-1.5 bg-white text-slate-900 text-xs font-bold px-2.5 py-1 rounded-lg shadow">
                           <Edit3 className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>Cambiar</span>
+                          <span>{t('Cambiar', 'Change')}</span>
                         </span>
                       </div>
                       <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold bg-white/90 text-slate-800 shadow">
-                        Especie
+                        {t('Especie', 'Species')}
                       </span>
                     </div>
 
@@ -242,7 +244,7 @@ export const ImagesPage: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Layers className="w-5 h-5 text-teal-600" />
-                <span>Fotografías de Cultivares y Variedades ({filteredVarieties.length})</span>
+                <span>{t(`Fotografías de Cultivares y Variedades (${filteredVarieties.length})`, `Cultivar & Variety Photos (${filteredVarieties.length})`)}</span>
               </h2>
             </div>
 
@@ -267,11 +269,11 @@ export const ImagesPage: React.FC = () => {
                       <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/40 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
                         <span className="inline-flex items-center gap-1.5 bg-white text-slate-900 text-xs font-bold px-2.5 py-1 rounded-lg shadow">
                           <Edit3 className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>Cambiar</span>
+                          <span>{t('Cambiar', 'Change')}</span>
                         </span>
                       </div>
                       <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-900/80 backdrop-blur-sm text-emerald-400">
-                        {spObj?.name || spObj?.commonName || 'Fruta'}
+                        {spObj ? speciesDisplayName(spObj, lang) : t('Fruta', 'Fruit')}
                       </span>
                       {color && (
                         <span
@@ -304,7 +306,7 @@ export const ImagesPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <ImageIcon className="w-5 h-5 text-emerald-600" />
                 <h3 className="font-bold text-slate-800 text-base">
-                  Cambiar Fotografía: {editingItem.name}
+                  {t('Cambiar Fotografía', 'Change Photo')}: {editingItem.name}
                 </h3>
               </div>
               <button 
@@ -329,7 +331,7 @@ export const ImagesPage: React.FC = () => {
                   onClick={() => setEditingItem(null)} disabled={isSaving}
                   className="px-4 py-2 border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 transition cursor-pointer"
                 >
-                  Cancelar
+                  {t('Cancelar', 'Cancel')}
                 </button>
                 <button
                   type="button"
@@ -338,7 +340,7 @@ export const ImagesPage: React.FC = () => {
                   className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Check className="w-4 h-4" />
-                  <span>{isSaving ? 'Guardando...' : 'Aplicar Fotografía'}</span>
+                  <span>{isSaving ? t('Guardando...', 'Saving...') : t('Aplicar Fotografía', 'Apply Photo')}</span>
                 </button>
               </div>
             </div>

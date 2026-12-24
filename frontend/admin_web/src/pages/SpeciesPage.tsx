@@ -14,6 +14,7 @@ import { Species, Variety } from '../types';
 import { speciesApi, varietiesApi } from '../api/client';
 import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
 import { SpeciesModal } from '../components/species/SpeciesModal';
+import { speciesDisplayDescription, speciesDisplayName, useLanguage } from '../context/LanguageContext';
 
 export const SpeciesPage: React.FC = () => {
   const [speciesList, setSpeciesList] = useState<Species[]>(fallbackSpecies);
@@ -22,6 +23,7 @@ export const SpeciesPage: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSpecies, setEditingSpecies] = useState<Species | null>(null);
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const { lang, t } = useLanguage();
 
   const fetchData = async () => {
     try {
@@ -119,10 +121,10 @@ export const SpeciesPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Especies Botánicas
+            {t('Especies Botánicas', 'Botanical Species')}
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Administración del catálogo botánico, nombres científicos y parámetros estacionales
+            {t('Administración del catálogo botánico, nombres científicos y parámetros estacionales', 'Manage the botanical catalog, scientific names, and seasonal parameters')}
           </p>
         </div>
 
@@ -131,7 +133,7 @@ export const SpeciesPage: React.FC = () => {
           className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 text-sm transition shadow-lg shadow-emerald-600/20 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          <span>Registrar Especie</span>
+          <span>{t('Registrar Especie', 'Register Species')}</span>
         </button>
       </div>
 
@@ -157,7 +159,7 @@ export const SpeciesPage: React.FC = () => {
           </div>
           <input
             type="text"
-            placeholder="Buscar por nombre, inglés o científico..."
+            placeholder={t('Buscar por nombre, inglés o científico...', 'Search by common, English, or scientific name...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
@@ -166,7 +168,7 @@ export const SpeciesPage: React.FC = () => {
 
         <div className="flex items-center gap-3 w-full md:w-auto">
           <span className="text-xs text-slate-500 font-medium px-2 py-1 bg-slate-100 rounded-lg">
-            {filteredSpecies.length} de {speciesList.length} especies
+            {t(`${filteredSpecies.length} de ${speciesList.length} especies`, `${filteredSpecies.length} of ${speciesList.length} species`)}
           </span>
         </div>
       </div>
@@ -176,17 +178,21 @@ export const SpeciesPage: React.FC = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                <th className="py-3.5 px-4">Especie Botánica</th>
-                <th className="py-3.5 px-4">Nombre Científico</th>
-                <th className="py-3.5 px-4">Nombre Inglés</th>
-                <th className="py-3.5 px-4 text-center">Variedades</th>
-                <th className="py-3.5 px-4 text-right">Acciones</th>
+                <th className="py-3.5 px-4">{t('Especie Botánica', 'Botanical Species')}</th>
+                <th className="py-3.5 px-4">{t('Nombre Científico', 'Scientific Name')}</th>
+                <th className="py-3.5 px-4">{lang === 'en' ? 'Spanish Name' : 'Nombre Inglés'}</th>
+                <th className="py-3.5 px-4 text-center">{t('Variedades', 'Varieties')}</th>
+                <th className="py-3.5 px-4 text-right">{t('Acciones', 'Actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
               {filteredSpecies.map((sp) => {
                 const varCount = varietiesList.filter(v => v.speciesId === sp.id).length;
-                const spName = sp.commonName || sp.name || 'Especie';
+                const spName = speciesDisplayName(sp, lang);
+                const spAltName = lang === 'en'
+                  ? (sp.commonName || sp.name || '—')
+                  : speciesDisplayName(sp, 'en');
+                const spDesc = speciesDisplayDescription(sp, lang);
                 const spImage = sp.imageUrl || sp.photoUrl;
                 return (
                   <tr key={sp.id} className="hover:bg-slate-50/80 transition group">
@@ -209,9 +215,9 @@ export const SpeciesPage: React.FC = () => {
                           <span className="font-semibold text-slate-900 group-hover:text-emerald-700 transition block">
                             {spName}
                           </span>
-                          {sp.description && (
+                          {spDesc && (
                             <p className="text-xs text-slate-400 line-clamp-1 max-w-xs">
-                              {sp.description}
+                              {spDesc}
                             </p>
                           )}
                         </div>
@@ -221,7 +227,7 @@ export const SpeciesPage: React.FC = () => {
                       {sp.scientificName || '—'}
                     </td>
                     <td className="py-3 px-4 text-xs text-slate-600">
-                      {sp.nameEn || sp.translations?.en?.commonName || '—'}
+                      {spAltName}
                     </td>
                     <td className="py-3 px-4 text-center">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
@@ -233,14 +239,14 @@ export const SpeciesPage: React.FC = () => {
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           onClick={() => handleEdit(sp)}
-                          title="Editar especie"
+                          title={t('Editar especie', 'Edit species')}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition cursor-pointer"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(sp.id, spName)}
-                          title="Eliminar especie"
+                          title={t('Eliminar especie', 'Delete species')}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -254,8 +260,8 @@ export const SpeciesPage: React.FC = () => {
                 <tr>
                   <td colSpan={5} className="py-12 text-center text-slate-400">
                     <Sprout className="w-8 h-8 mx-auto mb-2 text-slate-300" />
-                    <p className="text-sm font-medium">No se encontraron especies botánicas</p>
-                    <p className="text-xs text-slate-400 mt-1">Prueba con otro término de búsqueda o limpia los filtros.</p>
+                    <p className="text-sm font-medium">{t('No se encontraron especies botánicas', 'No botanical species found')}</p>
+                    <p className="text-xs text-slate-400 mt-1">{t('Prueba con otro término de búsqueda o limpia los filtros.', 'Try another search term or clear filters.')}</p>
                   </td>
                 </tr>
               )}

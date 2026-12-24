@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { SunMoon } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 const storageKey = 'frutidex_theme';
 type ThemeMode = 'system' | 'light' | 'dark';
@@ -12,6 +13,7 @@ function savedTheme(): ThemeMode {
 // Codex (OpenAI) helped save the theme and follow the system setting.
 export function ThemeSelector() {
   const [mode, setMode] = useState(savedTheme);
+  const { t } = useLanguage();
 
   useLayoutEffect(() => {
     const preference = window.matchMedia('(prefers-color-scheme: dark)');
@@ -28,7 +30,7 @@ export function ThemeSelector() {
     <label className="theme-control">
       <SunMoon size={16} aria-hidden="true" />
       <select
-        aria-label="Apariencia"
+        aria-label={t('Apariencia', 'Appearance')}
         value={mode}
         onChange={(event) => {
           const value = event.target.value as ThemeMode;
@@ -36,9 +38,9 @@ export function ThemeSelector() {
           setMode(value);
         }}
       >
-        <option value="system">Sistema</option>
-        <option value="light">Claro</option>
-        <option value="dark">Oscuro</option>
+        <option value="system">{t('Sistema', 'System')}</option>
+        <option value="light">{t('Claro', 'Light')}</option>
+        <option value="dark">{t('Oscuro', 'Dark')}</option>
       </select>
     </label>
   );

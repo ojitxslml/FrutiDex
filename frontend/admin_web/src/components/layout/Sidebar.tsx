@@ -1,27 +1,29 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Apple, 
-  Layers, 
-  CalendarDays, 
-  Smartphone, 
-  LogOut, 
+import {
+  LayoutDashboard,
+  Apple,
+  Layers,
+  CalendarDays,
+  Smartphone,
+  LogOut,
   Sprout,
-  Image as ImageIcon
+  Image as ImageIcon,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const Sidebar: React.FC = () => {
   const { user, logout } = useAuth();
+  const { t } = useLanguage();
 
   const navItems = [
-    { to: '/', label: 'Resumen', icon: LayoutDashboard },
-    { to: '/species', label: 'Especies Botánicas', icon: Apple },
-    { to: '/varieties', label: 'Cultivares y Variedades', icon: Layers },
-    { to: '/images', label: 'Gestor de Imágenes', icon: ImageIcon },
-    { to: '/calendar', label: 'Matriz de Cosecha', icon: CalendarDays },
-    { to: '/preview', label: 'Simulador App Móvil', icon: Smartphone },
+    { to: '/', label: t('Resumen', 'Overview'), icon: LayoutDashboard },
+    { to: '/species', label: t('Especies Botánicas', 'Botanical Species'), icon: Apple },
+    { to: '/varieties', label: t('Cultivares y Variedades', 'Cultivars & Varieties'), icon: Layers },
+    { to: '/images', label: t('Gestor de Imágenes', 'Images Manager'), icon: ImageIcon },
+    { to: '/calendar', label: t('Matriz de Cosecha', 'Harvest Matrix'), icon: CalendarDays },
+    { to: '/preview', label: t('Simulador App Móvil', 'Mobile Preview'), icon: Smartphone },
   ];
 
   return (
@@ -34,19 +36,20 @@ export const Sidebar: React.FC = () => {
           <h1 className="brand-title font-bold text-xl leading-tight tracking-tight text-white flex items-center gap-1.5">
             FrutiDex
           </h1>
-          <p className="text-[11px] text-slate-400 font-medium">Panel de Administración</p>
+          <p className="text-[11px] text-slate-400 font-medium">{t('Panel de Administración', 'Admin Portal')}</p>
         </div>
       </div>
 
       <nav className="flex-1 px-3 py-6 space-y-1.5">
         <div className="rail-section px-3 mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-          Gestión Agronómica
+          {t('Gestión Agronómica', 'Agronomic Management')}
         </div>
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
             <NavLink
-              key={item.to} title={item.label}
+              key={item.to}
+              title={item.label}
               to={item.to}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
@@ -61,7 +64,9 @@ export const Sidebar: React.FC = () => {
             </NavLink>
           );
         })}
-        <button type="button" className="mobile-logout" onClick={logout} aria-label="Cerrar sesión"><LogOut size={16}/></button>
+        <button type="button" className="mobile-logout" onClick={logout} aria-label={t('Cerrar sesión', 'Sign out')}>
+          <LogOut size={16} />
+        </button>
       </nav>
 
       <div className="rail-account p-4 border-t border-slate-800 bg-slate-950/30">
@@ -71,13 +76,15 @@ export const Sidebar: React.FC = () => {
               {user?.displayName ? user.displayName.charAt(0).toUpperCase() : 'A'}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-semibold text-slate-200 truncate">{user?.displayName || 'Administrador'}</p>
+              <p className="text-xs font-semibold text-slate-200 truncate">
+                {user?.displayName || t('Administrador', 'Administrator')}
+              </p>
               <p className="text-[10px] text-slate-400 truncate">{user?.email || 'admin@frutidex.com'}</p>
             </div>
           </div>
           <button
             onClick={logout}
-            title="Cerrar Sesión"
+            title={t('Cerrar Sesión', 'Sign Out')}
             className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors"
           >
             <LogOut className="w-4 h-4" />

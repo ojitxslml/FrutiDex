@@ -16,6 +16,7 @@ import { speciesApi, varietiesApi } from '../api/client';
 import { fallbackSpecies, fallbackVarieties } from '../data/fallbackCatalog';
 import { VarietyModal } from '../components/varieties/VarietyModal';
 import { useNavigate } from 'react-router-dom';
+import { speciesDisplayName, useLanguage } from '../context/LanguageContext';
 
 export const VarietiesPage: React.FC = () => {
   const [varieties, setVarieties] = useState<Variety[]>(fallbackVarieties);
@@ -28,6 +29,7 @@ export const VarietiesPage: React.FC = () => {
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const navigate = useNavigate();
+  const { lang, t } = useLanguage();
 
   const fetchData = async () => {
     try {
@@ -127,10 +129,10 @@ export const VarietiesPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Cultivares y Variedades Comerciales
+            {t('Cultivares y Variedades Comerciales', 'Commercial Cultivars & Varieties')}
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Parámetros agronómicos de pulpa, °Brix, calibre, fotografía y ventanas de recolección multinacionales
+            {t('Parámetros agronómicos de pulpa, °Brix, calibre, fotografía y ventanas de recolección multinacionales', 'Agronomic parameters for °Brix, caliber, photography, and multi-country harvest windows')}
           </p>
         </div>
 
@@ -140,14 +142,14 @@ export const VarietiesPage: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold px-3.5 py-2.5 text-xs transition border border-slate-200 shadow-sm cursor-pointer"
           >
             <Smartphone className="w-4 h-4 text-emerald-600" />
-            <span>Simulador Móvil</span>
+            <span>{t('Simulador Móvil', 'Mobile Preview')}</span>
           </button>
           <button
             onClick={handleCreateNew}
             className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 text-sm transition shadow-lg shadow-emerald-600/20 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>Registrar Variedad</span>
+            <span>{t('Registrar Variedad', 'Register Variety')}</span>
           </button>
         </div>
       </div>
@@ -174,7 +176,7 @@ export const VarietiesPage: React.FC = () => {
           </div>
           <input
             type="text"
-            placeholder="Buscar variedad o calibre..."
+            placeholder={t('Buscar variedad o calibre...', 'Search variety or caliber...')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
@@ -189,9 +191,9 @@ export const VarietiesPage: React.FC = () => {
               onChange={(e) => setSelectedSpeciesId(e.target.value)}
               className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
-              <option value="all">Todas las Especies ({speciesList.length})</option>
+              <option value="all">{t(`Todas las Especies (${speciesList.length})`, `All Species (${speciesList.length})`)}</option>
               {speciesList.map(s => (
-                <option key={s.id} value={s.id}>{s.name || s.commonName}</option>
+                <option key={s.id} value={s.id}>{speciesDisplayName(s, lang)}</option>
               ))}
             </select>
           </div>
@@ -201,14 +203,14 @@ export const VarietiesPage: React.FC = () => {
             onChange={(e) => setSelectedCountry(e.target.value)}
             className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
-            <option value="all">Todos los Países ({allCountries.length})</option>
+            <option value="all">{t(`Todos los Países (${allCountries.length})`, `All Countries (${allCountries.length})`)}</option>
             {allCountries.map(c => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
 
           <span className="text-xs text-slate-500 font-medium px-2.5 py-1 bg-slate-100 rounded-lg">
-            {filteredVarieties.length} cultivares
+            {t(`${filteredVarieties.length} cultivares`, `${filteredVarieties.length} cultivars`)}
           </span>
         </div>
       </div>
@@ -218,12 +220,12 @@ export const VarietiesPage: React.FC = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                <th className="py-3.5 px-4">Cultivar / Variedad</th>
-                <th className="py-3.5 px-4">Especie</th>
-                <th className="py-3.5 px-4">°Brix (Azúcar)</th>
-                <th className="py-3.5 px-4">Calibre</th>
-                <th className="py-3.5 px-4">Ventanas Internacionales</th>
-                <th className="py-3.5 px-4 text-right">Acciones</th>
+                <th className="py-3.5 px-4">{t('Cultivar / Variedad', 'Cultivar / Variety')}</th>
+                <th className="py-3.5 px-4">{t('Especie', 'Species')}</th>
+                <th className="py-3.5 px-4">{t('°Brix (Azúcar)', '°Brix (Sugar)')}</th>
+                <th className="py-3.5 px-4">{t('Calibre', 'Caliber')}</th>
+                <th className="py-3.5 px-4">{t('Ventanas Internacionales', 'International Windows')}</th>
+                <th className="py-3.5 px-4 text-right">{t('Acciones', 'Actions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
@@ -262,14 +264,14 @@ export const VarietiesPage: React.FC = () => {
                             )}
                           </div>
                           <p className="text-xs text-slate-400 line-clamp-1 max-w-sm mt-0.5">
-                            {v.description || 'Sin descripción agronómica'}
+                            {v.description || t('Sin descripción agronómica', 'No agronomic description')}
                           </p>
                         </div>
                       </div>
                     </td>
                     <td className="py-3 px-4">
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 ring-1 ring-emerald-600/20">
-                        {speciesObj?.name || speciesObj?.commonName || 'Fruta'}
+                        {speciesObj ? speciesDisplayName(speciesObj, lang) : t('Fruta', 'Fruit')}
                       </span>
                     </td>
                     <td className="py-3 px-4">
@@ -306,14 +308,14 @@ export const VarietiesPage: React.FC = () => {
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           onClick={() => handleEdit(v)}
-                          title="Editar variedad"
+                          title={t('Editar variedad', 'Edit variety')}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition cursor-pointer"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(v.id, v.name)}
-                          title="Eliminar variedad"
+                          title={t('Eliminar variedad', 'Delete variety')}
                           className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -327,8 +329,8 @@ export const VarietiesPage: React.FC = () => {
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-400">
                     <Layers className="w-8 h-8 mx-auto mb-2 text-slate-300" />
-                    <p className="text-sm font-medium">No se encontraron variedades comerciales</p>
-                    <p className="text-xs text-slate-400 mt-1">Prueba cambiando la especie o país seleccionado.</p>
+                    <p className="text-sm font-medium">{t('No se encontraron variedades comerciales', 'No commercial varieties found')}</p>
+                    <p className="text-xs text-slate-400 mt-1">{t('Prueba cambiando la especie o país seleccionado.', 'Try changing the selected species or country.')}</p>
                   </td>
                 </tr>
               )}

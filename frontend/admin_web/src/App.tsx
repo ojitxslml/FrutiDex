@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Layout } from './components/layout/Layout';
 import { LoginPage } from './pages/LoginPage';
 import { SpeciesPage } from './pages/SpeciesPage';
@@ -28,11 +29,12 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   return <>{children}</>;
 };
 
-export const App: React.FC = () => {
+const AppRoutes: React.FC = () => {
+  const { t } = useLanguage();
   return (
     <AuthProvider>
       <BrowserRouter>
-        <React.Suspense fallback={<p role="status">Cargando catálogo…</p>}>
+        <React.Suspense fallback={<p role="status">{t('Cargando catálogo…', 'Loading catalog…')}</p>}>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           
@@ -57,6 +59,14 @@ export const App: React.FC = () => {
         </React.Suspense>
       </BrowserRouter>
     </AuthProvider>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <LanguageProvider>
+      <AppRoutes />
+    </LanguageProvider>
   );
 };
 
