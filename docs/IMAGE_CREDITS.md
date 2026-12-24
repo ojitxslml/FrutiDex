@@ -10,6 +10,11 @@ Las 24 especies de la edición 3.2 tienen ilustraciones originales generadas par
 
 | Especie | Cultivar | Identificación | Foto |
 | --- | --- | --- | ---: |
+| Cereza | Brooks | Imagen referencial | 64 |
+| Cereza | Santina | Imagen referencial | 63 |
+| Cereza | Lapins | Cultivar identificado en la fuente | 62 |
+| Cereza | Regina | Imagen referencial | 65 |
+| Cereza | Bing | Cultivar identificado en la fuente | 61 |
 | Manzana | Royal Gala | Cultivar identificado en la fuente | 2 |
 | Manzana | Cripps Pink (Pink Lady) | Cultivar identificado en la fuente | 3 |
 | Manzana | Fuji | Cultivar identificado en la fuente | 4 |
@@ -25,6 +30,7 @@ Las 24 especies de la edición 3.2 tienen ilustraciones originales generadas par
 | Arándano | Ventura | Imagen referencial | 11 |
 | Palta / Aguacate | Hass | Cultivar identificado en la fuente | 13 |
 | Palta / Aguacate | Fuerte | Cultivar identificado en la fuente | 14 |
+| Palta / Aguacate | Bacon | Imagen referencial | 66 |
 | Durazno / Melocotón | Rich Lady | Imagen referencial | 17 |
 | Durazno / Melocotón | Elegant Lady | Imagen referencial | 16 |
 | Durazno / Melocotón | O'Henry | Imagen referencial | 16 |
@@ -134,6 +140,12 @@ Las 24 especies de la edición 3.2 tienen ilustraciones originales generadas par
 | 58 | [Juglans regia Echte Walnussfrucht 3.jpg](https://commons.wikimedia.org/wiki/File:Juglans_regia_Echte_Walnussfrucht_3.jpg) | Böhringer Friedrich | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
 | 59 | [Nuez chandler.jpg](https://commons.wikimedia.org/wiki/File:Nuez_chandler.jpg) | Cris1201 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | 60 | [Juglans regia 2009 G2.jpg](https://commons.wikimedia.org/wiki/File:Juglans_regia_2009_G2.jpg) | George Chernilevsky | Public domain |
+| 61 | [Bing Cherries (USDA ARS).jpg](https://commons.wikimedia.org/wiki/File:Bing_Cherries_(USDA_ARS).jpg) | Peggy Greb, USDA ARS | Public domain |
+| 62 | [Lapins cherries in bowl.jpg](https://commons.wikimedia.org/wiki/File:Lapins_cherries_in_bowl.jpg) | DrThneed | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| 63 | [Cherries summerland.jpg](https://commons.wikimedia.org/wiki/File:Cherries_summerland.jpg) | Clayoquot | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| 64 | [Sweet cherries in basket 2018 G1.jpg](https://commons.wikimedia.org/wiki/File:Sweet_cherries_in_basket_2018_G1.jpg) | George Chernilevsky | Public domain |
+| 65 | [Cherry Stella444.jpg](https://commons.wikimedia.org/wiki/File:Cherry_Stella444.jpg) | Benjamint444 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| 66 | [AbacateDSC2622.jpg](https://commons.wikimedia.org/wiki/File:AbacateDSC2622.jpg) | CostaPPPR | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
 ## Banderas de países
 

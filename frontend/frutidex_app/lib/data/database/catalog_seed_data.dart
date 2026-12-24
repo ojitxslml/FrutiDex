@@ -41,7 +41,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.5,
           "caliberStandard": "28-30mm",
           "hexColorSample": "#520417",
-          "imageUrl": null,
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261224181802_0378b414_frutidex-cherry-brooks.jpg",
           "translations": {
             "es": {
               "description": "Cereza extra temprana de notable firmeza y pulpa crujiente. Esencial para abrir los primeros embarques aéreos a Asia en noviembre.",
@@ -95,7 +95,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.2,
           "caliberStandard": "28-30mm",
           "hexColorSample": "#5C061C",
-          "imageUrl": null,
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261224181802_5a5add22_frutidex-cherry-santina.jpg",
           "translations": {
             "es": {
               "description": "Variedad temprana muy codiciada para envíos aéreos. Pulpa firme y sabor suave.",
@@ -149,7 +149,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 8.0,
           "caliberStandard": "28-32mm",
           "hexColorSample": "#4A0413",
-          "imageUrl": null,
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261224181802_c641afce_frutidex-cherry-lapins.jpg",
           "translations": {
             "es": {
               "description": "Variedad autofértil de enorme productividad. Fruto grande, firme y resistente a la lluvia.",
@@ -227,7 +227,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 8.5,
           "caliberStandard": "28-32mm",
           "hexColorSample": "#3F0310",
-          "imageUrl": null,
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261224181802_27c3a8f6_frutidex-cherry-regina.jpg",
           "translations": {
             "es": {
               "description": "Variedad tardía de excelente calidad poscosecha para largos viajes marítimos. Pedúnculo firme.",
@@ -289,7 +289,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 7.8,
           "caliberStandard": "26-30mm",
           "hexColorSample": "#460010",
-          "imageUrl": null,
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261224181802_636d37d7_frutidex-cherry-bing.jpg",
           "translations": {
             "es": {
               "description": "El clásico histórico de exportación. Pulpa firme, crocante y muy dulce.",
@@ -1501,7 +1501,7 @@ const String globalCatalogJsonRaw = r'''{
           "acidityLevel": 1.4,
           "caliberStandard": "Calibre 16-24 (180-250g)",
           "hexColorSample": "#517439",
-          "imageUrl": null,
+          "imageUrl": "https://frutidexstorage.blob.core.windows.net/fd-varieties/20261224181802_b3fb2848_frutidex-avocado-bacon.jpg",
           "translations": {
             "es": {
               "description": "Excelente resistencia a heladas. Piel verde brillante y fina. Polinizador clave de Hass.",

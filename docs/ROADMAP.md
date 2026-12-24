@@ -1,5 +1,5 @@
 # Estado del proyecto
 
-La edición 3.2 del catálogo incluye 24 láminas botánicas, 66 variedades y 331 ventanas regionales. La aplicación permite consultar el catálogo sin conexión desde la primera instalación. El administrador permite gestionar fichas, editar imágenes y revisar la distribución de cosechas.
+La edición 3.2 del catálogo incluye 24 láminas botánicas, 66 variedades con fotografía verificada en Azure Blob Storage y 331 ventanas regionales. La aplicación permite consultar el catálogo sin conexión desde la primera instalación. El administrador permite gestionar fichas, editar imágenes y revisar la distribución de cosechas.
 
-Queda abierta la incorporación de fotografías identificadas para los cultivares que aún figuran sin imagen. Cada incorporación debe registrar procedencia y condiciones de uso. La publicación en tiendas, la configuración de las cuentas de producción y el vídeo de presentación de CS50 son pasos independientes del funcionamiento local.
+Todas las 66 variedades cuentan con fotografía documentada y licenciada en [IMAGE_CREDITS.md](IMAGE_CREDITS.md) (algunos cultivares utilizan imágenes referenciales de su misma especie). La publicación en tiendas, la configuración de las cuentas de producción y el vídeo de presentación de CS50 son pasos independientes del funcionamiento local.
